@@ -62,34 +62,160 @@ def align_npz_by_ids(npz_path: Path, expected_ids: List[str]) -> Tuple[np.lib.np
     return arr, perm
 
 
-def load_split_caches(cache_dir: Path, split: str, backbone: str) -> Dict:
-    ids, y, strata, clusters = load_split_metadata(split)
-    sp_dir = cache_dir / split
-    bge_npz, bge_perm = align_npz_by_ids(sp_dir / "bge_m3_embeddings.npz", ids)
-    llm_npz, llm_perm = align_npz_by_ids(sp_dir / f"{safe_name(backbone)}_raw_outputs.npz", ids)
+def validate_cache_provenance(
+    npz: np.lib.npyio.NpzFile,
+    npz_path: Path,
+    *,
+    research_mode: bool = False,
+    allow_legacy_archived_cache: bool = True,
+) -> Dict[str, Optional[bool]]:
+    """Verify cache provenance metadata before formal fitting/prediction.
+
+    - In formal mode (research_mode=False), rejects any cache explicitly tagged with
+      research_mode=True, manifest_verified=False, or protocol_verified=False.
+    - Historical verified Level-B archived caches lacking these provenance keys remain supported
+      through allow_legacy_archived_cache=True so existing Level-B re-fitting is never broken.
+    """
+    has_research = "research_mode" in npz.files
+    has_manifest = "manifest_verified" in npz.files
+    has_protocol = "protocol_verified" in npz.files
+
+    flag_research = bool(np.asarray(npz["research_mode"]).item()) if has_research else None
+    flag_manifest = bool(np.asarray(npz["manifest_verified"]).item()) if has_manifest else None
+    flag_protocol = bool(np.asarray(npz["protocol_verified"]).item()) if has_protocol else None
+
+    if not research_mode:
+        if flag_research is True:
+            raise ValueError(
+                f"{npz_path}: cache is tagged research_mode=True and cannot be used in formal mode. "
+                "Pass --research-mode explicitly for exploratory runs."
+            )
+        if flag_manifest is False:
+            raise ValueError(
+                f"{npz_path}: cache is tagged manifest_verified=False and cannot be used in formal mode. "
+                "Pass --research-mode explicitly for exploratory runs."
+            )
+        if flag_protocol is False:
+            raise ValueError(
+                f"{npz_path}: cache is tagged protocol_verified=False (non-formal inference protocol) "
+                "and cannot be used in formal mode. Pass --research-mode explicitly for exploratory runs."
+            )
+        if not allow_legacy_archived_cache and (flag_manifest is not True or flag_protocol is not True):
+            raise ValueError(
+                f"{npz_path}: missing required formal provenance tags (manifest_verified/protocol_verified) "
+                "while --disallow-legacy-archived-cache is enabled."
+            )
+
+    return {
+        "research_mode": flag_research,
+        "manifest_verified": flag_manifest,
+        "protocol_verified": flag_protocol,
+        "is_legacy_archived_cache": (not has_research and not has_manifest and not has_protocol),
+    }
+
+
+def validate_bge_embeddings(X_bge: np.ndarray, n_expected: int, npz_path: Path) -> np.ndarray:
+    """Validate BGE-M3 embedding array shape, finiteness, and non-zero rows."""
+    if X_bge.ndim != 2 or X_bge.shape[0] != n_expected or X_bge.shape[1] == 0:
+        raise ValueError(
+            f"{npz_path}: invalid embeddings shape {X_bge.shape}, expected ({n_expected}, D>0)."
+        )
+    if not bool(np.all(np.isfinite(X_bge))):
+        raise ValueError(f"{npz_path}: non-finite values detected in BGE-M3 embeddings.")
+    if n_expected > 0 and bool(np.any(np.all(X_bge == 0, axis=-1))):
+        raise ValueError(f"{npz_path}: invalid all-zero BGE-M3 embedding row detected.")
+    return X_bge
+
+
+def validate_hidden_states_cache(
+    llm_npz: np.lib.npyio.NpzFile,
+    llm_perm: np.ndarray,
+    n_expected: int,
+    npz_path: Path,
+) -> Tuple[np.ndarray, List[int]]:
+    """Validate hidden_states existence, completeness flags, shape, finiteness, and non-zero vectors."""
+    if "hidden_states" not in llm_npz.files:
+        raise ValueError(f"{npz_path}: missing 'hidden_states' array required for LayerProbe fitting/prediction.")
+    if "hidden_states_complete" in llm_npz.files and not bool(np.asarray(llm_npz["hidden_states_complete"]).item()):
+        raise ValueError(f"{npz_path}: hidden_states_complete=False; incomplete cache cannot be used.")
 
     hs = llm_npz["hidden_states"][llm_perm]
     layers = [int(x) for x in llm_npz["layers"]] if "layers" in llm_npz.files else [0]
     if hs.ndim == 2:
         hs = hs[:, None, :]
+    if hs.ndim != 3 or hs.shape[0] != n_expected or hs.shape[1] != len(layers) or hs.shape[2] == 0:
+        raise ValueError(
+            f"{npz_path}: invalid hidden_states shape {hs.shape}, expected ({n_expected}, {len(layers)}, D>0)."
+        )
+
+    if "hidden_states_valid" in llm_npz.files:
+        hs_valid = llm_npz["hidden_states_valid"][llm_perm]
+        if hs_valid.ndim == 1:
+            hs_valid = hs_valid[:, None]
+        if hs_valid.shape != (n_expected, len(layers)) or not bool(np.all(hs_valid)):
+            n_bad = int(np.sum(~hs_valid)) if hs_valid.shape == (n_expected, len(layers)) else -1
+            raise ValueError(
+                f"{npz_path}: hidden_states_valid reports incomplete extraction (invalid_entries={n_bad})."
+            )
+
+    if not bool(np.all(np.isfinite(hs))):
+        raise ValueError(f"{npz_path}: non-finite (NaN/Inf) values detected in hidden_states.")
+    if n_expected > 0 and bool(np.any(np.all(hs == 0, axis=-1))):
+        raise ValueError(f"{npz_path}: invalid all-zero hidden_states vector detected.")
+
+    return hs, layers
+
+
+def load_split_caches(
+    cache_dir: Path,
+    split: str,
+    backbone: str,
+    *,
+    research_mode: bool = False,
+    allow_legacy_archived_cache: bool = True,
+) -> Dict:
+    ids, y, strata, clusters = load_split_metadata(split)
+    sp_dir = cache_dir / split
+    bge_path = sp_dir / "bge_m3_embeddings.npz"
+    llm_path = sp_dir / f"{safe_name(backbone)}_raw_outputs.npz"
+    bge_npz, bge_perm = align_npz_by_ids(bge_path, ids)
+    llm_npz, llm_perm = align_npz_by_ids(llm_path, ids)
+
+    bge_prov = validate_cache_provenance(
+        bge_npz, bge_path, research_mode=research_mode, allow_legacy_archived_cache=allow_legacy_archived_cache
+    )
+    llm_prov = validate_cache_provenance(
+        llm_npz, llm_path, research_mode=research_mode, allow_legacy_archived_cache=allow_legacy_archived_cache
+    )
+
+    X_bge = validate_bge_embeddings(bge_npz["embeddings"][bge_perm].astype(np.float32), len(ids), bge_path)
+    hs, layers = validate_hidden_states_cache(llm_npz, llm_perm, len(ids), llm_path)
 
     return {
         "ids": ids,
         "y": y,
         "strata": strata,
         "clusters": clusters,
-        "X_bge": bge_npz["embeddings"][bge_perm].astype(np.float32),
+        "X_bge": X_bge,
         "direct_logits": llm_npz["direct_logits"][llm_perm].astype(np.float64),
         "validity_logits": llm_npz["validity_logits"][llm_perm].astype(np.float64),
         "ext_states": llm_npz["ext_states"][llm_perm],
         "layers": layers,
         "hidden_states": hs,
+        "bge_provenance": bge_prov,
+        "llm_provenance": llm_prov,
     }
 
 
 def run_fit(args) -> None:
-    fit_c = load_split_caches(args.cache_dir, "dev_fit", args.backbone)
-    cal_c = load_split_caches(args.cache_dir, "dev_cal", args.backbone)
+    research_mode = bool(getattr(args, "research_mode", False))
+    allow_legacy = not bool(getattr(args, "disallow_legacy_archived_cache", False))
+    fit_c = load_split_caches(
+        args.cache_dir, "dev_fit", args.backbone, research_mode=research_mode, allow_legacy_archived_cache=allow_legacy
+    )
+    cal_c = load_split_caches(
+        args.cache_dir, "dev_cal", args.backbone, research_mode=research_mode, allow_legacy_archived_cache=allow_legacy
+    )
     y_fit, y_cal = fit_c["y"], cal_c["y"]
 
     # 1. BGE-M3 + LR (formal C=0.01) & leak-free OOF BGE scores + 5-NN OOD Guard
@@ -183,7 +309,11 @@ def run_predict(args) -> None:
     bb = bundle["backbone"]
     sbb = safe_name(bb)
 
-    te = load_split_caches(args.cache_dir, args.split, bb)
+    research_mode = bool(getattr(args, "research_mode", False))
+    allow_legacy = not bool(getattr(args, "disallow_legacy_archived_cache", False))
+    te = load_split_caches(
+        args.cache_dir, args.split, bb, research_mode=research_mode, allow_legacy_archived_cache=allow_legacy
+    )
     ops = bundle["operating_points"]
 
     s_bge = score_bge_lr_head(te["X_bge"], bundle["bge_head"])
@@ -264,6 +394,16 @@ def main() -> None:
     parser.add_argument("--alpha", type=float, default=0.20)
     parser.add_argument("--delta", type=float, default=0.15)
     parser.add_argument("--seed", type=int, default=20260928)
+    parser.add_argument(
+        "--research-mode",
+        action="store_true",
+        help="Exploratory mode: allow caches explicitly tagged research_mode=True, manifest_verified=False, or protocol_verified=False.",
+    )
+    parser.add_argument(
+        "--disallow-legacy-archived-cache",
+        action="store_true",
+        help="Require explicit formal provenance tags (disables legacy archived Level-B cache compatibility path).",
+    )
     args = parser.parse_args()
 
     if args.mode == "fit":
