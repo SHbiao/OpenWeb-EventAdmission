@@ -1,0 +1,5 @@
+dataset,total_items,positive_items,frozen_early_rejected,frozen_early_reject_rate,frozen_escalation_rate,frozen_early_rejected_positives,frozen_empirical_pos_loss_rate,live_early_rejected,live_early_reject_rate,measured_lp_e2e_ms,measured_ccp_e2e_ms,measured_latency_change_pct,measured_speedup
+Eval,564,185,111,0.1968,0.8032,0,0.0000,112,0.1986,233.99,205.02,-12.38%,1.141x
+Temporal,329,16,150,0.4559,0.5441,0,0.0000,150,0.4559,217.88,132.67,-39.11%,1.642x
+CrisisLexT26,180,105,2,0.0111,0.9889,1,0.0095,2,0.0111,213.59,224.54,+5.13%,0.951x
+RumourEval2019_Reddit,180,10,52,0.2889,0.7111,0,0.0000,52,0.2889,232.79,184.00,-20.96%,1.265x

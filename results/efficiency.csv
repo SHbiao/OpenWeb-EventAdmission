@@ -1,0 +1,5 @@
+dataset,n,layerprobe_mean_ms,layerprobe_p95_ms,confcascade_mean_ms,confcascade_p95_ms,early_reject_rate,escalation_rate,gate_mean_ms,actual_speedup,actual_time_saving_pct,layerprobe_items_per_sec,confcascade_items_per_sec,max_peak_vram_gb
+Eval,564,233.99,259.98,205.02,280.26,0.1986,0.8014,14.95,1.141,12.38,5.05,5.60,13.47
+Temporal,329,217.88,241.06,132.67,256.30,0.4559,0.5441,12.82,1.642,39.11,5.38,8.59,13.47
+CrisisLexT26,180,213.59,225.39,224.54,249.80,0.0111,0.9889,14.72,0.951,-5.13,5.45,5.07,13.47
+RumourEval2019_Reddit,180,232.79,302.29,184.00,316.17,0.2889,0.7111,13.98,1.265,20.96,5.07,6.25,13.47

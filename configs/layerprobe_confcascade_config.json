@@ -1,0 +1,407 @@
+{
+  "seed": 20260928,
+  "development_split": {
+    "n_fit": 513,
+    "n_cal": 178,
+    "n_cal_pos": 60,
+    "n_cal_neg": 118
+  },
+  "hyperparameters": {
+    "C_grid": [
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "ood_metric": "topk_cosine_distance",
+    "ood_k": 5,
+    "ood_percentile": 95,
+    "target_fpr_alpha": 0.2,
+    "cp_delta": 0.15,
+    "max_fp_nominal": 23,
+    "max_fp_cp": 18,
+    "early_reject_score_scale": 0.05,
+    "state_fusion_logit_clip": [
+      1e-06,
+      0.999999
+    ],
+    "layer_selection_tie_break": "(round(cv_auroc, 6), -C, layer_num)",
+    "bge_oof_C": 0.01,
+    "stage2_fuser_C": 1.0
+  },
+  "shared_cascade_thresholds": {
+    "ood_tau": 0.47174084186553955,
+    "tau_reject": -4.420741600644464,
+    "n_cal_pos_in_domain": 54
+  },
+  "length_handling": {
+    "Direct": "Inputs exceeding 4,096 tokens are recorded as TECH_FAILURE (no score).",
+    "Extraction": "Inputs exceeding 4,096 tokens are recorded as TECH_FAILURE (no score).",
+    "LayerProbe": "Inputs exceeding 4,096 tokens use head-3584 + tail-512 truncation."
+  },
+  "models": {
+    "Qwen2.5-7B": {
+      "total_layers": 28,
+      "candidate_layers": [
+        14,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ],
+      "selected_layer": 20,
+      "selected_C": 0.001,
+      "fit_cv_auroc": 0.928393,
+      "hidden_dim": 3584,
+      "operating_points": {
+        "LayerProbe_Nom": {
+          "threshold": -1.3102309812965582,
+          "cal_TP": 52,
+          "cal_FP": 18,
+          "cal_FPR": 0.15254237288135594,
+          "cal_Retention": 0.8666666666666667
+        },
+        "LayerProbe_PlusDirect_Nom": {
+          "threshold": 0.2034442699939227,
+          "cal_TP": 51,
+          "cal_FP": 23,
+          "cal_FPR": 0.19491525423728814,
+          "cal_Retention": 0.85
+        },
+        "ConfCascade_Fusion_Nom": {
+          "threshold": 0.2388592871595894,
+          "cal_TP": 48,
+          "cal_FP": 23,
+          "cal_FPR": 0.19491525423728814,
+          "cal_Retention": 0.8
+        },
+        "ConfCascade_Fusion_CP": {
+          "threshold": 0.3793659764789001,
+          "cal_TP": 46,
+          "cal_FP": 10,
+          "cal_FPR": 0.0847457627118644,
+          "cal_Retention": 0.7666666666666667
+        },
+        "ConfCascade_Probe_Nom": {
+          "threshold": 0.1885126541169285,
+          "cal_TP": 52,
+          "cal_FP": 23,
+          "cal_FPR": 0.19491525423728814,
+          "cal_Retention": 0.8666666666666667
+        },
+        "ConfCascade_Probe_CP": {
+          "threshold": 0.2621363420140233,
+          "cal_TP": 48,
+          "cal_FP": 16,
+          "cal_FPR": 0.13559322033898305,
+          "cal_Retention": 0.8
+        }
+      }
+    },
+    "Mistral-7B": {
+      "total_layers": 32,
+      "candidate_layers": [
+        16,
+        20,
+        22,
+        24,
+        26,
+        29,
+        32
+      ],
+      "selected_layer": 16,
+      "selected_C": 0.001,
+      "fit_cv_auroc": 0.92635,
+      "hidden_dim": 4096,
+      "operating_points": {
+        "LayerProbe_Nom": {
+          "threshold": -1.6097992822840874,
+          "cal_TP": 50,
+          "cal_FP": 23,
+          "cal_FPR": 0.19491525423728814,
+          "cal_Retention": 0.8333333333333334
+        },
+        "LayerProbe_PlusDirect_Nom": {
+          "threshold": 0.19961546840353112,
+          "cal_TP": 48,
+          "cal_FP": 21,
+          "cal_FPR": 0.17796610169491525,
+          "cal_Retention": 0.8
+        },
+        "ConfCascade_Fusion_Nom": {
+          "threshold": 0.20069013427765822,
+          "cal_TP": 52,
+          "cal_FP": 21,
+          "cal_FPR": 0.17796610169491525,
+          "cal_Retention": 0.8666666666666667
+        },
+        "ConfCascade_Fusion_CP": {
+          "threshold": 0.23070032357230294,
+          "cal_TP": 50,
+          "cal_FP": 18,
+          "cal_FPR": 0.15254237288135594,
+          "cal_Retention": 0.8333333333333334
+        },
+        "ConfCascade_Probe_Nom": {
+          "threshold": 0.2331198562499218,
+          "cal_TP": 49,
+          "cal_FP": 19,
+          "cal_FPR": 0.16101694915254236,
+          "cal_Retention": 0.8166666666666667
+        },
+        "ConfCascade_Probe_CP": {
+          "threshold": 0.26173772867465683,
+          "cal_TP": 48,
+          "cal_FP": 12,
+          "cal_FPR": 0.1016949152542373,
+          "cal_Retention": 0.8
+        }
+      }
+    },
+    "Phi-4-mini": {
+      "total_layers": 32,
+      "candidate_layers": [
+        16,
+        20,
+        22,
+        24,
+        26,
+        29,
+        32
+      ],
+      "selected_layer": 16,
+      "selected_C": 0.003,
+      "fit_cv_auroc": 0.923786,
+      "hidden_dim": 3072,
+      "operating_points": {
+        "LayerProbe_Nom": {
+          "threshold": -1.4607598658685266,
+          "cal_TP": 54,
+          "cal_FP": 20,
+          "cal_FPR": 0.1694915254237288,
+          "cal_Retention": 0.9
+        },
+        "LayerProbe_PlusDirect_Nom": {
+          "threshold": 0.203630450928042,
+          "cal_TP": 52,
+          "cal_FP": 22,
+          "cal_FPR": 0.1864406779661017,
+          "cal_Retention": 0.8666666666666667
+        },
+        "ConfCascade_Fusion_Nom": {
+          "threshold": 0.24169460499979498,
+          "cal_TP": 50,
+          "cal_FP": 20,
+          "cal_FPR": 0.1694915254237288,
+          "cal_Retention": 0.8333333333333334
+        },
+        "ConfCascade_Fusion_CP": {
+          "threshold": 0.29054784021570595,
+          "cal_TP": 47,
+          "cal_FP": 16,
+          "cal_FPR": 0.13559322033898305,
+          "cal_Retention": 0.7833333333333333
+        },
+        "ConfCascade_Probe_Nom": {
+          "threshold": 0.20195845818773456,
+          "cal_TP": 55,
+          "cal_FP": 21,
+          "cal_FPR": 0.17796610169491525,
+          "cal_Retention": 0.9166666666666666
+        },
+        "ConfCascade_Probe_CP": {
+          "threshold": 0.2505342759424056,
+          "cal_TP": 51,
+          "cal_FP": 18,
+          "cal_FPR": 0.15254237288135594,
+          "cal_Retention": 0.85
+        }
+      }
+    },
+    "GLM-4-9B": {
+      "total_layers": 40,
+      "candidate_layers": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        38,
+        40
+      ],
+      "selected_layer": 20,
+      "selected_C": 0.001,
+      "fit_cv_auroc": 0.916198,
+      "hidden_dim": 4096,
+      "operating_points": {
+        "LayerProbe_Nom": {
+          "threshold": -1.131529216307975,
+          "cal_TP": 52,
+          "cal_FP": 20,
+          "cal_FPR": 0.1694915254237288,
+          "cal_Retention": 0.8666666666666667
+        },
+        "LayerProbe_PlusDirect_Nom": {
+          "threshold": 0.22680841205227276,
+          "cal_TP": 52,
+          "cal_FP": 21,
+          "cal_FPR": 0.17796610169491525,
+          "cal_Retention": 0.8666666666666667
+        },
+        "ConfCascade_Fusion_Nom": {
+          "threshold": 0.24602554050857284,
+          "cal_TP": 51,
+          "cal_FP": 19,
+          "cal_FPR": 0.16101694915254236,
+          "cal_Retention": 0.85
+        },
+        "ConfCascade_Fusion_CP": {
+          "threshold": 0.2612732699417722,
+          "cal_TP": 50,
+          "cal_FP": 18,
+          "cal_FPR": 0.15254237288135594,
+          "cal_Retention": 0.8333333333333334
+        },
+        "ConfCascade_Probe_Nom": {
+          "threshold": 0.21634323769139072,
+          "cal_TP": 54,
+          "cal_FP": 21,
+          "cal_FPR": 0.17796610169491525,
+          "cal_Retention": 0.9
+        },
+        "ConfCascade_Probe_CP": {
+          "threshold": 0.2797516548506919,
+          "cal_TP": 50,
+          "cal_FP": 17,
+          "cal_FPR": 0.1440677966101695,
+          "cal_Retention": 0.8333333333333334
+        }
+      }
+    },
+    "Qwen3-14B": {
+      "total_layers": 40,
+      "candidate_layers": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        38,
+        40
+      ],
+      "selected_layer": 24,
+      "selected_C": 0.001,
+      "fit_cv_auroc": 0.946425,
+      "hidden_dim": 5120,
+      "operating_points": {
+        "LayerProbe_Nom": {
+          "threshold": -1.7513306731007696,
+          "cal_TP": 54,
+          "cal_FP": 23,
+          "cal_FPR": 0.19491525423728814,
+          "cal_Retention": 0.9
+        },
+        "LayerProbe_PlusDirect_Nom": {
+          "threshold": 0.1695825440962353,
+          "cal_TP": 51,
+          "cal_FP": 23,
+          "cal_FPR": 0.19491525423728814,
+          "cal_Retention": 0.85
+        },
+        "ConfCascade_Fusion_Nom": {
+          "threshold": 0.20372586270062104,
+          "cal_TP": 51,
+          "cal_FP": 19,
+          "cal_FPR": 0.16101694915254236,
+          "cal_Retention": 0.85
+        },
+        "ConfCascade_Fusion_CP": {
+          "threshold": 0.282172485784519,
+          "cal_TP": 50,
+          "cal_FP": 16,
+          "cal_FPR": 0.13559322033898305,
+          "cal_Retention": 0.8333333333333334
+        },
+        "ConfCascade_Probe_Nom": {
+          "threshold": 0.18137298777431318,
+          "cal_TP": 53,
+          "cal_FP": 22,
+          "cal_FPR": 0.1864406779661017,
+          "cal_Retention": 0.8833333333333333
+        },
+        "ConfCascade_Probe_CP": {
+          "threshold": 0.22130814597845358,
+          "cal_TP": 51,
+          "cal_FP": 17,
+          "cal_FPR": 0.1440677966101695,
+          "cal_Retention": 0.85
+        }
+      }
+    },
+    "Gemma3-12B": {
+      "total_layers": 48,
+      "candidate_layers": [
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48
+      ],
+      "selected_layer": 40,
+      "selected_C": 0.3,
+      "fit_cv_auroc": 0.938878,
+      "hidden_dim": 3840,
+      "operating_points": {
+        "LayerProbe_Nom": {
+          "threshold": -2.8657803996563023,
+          "cal_TP": 53,
+          "cal_FP": 19,
+          "cal_FPR": 0.16101694915254236,
+          "cal_Retention": 0.8833333333333333
+        },
+        "LayerProbe_PlusDirect_Nom": {
+          "threshold": 0.22099114811083603,
+          "cal_TP": 54,
+          "cal_FP": 20,
+          "cal_FPR": 0.1694915254237288,
+          "cal_Retention": 0.9
+        },
+        "ConfCascade_Fusion_Nom": {
+          "threshold": 0.2574145818905371,
+          "cal_TP": 51,
+          "cal_FP": 20,
+          "cal_FPR": 0.1694915254237288,
+          "cal_Retention": 0.85
+        },
+        "ConfCascade_Fusion_CP": {
+          "threshold": 0.3208233481050358,
+          "cal_TP": 50,
+          "cal_FP": 14,
+          "cal_FPR": 0.11864406779661017,
+          "cal_Retention": 0.8333333333333334
+        },
+        "ConfCascade_Probe_Nom": {
+          "threshold": 0.22328612788212962,
+          "cal_TP": 52,
+          "cal_FP": 18,
+          "cal_FPR": 0.15254237288135594,
+          "cal_Retention": 0.8666666666666667
+        },
+        "ConfCascade_Probe_CP": {
+          "threshold": 0.22328612788212962,
+          "cal_TP": 52,
+          "cal_FP": 18,
+          "cal_FPR": 0.15254237288135594,
+          "cal_Retention": 0.8666666666666667
+        }
+      }
+    }
+  }
+}

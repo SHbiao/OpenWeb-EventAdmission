@@ -1,0 +1,269 @@
+{
+  "seed": 20260928,
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16"
+  },
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "max_input_tokens": 4096,
+    "attn_implementation": "sdpa"
+  },
+  "encoder": {
+    "name": "BGE-M3",
+    "model_id": "BAAI/bge-m3",
+    "embedding_dim": 1024,
+    "pooling": "dense",
+    "max_length": 8192,
+    "l2_normalize": true,
+    "text_format": "{body}\\nis_reply_{is_reply} is_quote_{is_quote} has_media_{has_media}",
+    "oof_lr_C": 0.01,
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "revision_verified": true
+  },
+  "backbones": {
+    "Qwen2.5-7B": {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "model_class": "AutoModelForCausalLM",
+      "chat_mode": "standard",
+      "expected_yes_id": 9693,
+      "expected_no_id": 2152,
+      "total_layers": 28,
+      "candidate_layers": [
+        14,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28
+      ],
+      "selected_layer": 20,
+      "selected_rel_depth": 0.7143,
+      "hidden_dim": 3584,
+      "hidden_state_dtype": "float16",
+      "config_sha256": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+      "hub_revision": null,
+      "hub_revision_note": "Local offline snapshot verified by config_sha256; upstream Hugging Face commit hash was not recorded at acquisition time.",
+      "selected_C": 0.001,
+      "layerprobe_nom_threshold": -1.3102309812965582,
+      "layerprobe_cp_threshold": -1.310230985165115,
+      "confcascade_probe_nom_threshold": 0.1885126541169285,
+      "confcascade_probe_cp_threshold": 0.2621363420140233
+    },
+    "Mistral-7B": {
+      "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "model_class": "AutoModelForCausalLM",
+      "chat_mode": "standard",
+      "expected_yes_id": 5849,
+      "expected_no_id": 1476,
+      "total_layers": 32,
+      "candidate_layers": [
+        16,
+        20,
+        22,
+        24,
+        26,
+        29,
+        32
+      ],
+      "selected_layer": 16,
+      "selected_rel_depth": 0.5,
+      "hidden_dim": 4096,
+      "hidden_state_dtype": "float16",
+      "config_sha256": "affafc6478ec0fd07a32f0ca57aa2fc57743f4d17d6730f86a96ac24d1507f99",
+      "hub_revision": null,
+      "hub_revision_note": "Local offline snapshot verified by config_sha256; upstream Hugging Face commit hash was not recorded at acquisition time.",
+      "selected_C": 0.001,
+      "layerprobe_nom_threshold": -1.6097992822840874,
+      "layerprobe_cp_threshold": -1.2385168126002235,
+      "confcascade_probe_nom_threshold": 0.2331198562499218,
+      "confcascade_probe_cp_threshold": 0.26173772867465683
+    },
+    "Phi-4-mini": {
+      "model_id": "microsoft/Phi-4-mini-instruct",
+      "model_class": "AutoModelForCausalLM",
+      "chat_mode": "standard",
+      "expected_yes_id": 6763,
+      "expected_no_id": 1750,
+      "total_layers": 32,
+      "candidate_layers": [
+        16,
+        20,
+        22,
+        24,
+        26,
+        29,
+        32
+      ],
+      "selected_layer": 16,
+      "selected_rel_depth": 0.5,
+      "hidden_dim": 3072,
+      "hidden_state_dtype": "float16",
+      "config_sha256": "ac65d86061d3d0d704ee2511fd0eb8713ef19eb6eedba17c3080a4165d5b933b",
+      "hub_revision": null,
+      "hub_revision_note": "Local offline snapshot verified by config_sha256; upstream Hugging Face commit hash was not recorded at acquisition time.",
+      "selected_C": 0.003,
+      "layerprobe_nom_threshold": -1.4607598658685266,
+      "layerprobe_cp_threshold": -1.3425849822743368,
+      "confcascade_probe_nom_threshold": 0.20195845818773456,
+      "confcascade_probe_cp_threshold": 0.2505342759424056
+    },
+    "GLM-4-9B": {
+      "model_id": "zai-org/glm-4-9b-chat-hf",
+      "model_class": "AutoModelForCausalLM",
+      "chat_mode": "standard",
+      "expected_yes_id": 9689,
+      "expected_no_id": 2152,
+      "total_layers": 40,
+      "candidate_layers": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        38,
+        40
+      ],
+      "selected_layer": 20,
+      "selected_rel_depth": 0.5,
+      "hidden_dim": 4096,
+      "hidden_state_dtype": "float16",
+      "config_sha256": "8ec64bc0dff4835a800b9eceb059e2b8263f783c898812175aa1ccdda074f596",
+      "hub_revision": null,
+      "hub_revision_note": "Local offline snapshot verified by config_sha256; upstream Hugging Face commit hash was not recorded at acquisition time.",
+      "selected_C": 0.001,
+      "layerprobe_nom_threshold": -1.131529216307975,
+      "layerprobe_cp_threshold": -0.9114896507195676,
+      "confcascade_probe_nom_threshold": 0.21634323769139072,
+      "confcascade_probe_cp_threshold": 0.2797516548506919
+    },
+    "Qwen3-14B": {
+      "model_id": "Qwen/Qwen3-14B",
+      "model_class": "AutoModelForCausalLM",
+      "chat_mode": "qwen3_no_think",
+      "expected_yes_id": 9693,
+      "expected_no_id": 2152,
+      "total_layers": 40,
+      "candidate_layers": [
+        20,
+        24,
+        28,
+        32,
+        36,
+        38,
+        40
+      ],
+      "selected_layer": 24,
+      "selected_rel_depth": 0.6,
+      "hidden_dim": 5120,
+      "hidden_state_dtype": "float16",
+      "config_sha256": "e73c3664ca09b10a673fef0c22e8a6b456201d49bd4713c9691f775720e8857a",
+      "hub_revision": null,
+      "hub_revision_note": "Local offline snapshot verified by config_sha256; upstream Hugging Face commit hash was not recorded at acquisition time.",
+      "selected_C": 0.001,
+      "layerprobe_nom_threshold": -1.7513306731007696,
+      "layerprobe_cp_threshold": -1.2185214437885428,
+      "confcascade_probe_nom_threshold": 0.18137298777431318,
+      "confcascade_probe_cp_threshold": 0.22130814597845358
+    },
+    "Gemma3-12B": {
+      "model_id": "google/gemma-3-12b-it",
+      "model_class": "AutoModelForImageTextToText",
+      "chat_mode": "gemma3_user_merge",
+      "expected_yes_id": 4443,
+      "expected_no_id": 1904,
+      "total_layers": 48,
+      "candidate_layers": [
+        24,
+        28,
+        32,
+        36,
+        40,
+        44,
+        48
+      ],
+      "selected_layer": 40,
+      "selected_rel_depth": 0.8333,
+      "hidden_dim": 3840,
+      "hidden_state_dtype": "float32",
+      "config_sha256": "39172c4124d3470341bbbb25f2926fd97edf68f0fe3a9fa4cde6acb9b7ed2cc6",
+      "hub_revision": null,
+      "hub_revision_note": "Local offline snapshot verified by config_sha256; upstream Hugging Face commit hash was not recorded at acquisition time.",
+      "selected_C": 0.3,
+      "layerprobe_nom_threshold": -2.8657803996563023,
+      "layerprobe_cp_threshold": -1.8082024744013445,
+      "confcascade_probe_nom_threshold": 0.22328612788212962,
+      "confcascade_probe_cp_threshold": 0.22328612788212962
+    }
+  },
+  "eventx_models": {
+    "EVENTX-RoBERTa": {
+      "model_id": "mdg-nlp/RoBERTa-eventx-recognition-sentence",
+      "revision": "7188c346c925bd3438a6c4458ae41c9e3223d672",
+      "revision_verified": true,
+      "architecture": "RobertaForTokenClassification",
+      "id2label": {
+        "0": "B-E",
+        "1": "I-E",
+        "2": "O"
+      },
+      "token_margin_formula": "max(logit[B-E], logit[I-E]) - logit[O]",
+      "post_aggregation": "max over non-special tokens with non-empty character offsets",
+      "source_paper": "Iqbal et al., Findings of IJCNLP-AACL 2026 (doi:10.18653/2026.findings-aacl.32)"
+    },
+    "EVENTX-T5": {
+      "model_id": "mdg-nlp/T5-eventx-recognition-sentence",
+      "revision": "7cbfd046c505c64368843c9505f99fa56ca5eaf2",
+      "revision_verified": true,
+      "architecture": "T5ForTokenClassification",
+      "id2label": {
+        "0": "B-E",
+        "1": "I-E",
+        "2": "O"
+      },
+      "token_margin_formula": "max(logit[B-E], logit[I-E]) - logit[O]",
+      "post_aggregation": "max over non-special tokens with non-empty character offsets",
+      "source_paper": "Iqbal et al., Findings of IJCNLP-AACL 2026 (doi:10.18653/2026.findings-aacl.32)"
+    }
+  },
+  "calibration_and_routing": {
+    "dev_fit_n": 513,
+    "dev_cal_n": 178,
+    "dev_cal_negatives": 118,
+    "target_fpr_alpha": 0.2,
+    "cp_delta": 0.15,
+    "nominal_max_fp": 23,
+    "cp_max_fp": 18,
+    "cp_exact_upper_bound": 0.194445,
+    "ood_k": 5,
+    "ood_percentile": 95.0,
+    "tau_ood": 0.47174084186553955,
+    "tau_reject": -4.420741600644464,
+    "cv_folds": 5,
+    "cv_C_grid": [
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "cv_tie_break": "(round(auroc, 6), -C, layer_num)",
+    "cp_empirical_cap": 0.152542
+  },
+  "latency_benchmark": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti (16 GB VRAM)",
+    "batch_size": 1,
+    "precision": "BGE-M3 bfloat16 + LLM NF4 co-resident in VRAM",
+    "protocol": "2 alternating paired rounds over 1,253 unique test items across 6 backbones (30,072 live executions)",
+    "measured_peak_vram_gb_range": [
+      6.26,
+      13.47
+    ]
+  }
+}

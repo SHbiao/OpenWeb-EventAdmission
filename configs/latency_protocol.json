@@ -1,0 +1,75 @@
+{
+  "protocol_version": "v4.1",
+  "description": "Formal single-stream end-to-end GPU latency benchmark protocol matching the paper's 30,072-execution evaluation (1,253 items x 6 backbones x 2 paths x 2 alternating paired rounds; warmup excluded).",
+  "total_stream_items": 1253,
+  "stream_specs": [
+    {
+      "dataset": "Eval",
+      "rel_path": "core/eval.jsonl",
+      "expected_n": 564
+    },
+    {
+      "dataset": "Temporal",
+      "rel_path": "core/temporal.jsonl",
+      "expected_n": 329
+    },
+    {
+      "dataset": "CrisisLexT26",
+      "rel_path": "external/crisislext26.jsonl",
+      "expected_n": 180
+    },
+    {
+      "dataset": "RumourEval2019_Reddit",
+      "rel_path": "external/rumoureval_reddit.jsonl",
+      "expected_n": 180
+    }
+  ],
+  "warmup": {
+    "rel_path": "core/dev_fit.jsonl",
+    "expected_n": 10,
+    "composition": {
+      "expected_early_reject": 5,
+      "expected_escalate": 5
+    },
+    "excluded_from_timing_and_denominator": true,
+    "public_ids": [
+      "EA-CORE-0009",
+      "EA-CORE-0015",
+      "EA-CORE-0023",
+      "EA-CORE-0044",
+      "EA-CORE-0045",
+      "EA-CORE-0001",
+      "EA-CORE-0002",
+      "EA-CORE-0003",
+      "EA-CORE-0004",
+      "EA-CORE-0005"
+    ]
+  },
+  "round_execution_order": {
+    "round_1": [
+      "LP_warmup",
+      "LP_measurement",
+      "CC_warmup",
+      "CC_measurement"
+    ],
+    "round_2": [
+      "CC_warmup",
+      "CC_measurement",
+      "LP_warmup",
+      "LP_measurement"
+    ]
+  },
+  "frozen_prediction_archives": {
+    "core": "results/predictions/core_eval_temporal_predictions.npz",
+    "external": "results/predictions/external_360_predictions.npz"
+  },
+  "historical_reference_parity_disclosure": {
+    "hardware": "NVIDIA GeForce RTX 5060 Ti (16 GB VRAM), NF4, batch size 1",
+    "lp_pred_mismatches_total": "0/7518",
+    "cc_pred_mismatches_total": "5/7518",
+    "routing_mismatches_total": "18/7518",
+    "unique_core_boundary_items": 3,
+    "external_mismatches_total": 0,
+    "note": "Informational disclosure of the archived paper GPU run only. New hardware runs always report actual observed discrepancies against frozen predictions without hardcoding expectations or overriding live decisions."
+  }
+}

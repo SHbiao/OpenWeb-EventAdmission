@@ -1,0 +1,22 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local reconstructed third-party text & GPU caches (never commit raw social text)
+local_data/
+local_cache/
+*.tmp
+*.log
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

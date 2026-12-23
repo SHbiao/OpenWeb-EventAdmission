@@ -1,0 +1,464 @@
+{
+  "description": "Frozen DEV Fit parameters and DEV Cal operating points (FPR <= 20%) for surface baselines, failure-aware fusion, and encoder heads. TF-IDF vocabulary is omitted from configs to prevent text-token leakage; refit deterministically from local DEV Fit via scripts/fit.py.",
+  "shared_encoders": {
+    "EVENTX_RoBERTa": {
+      "head": [
+        -1.456285680022626,
+        1.144207140720375
+      ],
+      "op": {
+        "status": "OK",
+        "threshold": 0.34412379047095343
+      },
+      "scale": [
+        2.8497713911138316,
+        4.143055789118236
+      ]
+    },
+    "EVENTX_T5": {
+      "head": [
+        -1.3107011344457948,
+        0.7981282578096631
+      ],
+      "op": {
+        "status": "OK",
+        "threshold": 0.30932660498311937
+      },
+      "scale": [
+        3.3069179505400257,
+        4.141362360150493
+      ]
+    },
+    "TFIDF_LR_hyperparams": {
+      "params": {
+        "lr__C": 1.0,
+        "lr__class_weight": "balanced"
+      },
+      "operating_point": {
+        "status": "OK",
+        "threshold": -0.06678543127880959
+      }
+    },
+    "BGE_M3_LR_meta": {
+      "params": {
+        "lr__C": 0.01,
+        "lr__class_weight": null
+      },
+      "intercept": -2.4062333750912597,
+      "operating_point": {
+        "status": "OK",
+        "threshold": -1.4309449410640616
+      }
+    }
+  },
+  "models": {
+    "Qwen2.5-7B": {
+      "scales": {
+        "alternate": [
+          -9.44785575048733,
+          10.985654201216455
+        ],
+        "d": [
+          -2.7850877192982457,
+          10.8380634901479
+        ],
+        "v": [
+          2.689583333333333,
+          9.63042689333227
+        ]
+      },
+      "direct_tau_fit": 0.4645744808447819,
+      "margin_route_cutoff_30pct": -0.5766712850207442,
+      "heads": {
+        "Direct": [
+          -2.1767259319099574,
+          2.2268899560998228
+        ],
+        "Mask_Fusion": [
+          -1.8695757183890125,
+          1.6534641178442526,
+          1.1372758827847207,
+          -0.5911900912254965
+        ],
+        "State_Fusion": [
+          -2.423478718408119,
+          1.4970061866220565,
+          1.2457053052580385,
+          -1.0458601528718106,
+          1.3060613021685534
+        ]
+      },
+      "operating_points": {
+        "Direct": {
+          "status": "OK",
+          "threshold": 0.25146722134208205
+        },
+        "Extract_Fallback": {
+          "fallback": 0.5,
+          "status": "OK",
+          "threshold": 7.25
+        },
+        "Extraction": {
+          "status": "OK",
+          "threshold": 7.25
+        },
+        "Extraction_FailOpen": {
+          "status": "INFEASIBLE_FPR_CAP",
+          "threshold": null
+        },
+        "Mask_Fusion": {
+          "status": "OK",
+          "threshold": 0.22524421621405974
+        },
+        "State_Fusion": {
+          "status": "OK",
+          "threshold": 0.2503490590657404
+        },
+        "Margin_Router": {
+          "status": "OK",
+          "threshold": 0.2503490590657404
+        }
+      }
+    },
+    "Mistral-7B": {
+      "scales": {
+        "alternate": [
+          -0.0829069200779727,
+          3.494909317654959
+        ],
+        "d": [
+          7.841587475633529,
+          6.4700614473406555
+        ],
+        "v": [
+          11.92168017456359,
+          9.26341528916564
+        ]
+      },
+      "direct_tau_fit": 0.30462037190953756,
+      "margin_route_cutoff_30pct": -0.5853885671451778,
+      "heads": {
+        "Direct": [
+          -1.6736049462940303,
+          1.6040915267246703
+        ],
+        "Mask_Fusion": [
+          -1.6600807957188704,
+          1.040995705217853,
+          1.4215471633807115,
+          -0.45674524251990856
+        ],
+        "State_Fusion": [
+          -2.1156055780940406,
+          1.03919307406807,
+          1.4219224077763808,
+          -0.019750353297957626,
+          0.4597369911358371
+        ]
+      },
+      "operating_points": {
+        "Direct": {
+          "status": "OK",
+          "threshold": 0.21527225938536854
+        },
+        "Extract_Fallback": {
+          "fallback": 12.375,
+          "status": "OK",
+          "threshold": 15.75
+        },
+        "Extraction": {
+          "status": "OK",
+          "threshold": 15.75
+        },
+        "Extraction_FailOpen": {
+          "status": "INFEASIBLE_FPR_CAP",
+          "threshold": null
+        },
+        "Mask_Fusion": {
+          "status": "OK",
+          "threshold": 0.23229219802963846
+        },
+        "State_Fusion": {
+          "status": "OK",
+          "threshold": 0.23268036699990416
+        },
+        "Margin_Router": {
+          "status": "OK",
+          "threshold": 0.2765347823893943
+        }
+      }
+    },
+    "Phi-4-mini": {
+      "scales": {
+        "alternate": [
+          -0.20760233918128654,
+          1.0782181088300054
+        ],
+        "d": [
+          1.1330409356725146,
+          2.634577563831579
+        ],
+        "v": [
+          3.824909747292419,
+          1.3750721973086095
+        ]
+      },
+      "direct_tau_fit": 0.3290694782455483,
+      "margin_route_cutoff_30pct": -0.47445936576719017,
+      "heads": {
+        "Direct": [
+          -1.858950791789968,
+          2.0031987147809738
+        ],
+        "Mask_Fusion": [
+          -2.0181863188819604,
+          1.6856859886924624,
+          0.6449735577957264,
+          0.3619243071076879
+        ],
+        "State_Fusion": [
+          -1.6225289474624431,
+          1.6195822795089407,
+          0.6749500867691047,
+          -0.5178173304498027,
+          0.1895276531177949
+        ]
+      },
+      "operating_points": {
+        "Direct": {
+          "status": "OK",
+          "threshold": 0.3058518280801372
+        },
+        "Extract_Fallback": {
+          "fallback": 4.5,
+          "status": "OK",
+          "threshold": 3.5
+        },
+        "Extraction": {
+          "status": "OK",
+          "threshold": 3.5
+        },
+        "Extraction_FailOpen": {
+          "status": "INFEASIBLE_FPR_CAP",
+          "threshold": null
+        },
+        "Mask_Fusion": {
+          "status": "OK",
+          "threshold": 0.22947888760858054
+        },
+        "State_Fusion": {
+          "status": "OK",
+          "threshold": 0.2141615180954897
+        },
+        "Margin_Router": {
+          "status": "OK",
+          "threshold": 0.2141615180954897
+        }
+      }
+    },
+    "GLM-4-9B": {
+      "scales": {
+        "alternate": [
+          -2.9228801169590644,
+          0.6933833074617913
+        ],
+        "d": [
+          -1.241837231968811,
+          0.5333242637366068
+        ],
+        "v": [
+          -0.4260204081632653,
+          0.501327977555717
+        ]
+      },
+      "direct_tau_fit": 0.570642013990787,
+      "margin_route_cutoff_30pct": -0.35156847859560497,
+      "heads": {
+        "Direct": [
+          -1.79875878652438,
+          1.821063640124916
+        ],
+        "Mask_Fusion": [
+          -2.8670699169708125,
+          1.0360108369216339,
+          1.1701931880401724,
+          1.075747904005472
+        ],
+        "State_Fusion": [
+          -1.7725067242848713,
+          0.9998402328611206,
+          1.182628660941529,
+          -1.4077297693899784,
+          0.4773231903002023
+        ]
+      },
+      "operating_points": {
+        "Direct": {
+          "status": "OK",
+          "threshold": 0.3667525623571305
+        },
+        "Extract_Fallback": {
+          "fallback": -0.75,
+          "status": "OK",
+          "threshold": -0.25
+        },
+        "Extraction": {
+          "status": "OK",
+          "threshold": -0.25
+        },
+        "Extraction_FailOpen": {
+          "status": "OK",
+          "threshold": 0.25
+        },
+        "Mask_Fusion": {
+          "status": "OK",
+          "threshold": 0.2672570279671434
+        },
+        "State_Fusion": {
+          "status": "OK",
+          "threshold": 0.254679037092481
+        },
+        "Margin_Router": {
+          "status": "OK",
+          "threshold": 0.23169411351272573
+        }
+      }
+    },
+    "Qwen3-14B": {
+      "scales": {
+        "alternate": [
+          -2.6910331384015596,
+          15.016312442839224
+        ],
+        "d": [
+          -4.088450292397661,
+          16.985682377645997
+        ],
+        "v": [
+          9.069130925507901,
+          13.743079398567083
+        ]
+      },
+      "direct_tau_fit": 0.5056288055698303,
+      "margin_route_cutoff_30pct": -0.6917590791326454,
+      "heads": {
+        "Direct": [
+          -2.476981509088894,
+          2.5107736481092386
+        ],
+        "Mask_Fusion": [
+          -2.715547041391065,
+          2.1265426393541422,
+          0.7156491252214545,
+          0.14596070274714437
+        ],
+        "State_Fusion": [
+          -2.5602282638684635,
+          2.098022304074699,
+          0.7381346057280894,
+          -0.43292009336612225,
+          0.1786255874555189
+        ]
+      },
+      "operating_points": {
+        "Direct": {
+          "status": "OK",
+          "threshold": 0.250377637938571
+        },
+        "Extract_Fallback": {
+          "fallback": 0.75,
+          "status": "OK",
+          "threshold": 15.5
+        },
+        "Extraction": {
+          "status": "OK",
+          "threshold": 15.5
+        },
+        "Extraction_FailOpen": {
+          "status": "INFEASIBLE_FPR_CAP",
+          "threshold": null
+        },
+        "Mask_Fusion": {
+          "status": "OK",
+          "threshold": 0.21418167366831092
+        },
+        "State_Fusion": {
+          "status": "OK",
+          "threshold": 0.21364983341664556
+        },
+        "Margin_Router": {
+          "status": "OK",
+          "threshold": 0.21364983341664556
+        }
+      }
+    },
+    "Gemma3-12B": {
+      "scales": {
+        "alternate": [
+          1.3428362573099415,
+          7.243855438543336
+        ],
+        "d": [
+          3.5889376218323585,
+          7.629105847679354
+        ],
+        "v": [
+          7.762820512820513,
+          4.62584507267844
+        ]
+      },
+      "direct_tau_fit": 0.6928809854926279,
+      "margin_route_cutoff_30pct": -0.21300005956717688,
+      "heads": {
+        "Direct": [
+          -3.8419559397527214,
+          4.441567617362121
+        ],
+        "Mask_Fusion": [
+          -4.0279941213451105,
+          3.0842366071984237,
+          2.235237894140202,
+          0.024373625502917023
+        ],
+        "State_Fusion": [
+          -4.000804188827942,
+          3.0808014994854025,
+          2.234475989764501,
+          -0.01899572189289185,
+          -0.017407867580960024
+        ]
+      },
+      "operating_points": {
+        "Direct": {
+          "status": "OK",
+          "threshold": 0.28699472419531896
+        },
+        "Extract_Fallback": {
+          "fallback": "+inf",
+          "status": "OK",
+          "threshold": 9.875
+        },
+        "Extraction": {
+          "status": "OK",
+          "threshold": 9.875
+        },
+        "Extraction_FailOpen": {
+          "status": "OK",
+          "threshold": 9.875
+        },
+        "Mask_Fusion": {
+          "status": "OK",
+          "threshold": 0.2636282016148869
+        },
+        "State_Fusion": {
+          "status": "OK",
+          "threshold": 0.26365733400525226
+        },
+        "Margin_Router": {
+          "status": "OK",
+          "threshold": 0.24252811173407243
+        }
+      }
+    }
+  }
+}

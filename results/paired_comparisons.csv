@@ -1,0 +1,385 @@
+dataset,comparison,metric,diff,ci95_low,ci95_high,n_valid_bootstraps,n_zero_pos_bootstraps,bootstrap_type
+Eval,LayerProbe (Nom) vs Direct,Retention,0.1162,0.0888,0.1458,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs Direct,FPR,-0.0229,-0.0417,-0.0049,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs Direct,F1,0.0801,0.0602,0.1019,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs Direct,AUROC,0.0649,0.0509,0.0802,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs Mask-Fusion,Retention,0.0604,0.0369,0.0846,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs Mask-Fusion,FPR,-0.0246,-0.0442,-0.0057,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs Mask-Fusion,F1,0.0490,0.0309,0.0675,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs Mask-Fusion,AUROC,0.0427,0.0306,0.0556,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs State-Fusion,Retention,0.0577,0.0345,0.0819,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs State-Fusion,FPR,-0.0255,-0.0446,-0.0069,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs State-Fusion,F1,0.0479,0.0302,0.0661,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs State-Fusion,AUROC,0.0407,0.0289,0.0532,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs Margin-Router,Retention,0.0604,0.0368,0.0847,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs Margin-Router,FPR,-0.0312,-0.0505,-0.0129,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs Margin-Router,F1,0.0532,0.0356,0.0714,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs Margin-Router,AUROC,0.0514,0.0384,0.0656,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs BGE-M3 + LR,Retention,0.0514,0.0065,0.0980,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs BGE-M3 + LR,FPR,-0.0457,-0.0833,-0.0086,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs BGE-M3 + LR,F1,0.0578,0.0235,0.0935,10000,0,stratified_platform_source_paired
+Eval,LayerProbe (Nom) vs BGE-M3 + LR,AUROC,0.0402,0.0207,0.0613,10000,0,stratified_platform_source_paired
+Eval,LayerProbe + Direct vs State-Fusion,Retention,0.0532,0.0324,0.0749,10000,0,stratified_platform_source_paired
+Eval,LayerProbe + Direct vs State-Fusion,FPR,-0.0233,-0.0399,-0.0075,10000,0,stratified_platform_source_paired
+Eval,LayerProbe + Direct vs State-Fusion,F1,0.0440,0.0282,0.0598,10000,0,stratified_platform_source_paired
+Eval,LayerProbe + Direct vs State-Fusion,AUROC,0.0377,0.0275,0.0487,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (Nom) vs Direct,Retention,0.1009,0.0698,0.1317,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (Nom) vs Direct,FPR,-0.0189,-0.0421,0.0045,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (Nom) vs Direct,F1,0.0695,0.0455,0.0936,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (Nom) vs Direct,AUROC,0.0537,0.0390,0.0689,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (Nom) vs State-Fusion,Retention,0.0423,0.0170,0.0665,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (Nom) vs State-Fusion,FPR,-0.0215,-0.0444,0.0013,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (Nom) vs State-Fusion,F1,0.0373,0.0168,0.0575,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (Nom) vs State-Fusion,AUROC,0.0296,0.0177,0.0417,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (Nom) vs Margin-Router,Retention,0.0450,0.0195,0.0694,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (Nom) vs Margin-Router,FPR,-0.0273,-0.0498,-0.0047,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (Nom) vs Margin-Router,F1,0.0426,0.0219,0.0631,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (Nom) vs Margin-Router,AUROC,0.0403,0.0272,0.0541,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (Nom) vs BGE-M3 + LR,Retention,0.0360,0.0026,0.0713,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (Nom) vs BGE-M3 + LR,FPR,-0.0418,-0.0674,-0.0169,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (Nom) vs BGE-M3 + LR,F1,0.0471,0.0225,0.0726,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (Nom) vs BGE-M3 + LR,AUROC,0.0291,0.0164,0.0423,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (CP) vs State-Fusion,Retention,0.0063,-0.0217,0.0325,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (CP) vs State-Fusion,FPR,-0.0576,-0.0802,-0.0353,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (CP) vs State-Fusion,F1,0.0446,0.0224,0.0670,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Fusion (CP) vs State-Fusion,AUROC,0.0296,0.0177,0.0417,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs Direct,Retention,0.1261,0.0921,0.1613,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs Direct,FPR,-0.0295,-0.0528,-0.0061,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs Direct,F1,0.0901,0.0647,0.1159,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs Direct,AUROC,0.0690,0.0531,0.0859,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs State-Fusion,Retention,0.0676,0.0387,0.0975,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs State-Fusion,FPR,-0.0321,-0.0560,-0.0083,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs State-Fusion,F1,0.0579,0.0351,0.0808,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs State-Fusion,AUROC,0.0449,0.0312,0.0593,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs Margin-Router,Retention,0.0703,0.0412,0.1000,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs Margin-Router,FPR,-0.0378,-0.0616,-0.0139,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs Margin-Router,F1,0.0631,0.0408,0.0860,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs Margin-Router,AUROC,0.0556,0.0408,0.0715,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs BGE-M3 + LR,Retention,0.0613,0.0237,0.1013,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs BGE-M3 + LR,FPR,-0.0523,-0.0814,-0.0239,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs BGE-M3 + LR,F1,0.0677,0.0399,0.0967,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs BGE-M3 + LR,AUROC,0.0444,0.0299,0.0602,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs LayerProbe (Nom),Retention,0.0099,-0.0075,0.0260,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs LayerProbe (Nom),FPR,-0.0066,-0.0226,0.0097,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs LayerProbe (Nom),F1,0.0099,-0.0046,0.0246,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (Nom) vs LayerProbe (Nom),AUROC,0.0042,-0.0021,0.0104,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (CP) vs State-Fusion,Retention,0.0405,0.0110,0.0699,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (CP) vs State-Fusion,FPR,-0.0611,-0.0845,-0.0381,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (CP) vs State-Fusion,F1,0.0651,0.0420,0.0884,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (CP) vs State-Fusion,AUROC,0.0449,0.0312,0.0593,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (CP) vs Margin-Router,Retention,0.0432,0.0134,0.0726,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (CP) vs Margin-Router,FPR,-0.0668,-0.0902,-0.0440,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (CP) vs Margin-Router,F1,0.0703,0.0478,0.0938,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (CP) vs Margin-Router,AUROC,0.0556,0.0408,0.0715,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (CP) vs BGE-M3 + LR,Retention,0.0342,-0.0028,0.0726,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (CP) vs BGE-M3 + LR,FPR,-0.0814,-0.1116,-0.0518,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (CP) vs BGE-M3 + LR,F1,0.0749,0.0471,0.1042,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (CP) vs BGE-M3 + LR,AUROC,0.0444,0.0299,0.0602,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (CP) vs LayerProbe (Nom),Retention,-0.0171,-0.0370,0.0010,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (CP) vs LayerProbe (Nom),FPR,-0.0356,-0.0515,-0.0197,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (CP) vs LayerProbe (Nom),F1,0.0171,0.0011,0.0331,10000,0,stratified_platform_source_paired
+Eval,ConfCascade-Probe (CP) vs LayerProbe (Nom),AUROC,0.0042,-0.0021,0.0104,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs Direct,Retention,0.0729,-0.0208,0.1667,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs Direct,FPR,-0.0106,-0.0256,0.0037,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs Direct,F1,0.0704,0.0040,0.1398,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs Direct,AUROC,0.0363,0.0058,0.0738,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs Mask-Fusion,Retention,0.0625,-0.0303,0.1569,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs Mask-Fusion,FPR,-0.0122,-0.0289,0.0037,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs Mask-Fusion,F1,0.0684,-0.0017,0.1387,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs Mask-Fusion,AUROC,0.0293,0.0011,0.0628,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs State-Fusion,Retention,0.0312,-0.0667,0.1333,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs State-Fusion,FPR,-0.0128,-0.0289,0.0027,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs State-Fusion,F1,0.0573,-0.0120,0.1276,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs State-Fusion,AUROC,0.0270,-0.0007,0.0598,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs Margin-Router,Retention,0.0312,-0.0877,0.1459,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs Margin-Router,FPR,-0.0096,-0.0241,0.0047,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs Margin-Router,F1,0.0483,-0.0254,0.1214,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs Margin-Router,AUROC,0.0277,-0.0035,0.0658,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs BGE-M3 + LR,Retention,0.1042,-0.0357,0.2778,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs BGE-M3 + LR,FPR,-0.0059,-0.0344,0.0212,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs BGE-M3 + LR,F1,0.0743,-0.0454,0.1957,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe (Nom) vs BGE-M3 + LR,AUROC,0.0704,0.0107,0.1423,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe + Direct vs State-Fusion,Retention,0.0104,-0.0965,0.1061,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe + Direct vs State-Fusion,FPR,-0.0170,-0.0311,-0.0027,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe + Direct vs State-Fusion,F1,0.0627,-0.0082,0.1289,10000,0,stratified_platform_source_paired
+Temporal,LayerProbe + Direct vs State-Fusion,AUROC,0.0275,0.0048,0.0552,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (Nom) vs Direct,Retention,-0.0208,-0.1771,0.1250,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (Nom) vs Direct,FPR,-0.0309,-0.0473,-0.0143,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (Nom) vs Direct,F1,0.1006,-0.0119,0.2102,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (Nom) vs Direct,AUROC,0.0208,-0.0117,0.0597,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (Nom) vs State-Fusion,Retention,-0.0625,-0.2222,0.0778,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (Nom) vs State-Fusion,FPR,-0.0330,-0.0485,-0.0177,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (Nom) vs State-Fusion,F1,0.0875,-0.0239,0.1902,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (Nom) vs State-Fusion,AUROC,0.0115,-0.0180,0.0431,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (Nom) vs Margin-Router,Retention,-0.0625,-0.2308,0.0833,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (Nom) vs Margin-Router,FPR,-0.0298,-0.0450,-0.0144,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (Nom) vs Margin-Router,F1,0.0786,-0.0353,0.1825,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (Nom) vs Margin-Router,AUROC,0.0121,-0.0217,0.0519,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (Nom) vs BGE-M3 + LR,Retention,0.0104,-0.0882,0.1026,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (Nom) vs BGE-M3 + LR,FPR,-0.0261,-0.0476,-0.0064,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (Nom) vs BGE-M3 + LR,F1,0.1046,0.0188,0.1878,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (Nom) vs BGE-M3 + LR,AUROC,0.0548,0.0094,0.1121,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (CP) vs State-Fusion,Retention,-0.1146,-0.2917,0.0333,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (CP) vs State-Fusion,FPR,-0.0431,-0.0594,-0.0275,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (CP) vs State-Fusion,F1,0.1089,-0.0243,0.2300,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Fusion (CP) vs State-Fusion,AUROC,0.0115,-0.0180,0.0431,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs Direct,Retention,0.0417,-0.1296,0.2083,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs Direct,FPR,-0.0256,-0.0430,-0.0084,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs Direct,F1,0.1108,-0.0005,0.2215,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs Direct,AUROC,0.0288,-0.0105,0.0714,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs State-Fusion,Retention,0.0000,-0.1944,0.1833,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs State-Fusion,FPR,-0.0277,-0.0457,-0.0100,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs State-Fusion,F1,0.0977,-0.0232,0.2116,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs State-Fusion,AUROC,0.0194,-0.0173,0.0568,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs Margin-Router,Retention,0.0000,-0.2083,0.1923,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs Margin-Router,FPR,-0.0245,-0.0414,-0.0078,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs Margin-Router,F1,0.0888,-0.0361,0.2054,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs Margin-Router,AUROC,0.0201,-0.0203,0.0634,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs BGE-M3 + LR,Retention,0.0729,0.0000,0.2222,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs BGE-M3 + LR,FPR,-0.0208,-0.0442,0.0011,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs BGE-M3 + LR,F1,0.1147,0.0206,0.2160,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs BGE-M3 + LR,AUROC,0.0628,0.0155,0.1204,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs LayerProbe (Nom),Retention,-0.0312,-0.1429,0.0595,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs LayerProbe (Nom),FPR,-0.0149,-0.0257,-0.0037,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs LayerProbe (Nom),F1,0.0404,-0.0355,0.1111,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (Nom) vs LayerProbe (Nom),AUROC,-0.0076,-0.0236,0.0054,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (CP) vs State-Fusion,Retention,-0.0104,-0.1979,0.1548,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (CP) vs State-Fusion,FPR,-0.0410,-0.0585,-0.0241,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (CP) vs State-Fusion,F1,0.1550,0.0294,0.2719,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (CP) vs State-Fusion,AUROC,0.0194,-0.0173,0.0568,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (CP) vs Margin-Router,Retention,-0.0104,-0.2111,0.1667,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (CP) vs Margin-Router,FPR,-0.0378,-0.0543,-0.0220,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (CP) vs Margin-Router,F1,0.1461,0.0154,0.2649,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (CP) vs Margin-Router,AUROC,0.0201,-0.0203,0.0634,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (CP) vs BGE-M3 + LR,Retention,0.0625,-0.0238,0.2130,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (CP) vs BGE-M3 + LR,FPR,-0.0341,-0.0579,-0.0127,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (CP) vs BGE-M3 + LR,F1,0.1720,0.0749,0.2786,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (CP) vs BGE-M3 + LR,AUROC,0.0628,0.0155,0.1204,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (CP) vs LayerProbe (Nom),Retention,-0.0417,-0.1458,0.0333,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (CP) vs LayerProbe (Nom),FPR,-0.0282,-0.0411,-0.0158,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (CP) vs LayerProbe (Nom),F1,0.0977,0.0136,0.1816,10000,0,stratified_platform_source_paired
+Temporal,ConfCascade-Probe (CP) vs LayerProbe (Nom),AUROC,-0.0076,-0.0236,0.0054,10000,0,stratified_platform_source_paired
+CrisisLexT26,LayerProbe (Nom) vs Direct,Retention,0.0159,-0.0215,0.0492,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,LayerProbe (Nom) vs Direct,FPR,-0.0733,-0.1284,-0.0169,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,LayerProbe (Nom) vs Direct,F1,0.0341,0.0066,0.0600,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,LayerProbe (Nom) vs Direct,AUROC,0.0433,0.0177,0.0690,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,LayerProbe (Nom) vs BGE-M3 + LR,Retention,-0.0159,-0.1067,0.0897,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,LayerProbe (Nom) vs BGE-M3 + LR,FPR,-0.0844,-0.1971,0.0231,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,LayerProbe (Nom) vs BGE-M3 + LR,F1,0.0103,-0.0446,0.0783,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,LayerProbe (Nom) vs BGE-M3 + LR,AUROC,0.0803,0.0044,0.1634,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,LayerProbe (Nom) vs State-Fusion (Nom),Retention,-0.0810,-0.1084,-0.0532,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,LayerProbe (Nom) vs State-Fusion (Nom),FPR,-0.1156,-0.1740,-0.0521,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,LayerProbe (Nom) vs State-Fusion (Nom),F1,-0.0178,-0.0454,0.0113,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,LayerProbe (Nom) vs State-Fusion (Nom),AUROC,0.0023,-0.0229,0.0269,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs LayerProbe (Nom),Retention,-0.0175,-0.0755,0.0319,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs LayerProbe (Nom),FPR,-0.0467,-0.0876,-0.0084,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs LayerProbe (Nom),F1,0.0028,-0.0345,0.0325,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs LayerProbe (Nom),AUROC,0.0027,-0.0303,0.0296,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs BGE-M3 + LR,Retention,-0.0333,-0.0884,0.0246,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs BGE-M3 + LR,FPR,-0.1311,-0.2222,-0.0450,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs BGE-M3 + LR,F1,0.0131,-0.0262,0.0570,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs BGE-M3 + LR,AUROC,0.0830,0.0318,0.1378,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs State-Fusion (Nom),Retention,-0.0984,-0.1683,-0.0359,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs State-Fusion (Nom),FPR,-0.1622,-0.2235,-0.1039,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs State-Fusion (Nom),F1,-0.0150,-0.0615,0.0265,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs State-Fusion (Nom),AUROC,0.0050,-0.0369,0.0424,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs ConfCascade-Probe (Nom),Retention,-0.0333,-0.0486,-0.0193,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs ConfCascade-Probe (Nom),FPR,-0.0533,-0.0714,-0.0362,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs ConfCascade-Probe (Nom),F1,-0.0057,-0.0187,0.0067,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs ConfCascade-Probe (Nom),AUROC,0.0000,0.0000,0.0000,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (Nom) vs LayerProbe (Nom),Retention,0.0159,-0.0350,0.0583,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (Nom) vs LayerProbe (Nom),FPR,0.0067,-0.0357,0.0440,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (Nom) vs LayerProbe (Nom),F1,0.0085,-0.0224,0.0334,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (Nom) vs LayerProbe (Nom),AUROC,0.0027,-0.0303,0.0296,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs LayerProbe (CP),Retention,0.0397,-0.0098,0.0881,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs LayerProbe (CP),FPR,0.0289,-0.0137,0.0702,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs LayerProbe (CP),F1,0.0167,-0.0145,0.0458,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Probe (CP) vs LayerProbe (CP),AUROC,0.0027,-0.0303,0.0296,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,LayerProbe (CP) vs LayerProbe (Nom),Retention,-0.0571,-0.0754,-0.0394,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,LayerProbe (CP) vs LayerProbe (Nom),FPR,-0.0756,-0.1053,-0.0493,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,LayerProbe (CP) vs LayerProbe (Nom),F1,-0.0139,-0.0300,0.0022,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,LayerProbe (CP) vs LayerProbe (Nom),AUROC,0.0000,0.0000,0.0000,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,State-Fusion (CP) vs State-Fusion (Nom),Retention,-0.0365,-0.0537,-0.0201,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,State-Fusion (CP) vs State-Fusion (Nom),FPR,-0.0933,-0.1198,-0.0670,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,State-Fusion (CP) vs State-Fusion (Nom),F1,0.0041,-0.0097,0.0188,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,State-Fusion (CP) vs State-Fusion (Nom),AUROC,0.0000,0.0000,0.0000,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Fusion (CP) vs State-Fusion (Nom),Retention,-0.0413,-0.1046,0.0089,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Fusion (CP) vs State-Fusion (Nom),FPR,-0.0822,-0.1530,-0.0169,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Fusion (CP) vs State-Fusion (Nom),F1,-0.0015,-0.0393,0.0296,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Fusion (CP) vs State-Fusion (Nom),AUROC,0.0017,-0.0428,0.0388,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Fusion (CP) vs State-Fusion (CP),Retention,-0.0048,-0.0594,0.0441,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Fusion (CP) vs State-Fusion (CP),FPR,0.0111,-0.0548,0.0741,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Fusion (CP) vs State-Fusion (CP),F1,-0.0056,-0.0391,0.0230,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Fusion (CP) vs State-Fusion (CP),AUROC,0.0017,-0.0428,0.0388,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Fusion (CP) vs ConfCascade-Fusion (Nom),Retention,-0.0429,-0.0660,-0.0222,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Fusion (CP) vs ConfCascade-Fusion (Nom),FPR,-0.0889,-0.1210,-0.0584,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Fusion (CP) vs ConfCascade-Fusion (Nom),F1,-0.0005,-0.0189,0.0182,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,ConfCascade-Fusion (CP) vs ConfCascade-Fusion (Nom),AUROC,0.0000,0.0000,0.0000,10000,0,Cluster_Bootstrap_Primary
+CrisisLexT26,LayerProbe (Nom) vs Direct,Retention,0.0159,-0.0152,0.0471,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,LayerProbe (Nom) vs Direct,FPR,-0.0733,-0.1312,-0.0149,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,LayerProbe (Nom) vs Direct,F1,0.0341,0.0091,0.0596,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,LayerProbe (Nom) vs Direct,AUROC,0.0433,0.0163,0.0718,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,LayerProbe (Nom) vs BGE-M3 + LR,Retention,-0.0159,-0.0850,0.0567,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,LayerProbe (Nom) vs BGE-M3 + LR,FPR,-0.0844,-0.1899,0.0171,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,LayerProbe (Nom) vs BGE-M3 + LR,F1,0.0103,-0.0370,0.0614,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,LayerProbe (Nom) vs BGE-M3 + LR,AUROC,0.0803,0.0183,0.1462,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,LayerProbe (Nom) vs State-Fusion (Nom),Retention,-0.0810,-0.1121,-0.0501,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,LayerProbe (Nom) vs State-Fusion (Nom),FPR,-0.1156,-0.1746,-0.0573,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,LayerProbe (Nom) vs State-Fusion (Nom),F1,-0.0178,-0.0440,0.0091,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,LayerProbe (Nom) vs State-Fusion (Nom),AUROC,0.0023,-0.0246,0.0297,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs LayerProbe (Nom),Retention,-0.0175,-0.0514,0.0143,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs LayerProbe (Nom),FPR,-0.0467,-0.0915,-0.0041,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs LayerProbe (Nom),F1,0.0028,-0.0215,0.0256,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs LayerProbe (Nom),AUROC,0.0027,-0.0213,0.0255,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs BGE-M3 + LR,Retention,-0.0333,-0.0855,0.0200,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs BGE-M3 + LR,FPR,-0.1311,-0.2161,-0.0529,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs BGE-M3 + LR,F1,0.0131,-0.0242,0.0526,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs BGE-M3 + LR,AUROC,0.0830,0.0398,0.1283,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs State-Fusion (Nom),Retention,-0.0984,-0.1426,-0.0579,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs State-Fusion (Nom),FPR,-0.1622,-0.2347,-0.0922,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs State-Fusion (Nom),F1,-0.0150,-0.0500,0.0190,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs State-Fusion (Nom),AUROC,0.0050,-0.0322,0.0422,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs ConfCascade-Probe (Nom),Retention,-0.0333,-0.0490,-0.0190,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs ConfCascade-Probe (Nom),FPR,-0.0533,-0.0738,-0.0342,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs ConfCascade-Probe (Nom),F1,-0.0057,-0.0173,0.0052,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs ConfCascade-Probe (Nom),AUROC,0.0000,0.0000,0.0000,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (Nom) vs LayerProbe (Nom),Retention,0.0159,-0.0159,0.0463,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (Nom) vs LayerProbe (Nom),FPR,0.0067,-0.0360,0.0485,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (Nom) vs LayerProbe (Nom),F1,0.0085,-0.0136,0.0297,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (Nom) vs LayerProbe (Nom),AUROC,0.0027,-0.0213,0.0255,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs LayerProbe (CP),Retention,0.0397,0.0090,0.0712,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs LayerProbe (CP),FPR,0.0289,-0.0137,0.0732,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs LayerProbe (CP),F1,0.0167,-0.0066,0.0404,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Probe (CP) vs LayerProbe (CP),AUROC,0.0027,-0.0213,0.0255,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,LayerProbe (CP) vs LayerProbe (Nom),Retention,-0.0571,-0.0762,-0.0400,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,LayerProbe (CP) vs LayerProbe (Nom),FPR,-0.0756,-0.1061,-0.0473,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,LayerProbe (CP) vs LayerProbe (Nom),F1,-0.0139,-0.0297,0.0014,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,LayerProbe (CP) vs LayerProbe (Nom),AUROC,0.0000,0.0000,0.0000,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,State-Fusion (CP) vs State-Fusion (Nom),Retention,-0.0365,-0.0540,-0.0208,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,State-Fusion (CP) vs State-Fusion (Nom),FPR,-0.0933,-0.1232,-0.0647,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,State-Fusion (CP) vs State-Fusion (Nom),F1,0.0041,-0.0093,0.0178,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,State-Fusion (CP) vs State-Fusion (Nom),AUROC,0.0000,0.0000,0.0000,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Fusion (CP) vs State-Fusion (Nom),Retention,-0.0413,-0.0825,-0.0049,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Fusion (CP) vs State-Fusion (Nom),FPR,-0.0822,-0.1456,-0.0214,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Fusion (CP) vs State-Fusion (Nom),F1,-0.0015,-0.0303,0.0257,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Fusion (CP) vs State-Fusion (Nom),AUROC,0.0017,-0.0336,0.0349,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Fusion (CP) vs State-Fusion (CP),Retention,-0.0048,-0.0413,0.0300,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Fusion (CP) vs State-Fusion (CP),FPR,0.0111,-0.0571,0.0776,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Fusion (CP) vs State-Fusion (CP),F1,-0.0056,-0.0329,0.0218,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Fusion (CP) vs State-Fusion (CP),AUROC,0.0017,-0.0336,0.0349,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Fusion (CP) vs ConfCascade-Fusion (Nom),Retention,-0.0429,-0.0641,-0.0238,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Fusion (CP) vs ConfCascade-Fusion (Nom),FPR,-0.0889,-0.1235,-0.0578,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Fusion (CP) vs ConfCascade-Fusion (Nom),F1,-0.0005,-0.0165,0.0147,10000,0,Document_Bootstrap_Reference
+CrisisLexT26,ConfCascade-Fusion (CP) vs ConfCascade-Fusion (Nom),AUROC,0.0000,0.0000,0.0000,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,LayerProbe (Nom) vs Direct,Retention,0.3333,0.1333,0.5417,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,LayerProbe (Nom) vs Direct,FPR,-0.0294,-0.0648,0.0077,10000,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,LayerProbe (Nom) vs Direct,F1,0.1624,0.0497,0.2767,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,LayerProbe (Nom) vs Direct,AUROC,0.1513,0.0897,0.2167,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,LayerProbe (Nom) vs BGE-M3 + LR,Retention,0.1333,-0.1111,0.3500,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,LayerProbe (Nom) vs BGE-M3 + LR,FPR,0.0216,-0.0190,0.0627,10000,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,LayerProbe (Nom) vs BGE-M3 + LR,F1,0.0242,-0.1104,0.1503,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,LayerProbe (Nom) vs BGE-M3 + LR,AUROC,0.0716,-0.0224,0.1465,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,LayerProbe (Nom) vs State-Fusion (Nom),Retention,0.1667,0.0000,0.3753,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,LayerProbe (Nom) vs State-Fusion (Nom),FPR,-0.0118,-0.0448,0.0219,10000,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,LayerProbe (Nom) vs State-Fusion (Nom),F1,0.0665,-0.0232,0.1709,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,LayerProbe (Nom) vs State-Fusion (Nom),AUROC,0.0870,0.0378,0.1389,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs LayerProbe (Nom),Retention,-0.1000,-0.2222,-0.0208,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs LayerProbe (Nom),FPR,-0.0569,-0.0762,-0.0382,10000,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs LayerProbe (Nom),F1,0.0867,0.0029,0.1627,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs LayerProbe (Nom),AUROC,0.0007,-0.0281,0.0351,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs BGE-M3 + LR,Retention,0.0333,-0.1875,0.2222,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs BGE-M3 + LR,FPR,-0.0353,-0.0709,0.0010,10000,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs BGE-M3 + LR,F1,0.1109,-0.0269,0.2300,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs BGE-M3 + LR,AUROC,0.0723,0.0081,0.1207,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs State-Fusion (Nom),Retention,0.0667,-0.1667,0.3125,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs State-Fusion (Nom),FPR,-0.0686,-0.1021,-0.0364,10000,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs State-Fusion (Nom),F1,0.1532,0.0200,0.2885,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs State-Fusion (Nom),AUROC,0.0876,0.0307,0.1624,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs ConfCascade-Probe (Nom),Retention,-0.0500,-0.1190,0.0000,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs ConfCascade-Probe (Nom),FPR,-0.0235,-0.0359,-0.0127,10000,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs ConfCascade-Probe (Nom),F1,0.0389,-0.0051,0.0802,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs ConfCascade-Probe (Nom),AUROC,0.0000,0.0000,0.0000,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (Nom) vs LayerProbe (Nom),Retention,-0.0500,-0.1333,0.0417,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (Nom) vs LayerProbe (Nom),FPR,-0.0333,-0.0496,-0.0176,10000,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (Nom) vs LayerProbe (Nom),F1,0.0478,-0.0112,0.1064,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (Nom) vs LayerProbe (Nom),AUROC,0.0007,-0.0281,0.0351,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs LayerProbe (CP),Retention,-0.0500,-0.1333,0.0417,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs LayerProbe (CP),FPR,-0.0314,-0.0472,-0.0158,10000,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs LayerProbe (CP),F1,0.0530,-0.0083,0.1184,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs LayerProbe (CP),AUROC,0.0007,-0.0281,0.0351,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,LayerProbe (CP) vs LayerProbe (Nom),Retention,-0.0500,-0.1190,0.0000,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,LayerProbe (CP) vs LayerProbe (Nom),FPR,-0.0255,-0.0372,-0.0152,10000,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,LayerProbe (CP) vs LayerProbe (Nom),F1,0.0338,-0.0095,0.0680,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,LayerProbe (CP) vs LayerProbe (Nom),AUROC,0.0000,0.0000,0.0000,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,State-Fusion (CP) vs State-Fusion (Nom),Retention,-0.1333,-0.2222,-0.0556,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,State-Fusion (CP) vs State-Fusion (Nom),FPR,-0.0373,-0.0473,-0.0274,10000,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,State-Fusion (CP) vs State-Fusion (Nom),F1,0.0029,-0.0688,0.0746,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,State-Fusion (CP) vs State-Fusion (Nom),AUROC,0.0000,0.0000,0.0000,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs State-Fusion (Nom),Retention,-0.1500,-0.2833,0.0000,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs State-Fusion (Nom),FPR,-0.0971,-0.1257,-0.0699,10000,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs State-Fusion (Nom),F1,0.1455,0.0216,0.2841,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs State-Fusion (Nom),AUROC,0.0643,0.0197,0.1288,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs State-Fusion (CP),Retention,-0.0167,-0.1667,0.1458,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs State-Fusion (CP),FPR,-0.0598,-0.0838,-0.0380,10000,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs State-Fusion (CP),F1,0.1426,0.0375,0.2675,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs State-Fusion (CP),AUROC,0.0643,0.0197,0.1288,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs ConfCascade-Fusion (Nom),Retention,-0.1000,-0.2424,-0.0185,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs ConfCascade-Fusion (Nom),FPR,-0.0255,-0.0382,-0.0141,10000,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs ConfCascade-Fusion (Nom),F1,0.0270,-0.0727,0.1117,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs ConfCascade-Fusion (Nom),AUROC,0.0000,0.0000,0.0000,9998,2,Cluster_Bootstrap_Primary
+RumourEval2019_Reddit,LayerProbe (Nom) vs Direct,Retention,0.3333,0.0476,0.5625,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,LayerProbe (Nom) vs Direct,FPR,-0.0294,-0.0595,0.0010,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,LayerProbe (Nom) vs Direct,F1,0.1624,0.0289,0.2846,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,LayerProbe (Nom) vs Direct,AUROC,0.1513,0.0595,0.2497,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,LayerProbe (Nom) vs BGE-M3 + LR,Retention,0.1333,-0.0833,0.4048,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,LayerProbe (Nom) vs BGE-M3 + LR,FPR,0.0216,-0.0238,0.0655,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,LayerProbe (Nom) vs BGE-M3 + LR,F1,0.0242,-0.1217,0.1745,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,LayerProbe (Nom) vs BGE-M3 + LR,AUROC,0.0716,-0.0108,0.1776,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,LayerProbe (Nom) vs State-Fusion (Nom),Retention,0.1667,-0.0606,0.3958,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,LayerProbe (Nom) vs State-Fusion (Nom),FPR,-0.0118,-0.0419,0.0178,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,LayerProbe (Nom) vs State-Fusion (Nom),F1,0.0665,-0.0342,0.1769,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,LayerProbe (Nom) vs State-Fusion (Nom),AUROC,0.0870,0.0007,0.1776,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs LayerProbe (Nom),Retention,-0.1000,-0.2143,-0.0185,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs LayerProbe (Nom),FPR,-0.0569,-0.0784,-0.0370,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs LayerProbe (Nom),F1,0.0867,-0.0021,0.1696,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs LayerProbe (Nom),AUROC,0.0007,-0.0356,0.0303,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs BGE-M3 + LR,Retention,0.0333,-0.1556,0.2619,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs BGE-M3 + LR,FPR,-0.0353,-0.0729,0.0010,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs BGE-M3 + LR,F1,0.1109,-0.0172,0.2406,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs BGE-M3 + LR,AUROC,0.0723,0.0146,0.1443,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs State-Fusion (Nom),Retention,0.0667,-0.2121,0.3333,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs State-Fusion (Nom),FPR,-0.0686,-0.0994,-0.0377,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs State-Fusion (Nom),F1,0.1532,-0.0031,0.2981,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs State-Fusion (Nom),AUROC,0.0876,-0.0271,0.1952,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs ConfCascade-Probe (Nom),Retention,-0.0500,-0.1042,0.0000,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs ConfCascade-Probe (Nom),FPR,-0.0235,-0.0355,-0.0129,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs ConfCascade-Probe (Nom),F1,0.0389,-0.0043,0.0831,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs ConfCascade-Probe (Nom),AUROC,0.0000,0.0000,0.0000,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (Nom) vs LayerProbe (Nom),Retention,-0.0500,-0.1429,0.0303,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (Nom) vs LayerProbe (Nom),FPR,-0.0333,-0.0522,-0.0155,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (Nom) vs LayerProbe (Nom),F1,0.0478,-0.0200,0.1111,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (Nom) vs LayerProbe (Nom),AUROC,0.0007,-0.0356,0.0303,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs LayerProbe (CP),Retention,-0.0500,-0.1429,0.0303,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs LayerProbe (CP),FPR,-0.0314,-0.0490,-0.0145,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs LayerProbe (CP),F1,0.0530,-0.0169,0.1231,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Probe (CP) vs LayerProbe (CP),AUROC,0.0007,-0.0356,0.0303,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,LayerProbe (CP) vs LayerProbe (Nom),Retention,-0.0500,-0.1042,0.0000,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,LayerProbe (CP) vs LayerProbe (Nom),FPR,-0.0255,-0.0376,-0.0149,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,LayerProbe (CP) vs LayerProbe (Nom),F1,0.0338,-0.0067,0.0720,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,LayerProbe (CP) vs LayerProbe (Nom),AUROC,0.0000,0.0000,0.0000,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,State-Fusion (CP) vs State-Fusion (Nom),Retention,-0.1333,-0.2167,-0.0556,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,State-Fusion (CP) vs State-Fusion (Nom),FPR,-0.0373,-0.0490,-0.0262,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,State-Fusion (CP) vs State-Fusion (Nom),F1,0.0029,-0.0677,0.0700,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,State-Fusion (CP) vs State-Fusion (Nom),AUROC,0.0000,0.0000,0.0000,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs State-Fusion (Nom),Retention,-0.1500,-0.3333,0.0000,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs State-Fusion (Nom),FPR,-0.0971,-0.1240,-0.0712,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs State-Fusion (Nom),F1,0.1455,-0.0121,0.2882,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs State-Fusion (Nom),AUROC,0.0643,-0.0135,0.1358,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs State-Fusion (CP),Retention,-0.0167,-0.2273,0.1667,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs State-Fusion (CP),FPR,-0.0598,-0.0833,-0.0380,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs State-Fusion (CP),F1,0.1426,-0.0138,0.2844,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs State-Fusion (CP),AUROC,0.0643,-0.0135,0.1358,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs ConfCascade-Fusion (Nom),Retention,-0.1000,-0.2121,-0.0167,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs ConfCascade-Fusion (Nom),FPR,-0.0255,-0.0375,-0.0149,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs ConfCascade-Fusion (Nom),F1,0.0270,-0.0688,0.1161,10000,0,Document_Bootstrap_Reference
+RumourEval2019_Reddit,ConfCascade-Fusion (CP) vs ConfCascade-Fusion (Nom),AUROC,0.0000,0.0000,0.0000,10000,0,Document_Bootstrap_Reference

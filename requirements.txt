@@ -1,0 +1,12 @@
+# Core CPU dependencies (Level A replay, Level B refitting, data preparation, evaluation, tests)
+numpy>=1.24.0
+scipy>=1.10.0
+scikit-learn>=1.3.0
+pytest>=7.0.0
+
+# Optional GPU inference dependencies (Level C fresh GPU inference)
+# Install appropriate CUDA-enabled PyTorch wheel before transformers/bitsandbytes:
+# torch>=2.2.0
+# transformers>=4.45.0
+# accelerate>=0.34.0
+# bitsandbytes>=0.43.0

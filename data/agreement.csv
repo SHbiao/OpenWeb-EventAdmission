@@ -1,0 +1,20 @@
+benchmark,subset,stratum,n_double_annotated,n_disagreements,raw_agreement,cohens_kappa,kappa_ci95_low,kappa_ci95_high,gwets_ac1
+core,planned_double_all,All,776,44,0.9433,0.8503,0.8059,0.8905,
+core,planned_double_all,Bluesky (Challenge),13,0,1.0000,,,,1.0000
+core,planned_double_all,Bluesky (Random),395,11,0.9722,,,,0.9688
+core,planned_double_all,Bluesky (Topic),76,6,0.9211,,,,0.8448
+core,planned_double_all,Twitter/X (Storyline),205,23,0.8878,,,,0.7786
+core,planned_double_all,Twitter/X (Topic),87,4,0.9540,,,,0.9221
+core,supplemental_double_dev_fit,All,97,9,0.9072,0.7543,0.5894,0.8923,
+core,planned_double_dev_fit,All,93,3,0.9677,0.9169,0.8193,1.0000,
+core,planned_double_dev_cal,All,178,13,0.9270,0.8388,0.7499,0.9166,
+core,planned_double_eval,All,314,23,0.9268,0.8317,0.7639,0.8935,
+core,planned_double_temporal,All,191,5,0.9738,0.7484,0.4813,0.9306,
+external,external_combined,All,360,19,0.9472,0.8767,0.8197,0.9268,0.9078
+external,crisislext26,All,180,16,0.9111,0.8194,0.7329,0.8984,0.8253
+external,rumoureval_reddit,All,180,3,0.9833,0.8335,0.5714,1.0000,0.9815
+external,crisislext26,Related and informative,90,9,0.9000,0.7556,0.5888,0.8944,0.8316
+external,crisislext26,Related - but not informative,60,7,0.8833,0.7635,0.5852,0.9000,0.7698
+external,crisislext26,Not related,30,0,1.0000,1.0000,1.0000,1.0000,1.0000
+external,rumoureval_reddit,source_submission,40,3,0.9250,0.6875,0.2537,1.0000,0.9017
+external,rumoureval_reddit,reply_comment,140,0,1.0000,1.0000,1.0000,1.0000,1.0000

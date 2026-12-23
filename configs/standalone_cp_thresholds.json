@@ -1,0 +1,218 @@
+{
+  "description": "Standalone Clopper-Pearson (CP) calibration thresholds fitted strictly on DEV Cal (n=178, n_neg=118, alpha=0.20, delta=0.15, max_fp=18).",
+  "calibration_rule": {
+    "alpha": 0.2,
+    "delta": 0.15,
+    "n_cal": 178,
+    "n_cal_neg": 118,
+    "max_fp_nominal": 23,
+    "max_fp_cp": 18,
+    "tie_break": "maximize (cal_TP, -cal_FP, threshold)"
+  },
+  "models": {
+    "Qwen2.5-7B": {
+      "State_Fusion_Nom": {
+        "threshold": 0.2503490590657404,
+        "threshold_repr": "0.2503490590657404",
+        "cal_TP": 51,
+        "cal_FP": 21,
+        "cal_FPR": 0.17796610169491525,
+        "cal_Retention": 0.85
+      },
+      "State_Fusion_CP": {
+        "threshold": 0.31392478050267036,
+        "threshold_repr": "0.31392478050267036",
+        "cal_TP": 49,
+        "cal_FP": 18,
+        "cal_FPR": 0.15254237288135594,
+        "cal_Retention": 0.8166666666666667
+      },
+      "LayerProbe_Nom": {
+        "threshold": -1.310230985165115,
+        "threshold_repr": "-1.310230985165115",
+        "cal_TP": 52,
+        "cal_FP": 18,
+        "cal_FPR": 0.15254237288135594,
+        "cal_Retention": 0.8666666666666667
+      },
+      "LayerProbe_CP": {
+        "threshold": -1.310230985165115,
+        "threshold_repr": "-1.310230985165115",
+        "cal_TP": 52,
+        "cal_FP": 18,
+        "cal_FPR": 0.15254237288135594,
+        "cal_Retention": 0.8666666666666667
+      }
+    },
+    "Mistral-7B": {
+      "State_Fusion_Nom": {
+        "threshold": 0.23268036699990416,
+        "threshold_repr": "0.23268036699990416",
+        "cal_TP": 48,
+        "cal_FP": 18,
+        "cal_FPR": 0.15254237288135594,
+        "cal_Retention": 0.8
+      },
+      "State_Fusion_CP": {
+        "threshold": 0.23268036699990416,
+        "threshold_repr": "0.23268036699990416",
+        "cal_TP": 48,
+        "cal_FP": 18,
+        "cal_FPR": 0.15254237288135594,
+        "cal_Retention": 0.8
+      },
+      "LayerProbe_Nom": {
+        "threshold": -1.609799299070741,
+        "threshold_repr": "-1.609799299070741",
+        "cal_TP": 50,
+        "cal_FP": 23,
+        "cal_FPR": 0.19491525423728814,
+        "cal_Retention": 0.8333333333333334
+      },
+      "LayerProbe_CP": {
+        "threshold": -1.2385168126002235,
+        "threshold_repr": "-1.2385168126002235",
+        "cal_TP": 47,
+        "cal_FP": 17,
+        "cal_FPR": 0.1440677966101695,
+        "cal_Retention": 0.7833333333333333
+      }
+    },
+    "Phi-4-mini": {
+      "State_Fusion_Nom": {
+        "threshold": 0.2141615180954897,
+        "threshold_repr": "0.2141615180954897",
+        "cal_TP": 45,
+        "cal_FP": 23,
+        "cal_FPR": 0.19491525423728814,
+        "cal_Retention": 0.75
+      },
+      "State_Fusion_CP": {
+        "threshold": 0.2585092145835087,
+        "threshold_repr": "0.2585092145835087",
+        "cal_TP": 42,
+        "cal_FP": 18,
+        "cal_FPR": 0.15254237288135594,
+        "cal_Retention": 0.7
+      },
+      "LayerProbe_Nom": {
+        "threshold": -1.460759855253572,
+        "threshold_repr": "-1.460759855253572",
+        "cal_TP": 54,
+        "cal_FP": 20,
+        "cal_FPR": 0.1694915254237288,
+        "cal_Retention": 0.9
+      },
+      "LayerProbe_CP": {
+        "threshold": -1.3425849822743368,
+        "threshold_repr": "-1.3425849822743368",
+        "cal_TP": 51,
+        "cal_FP": 18,
+        "cal_FPR": 0.15254237288135594,
+        "cal_Retention": 0.85
+      }
+    },
+    "GLM-4-9B": {
+      "State_Fusion_Nom": {
+        "threshold": 0.254679037092481,
+        "threshold_repr": "0.254679037092481",
+        "cal_TP": 46,
+        "cal_FP": 23,
+        "cal_FPR": 0.19491525423728814,
+        "cal_Retention": 0.7666666666666667
+      },
+      "State_Fusion_CP": {
+        "threshold": 0.31371005784249,
+        "threshold_repr": "0.31371005784249",
+        "cal_TP": 43,
+        "cal_FP": 17,
+        "cal_FPR": 0.1440677966101695,
+        "cal_Retention": 0.7166666666666667
+      },
+      "LayerProbe_Nom": {
+        "threshold": -1.1315292002874884,
+        "threshold_repr": "-1.1315292002874884",
+        "cal_TP": 52,
+        "cal_FP": 20,
+        "cal_FPR": 0.1694915254237288,
+        "cal_Retention": 0.8666666666666667
+      },
+      "LayerProbe_CP": {
+        "threshold": -0.9114896507195676,
+        "threshold_repr": "-0.9114896507195676",
+        "cal_TP": 50,
+        "cal_FP": 18,
+        "cal_FPR": 0.15254237288135594,
+        "cal_Retention": 0.8333333333333334
+      }
+    },
+    "Qwen3-14B": {
+      "State_Fusion_Nom": {
+        "threshold": 0.21364983341664556,
+        "threshold_repr": "0.21364983341664556",
+        "cal_TP": 50,
+        "cal_FP": 21,
+        "cal_FPR": 0.17796610169491525,
+        "cal_Retention": 0.8333333333333334
+      },
+      "State_Fusion_CP": {
+        "threshold": 0.39629712643893217,
+        "threshold_repr": "0.39629712643893217",
+        "cal_TP": 48,
+        "cal_FP": 14,
+        "cal_FPR": 0.11864406779661017,
+        "cal_Retention": 0.8
+      },
+      "LayerProbe_Nom": {
+        "threshold": -1.7513306753162778,
+        "threshold_repr": "-1.7513306753162778",
+        "cal_TP": 54,
+        "cal_FP": 23,
+        "cal_FPR": 0.19491525423728814,
+        "cal_Retention": 0.9
+      },
+      "LayerProbe_CP": {
+        "threshold": -1.2185214437885428,
+        "threshold_repr": "-1.2185214437885428",
+        "cal_TP": 50,
+        "cal_FP": 18,
+        "cal_FPR": 0.15254237288135594,
+        "cal_Retention": 0.8333333333333334
+      }
+    },
+    "Gemma3-12B": {
+      "State_Fusion_Nom": {
+        "threshold": 0.26365733400525226,
+        "threshold_repr": "0.26365733400525226",
+        "cal_TP": 49,
+        "cal_FP": 23,
+        "cal_FPR": 0.19491525423728814,
+        "cal_Retention": 0.8166666666666667
+      },
+      "State_Fusion_CP": {
+        "threshold": 0.36978584346305565,
+        "threshold_repr": "0.36978584346305565",
+        "cal_TP": 44,
+        "cal_FP": 17,
+        "cal_FPR": 0.1440677966101695,
+        "cal_Retention": 0.7333333333333333
+      },
+      "LayerProbe_Nom": {
+        "threshold": -2.865780428852667,
+        "threshold_repr": "-2.865780428852667",
+        "cal_TP": 53,
+        "cal_FP": 19,
+        "cal_FPR": 0.16101694915254236,
+        "cal_Retention": 0.8833333333333333
+      },
+      "LayerProbe_CP": {
+        "threshold": -1.8082024744013445,
+        "threshold_repr": "-1.8082024744013445",
+        "cal_TP": 51,
+        "cal_FP": 14,
+        "cal_FPR": 0.11864406779661017,
+        "cal_Retention": 0.85
+      }
+    }
+  }
+}
