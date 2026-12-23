@@ -1,60 +1,44 @@
-# Item-Level Event Admission Annotation Guidelines
+# Item-Level Event Admission Annotation Guidelines (`WEB-TEXT-ADMISSION-v2.1-CLARIFIED`)
 
-## 1. Task Definition
-
-**Item-level event admission** asks whether an individual open-web post warrants admission into downstream event organization (indexing, clustering, event linking, or timeline construction) based **solely on its displayed text and minimal item metadata**.
-
-Each item receives a single binary decision:
-
-- **`1` (Admit)**: The displayed text conveys at least one identifiable real-world occurrence, action, change, outcome, institutional act, or explicit event reference as one of its main pieces of information, and provides sufficient self-contained evidence to serve as an organizing record.
-- **`0` (Reject)**: The displayed text does not center on an identifiable real-world event, uses an event only as incidental background or analogy, or lacks sufficient self-contained textual evidence to anchor an organizing record.
+This document is the faithful English public specification of the operational binary annotation guideline (`WEB-TEXT-ADMISSION-v2.1-CLARIFIED`) used to annotate both the 1,584-item core benchmark and the 360-item external evaluation cohorts.
 
 ---
 
-## 2. Displayed-Evidence Boundary
+## 1. Displayed-Evidence Boundary and Core Principles
 
-Annotators must judge each item strictly from its displayed text and minimal item metadata (`published_utc`, `is_reply`, `is_quote`, `has_media` when available).
-
-- **Do not** open external URLs, inspect linked articles, load images or videos, or consult parent posts, quoted posts, or search engines.
-- **Do not** verify factual truthfulness, newsworthiness, or knowledge-base (e.g., Wikipedia) coverage. Unverified claims, rumors, or local/personal occurrences can qualify if the post itself states an identifiable real-world event with self-contained evidence.
-- **Do not** require complete metadata (exact date, location, named entities, or full participant lists).
-
----
-
-## 3. Admission Criteria (`1` — Admit)
-
-Admit an item when the displayed text centers on an identifiable real-world event, including:
-
-1. **Concrete real-world occurrences and outcomes**: Disasters, accidents, protests, announcements, legal/institutional acts, scientific releases, policy decisions, sports/public results, or concrete personal/local actions.
-2. **Actual statements, decisions, or arrangements**: Reported speech, formal announcements, confirmed plans, or ongoing actions. Do not assume that a proposed future action has already taken place; the statement, decision, or arrangement itself is the event.
-3. **Commentary or replies with self-contained event evidence**: An opinionated post or reply qualifies **if** the displayed text itself states an identifiable real-world event rather than merely reacting to an unseen parent post.
-4. **Explicit references to concrete events**: Posts whose main content updates, situates, or reports on a specific identifiable real-world event.
+1. **Judge strictly from displayed content**: Annotators read only the displayed post body, publication timestamp (`published_utc`), and structural flags (`is_reply`, `is_quote`, `has_media` when available). Annotators **must not** open external links, search the Web, view parent or quoted posts not shown in the text, inspect attached images or videos, or invoke external AI tools for translation, analysis, or label suggestions.
+2. **Authoritative text and reading aid**: The original English post text is the authoritative basis for every judgment. On the annotation interface, a uniform literal native-language translation was displayed alongside the English post strictly as a contextual reading aid; whenever any translation ambiguity arose, annotators resolved it from the original English text and recorded a note when appropriate.
+3. **Independent human judgment**: All labels and disagreement adjudications were produced independently by human annotators in randomized blind queues, without consulting other annotators prior to submission, without viewing prior or native dataset labels, and without model-generated label recommendations.
+4. **Binary label definitions (no default label)**:
+   - **`ADMISSIBLE` (`1`)**: The displayed text presents at least one identifiable real-world concrete event, action, change, outcome, institutional act, or explicit event reference as **one of its main pieces of information**, making the post suitable to enter downstream event organization.
+   - **`REJECT` (`0`)**: The displayed text does not satisfy the admission condition above—for example, it lacks a concrete target event, mentions an event only as incidental background or general discussion, consists solely of wishes, predictions, or abstract advice, or omits necessary referents/context so that no concrete target event can be identified from the displayed text.
+   - **Operational meaning of `REJECT`**: `REJECT` denotes strictly that the item is not admitted to event organization based on its currently visible text. It does **not** mean that no event occurred in reality, does **not** mean the event lacks a knowledge-base entry, and is **not** equivalent to a NIL entity/event mention.
 
 ---
 
-## 4. Rejection Criteria (`0` — Reject)
+## 2. Core Admission Scope
 
-Reject an item in any of the following cases:
-
-1. **Non-eventive content**: Abstract opinions, value judgments, general properties, greetings, jokes, promotional slogans, or generic advice/preparedness tips.
-2. **Event mentions without organizing focus**: Posts mentioning a real-world event only as a passing example, rhetorical comparison, hashtag, or expression of sympathy/solidarity without reporting concrete event content.
-3. **Unresolved context-dependent replies or reactions**: Short replies, questions, or reactions whose event target is missing from the displayed text.
-4. **Hypothetical, wishful, or purely fictional content**: Wishes, conditional speculation, or commentary on fictional plots/characters.
-5. **Link-only or media-only stubs**: Posts consisting only of a URL, hashtag, emoji, or captionless media reference that cannot establish an event from displayed text alone.
+- **No complete 5W1H, knowledge-base, or fact-checking requirement**: A post does not need complete dates, locations, participants, or a Wikipedia/knowledge-base entry to qualify. Annotators do **not** perform fact-checking or verify whether a claimed event actually occurred.
+- **Broad inclusion of event types when foregrounded**: Commentary, replies, historical events, minor or local incidents, and concrete personal experiences **can qualify for admission**, provided the concrete real-world event fact itself constitutes one of the post's main pieces of information rather than merely serving as a hook, analogy, or background backdrop.
+- **Formal statements, decisions, arrangements, and ongoing actions**: Official announcements, formal decisions already made, concrete arrangements already put in place, and clearly ongoing actions qualify as admissible events even when their downstream effects lie in the future.
 
 ---
 
-## 5. Boundary Clarifications
+## 3. Six High-Frequency Disambiguation Rules
 
-- **Topical relevance vs. admission**: Topical relevance to an ongoing crisis or news theme is not sufficient for admission; advice, donation appeals, prayers, and general commentary are rejected unless the post itself states a concrete event occurrence or institutional action.
-- **Informativeness vs. admission**: Practically useful guidance (e.g., safety tips or emergency numbers) may be informative during a crisis without constituting an event record, whereas a concrete off-topic event post can qualify for admission.
-- **Stance and veracity vs. admission**: Expressing agreement, skepticism, or curiosity toward an unseen claim does not qualify unless the comment itself introduces or restates an identifiable event with self-contained evidence.
-- **Headline-only submissions**: Forum submissions consisting solely of a title are judged strictly on the title text.
+| Ambiguous Scenario | Operational Decision Criterion |
+|---|---|
+| **1. Commentary, emotion, or quotations wrapping concrete event facts** | **Do not reject automatically because of opinion, frustration, or direct quotes.** If, after stripping away evaluative language, the displayed text still clearly states a concrete real-world occurrence, match/incident cause, quantitative change, or public statement (e.g., an official calling for AI regulation, an outage caused by a faulty software update, a concrete post-match quote, or a named security's price move), label **`ADMISSIBLE` (`1`)**. If the text consists solely of abuse, pure advocacy, or stance commentary detached from any concrete event fact, label **`REJECT` (`0`)**. |
+| **2. Background mention vs. foregrounded event** | If an event is mentioned only as a metaphor, analogy, emotional setup, or backdrop for general discussion (e.g., *"if this outbreak gets politicized..."* or *"Reading up on WWI was madness"*), label **`REJECT` (`0`)**. If the post focuses on reporting new developments, outcomes, or concrete details of that event, label **`ADMISSIBLE` (`1`)**. |
+| **3. Wishes, cheering, pure predictions, and hypotheticals** | Pure cheering (e.g., *"Cmon Washington, stomp USC!"*), abstract wishes, or conditional speculation without an already-made decision or announcement are labeled **`REJECT` (`0`)**. However, reporting a **formal decision already taken, an official announcement, or a concrete confirmed arrangement**—even for a future date—is labeled **`ADMISSIBLE` (`1`)**. |
+| **4. Bare URLs and context-dependent replies** | Never click URLs or infer an unstated event from words inside a URL path. Bare-link stubs (e.g., only a URL or *"details: https://..."* without readable event prose) and replies whose target event cannot be identified without an unseen parent post (e.g., *"It really is! I loved it there."*) are labeled **`REJECT` (`0`)**. Conversely, if the displayed text itself states a complete concrete event, label **`ADMISSIBLE` (`1`)** even when attached media or the parent post is absent. |
+| **5. Financial, security-movement, commercial, and promotional posts** | **Do not reject solely by financial or commercial genre.** Posts reporting concrete transactions, explicit price/market movements of named securities, or launched/ongoing public exhibitions and commercial events are labeled **`ADMISSIBLE` (`1`)**. Generic product advertising, investment slogans, or broad explainer links with no concrete event occurrence are labeled **`REJECT` (`0`)**. |
+| **6. Fictional plots vs. real-world release, creation, or viewing events** | Pure discussion of events occurring strictly inside a fictional narrative (without a real-world action) is labeled **`REJECT` (`0`)**. Posts whose core information reports a concrete real-world release, broadcast, attendance/viewing, or completion of a creative work are evaluated by standard specificity and foregrounding criteria. |
 
 ---
 
-## 6. Annotation Workflow and Quality Control
+## 4. Application Across Core and External Cohorts
 
-- To facilitate contextual understanding, the annotation interface displayed literal Chinese translations alongside the original English posts. The original English text remained the authoritative basis for annotation. All admission labels and adjudication decisions were made independently by human annotators, without model-generated label suggestions.
-- **Core benchmark (`n = 1,584`)**: All items are human-labeled with a planned double-annotated subset (`n = 776`, Cohen's $\kappa = 0.850$, 95% CI `[0.806, 0.890]`, raw agreement `94.3%`) and a supplemental double-annotated audit subset in `DEV Fit` (`n = 97`, $\kappa = 0.754$, raw agreement `90.7%`). All disagreements were resolved through human adjudication.
-- **External benchmarks (`n = 360`)**: Both CrisisLexT26 (`n = 180`) and RumourEval 2019 Reddit (`n = 180`) were independently double-annotated under blind presentation (original dataset labels hidden during annotation) with human adjudication of all 19 disagreements (combined $\kappa = 0.877$, 95% CI `[0.820, 0.927]`, Gwet's AC1 = `0.908`). No AI-generated or synthetic examples were used to construct the benchmark or its reference labels.
+- Both the 1,584-item core benchmark (`DEV Fit`, `DEV Cal`, `Eval`, `Temporal`) and the 360-item external evaluation cohorts (`CrisisLexT26`, `RumourEval 2019 Reddit`) were annotated under this identical binary criterion.
+- On the external archives, native task labels (CrisisLexT26 informativeness/information type; RumourEval 2019 SDQC stance/veracity) were strictly hidden during human annotation; title-only Reddit source posts were judged strictly from the displayed title text.
+- Summary inter-annotator agreement statistics (Cohen's $\kappa$, Gwet's AC1, and raw agreement rates across all double-annotated cohorts) are reported in [`data/agreement.csv`](agreement.csv).

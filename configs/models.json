@@ -19,10 +19,15 @@
     "pooling": "dense",
     "max_length": 8192,
     "l2_normalize": true,
-    "text_format": "{body}\\nis_reply_{is_reply} is_quote_{is_quote} has_media_{has_media}",
+    "text_format": "{body}\nis_reply_{is_reply} is_quote_{is_quote} has_media_{has_media}",
     "oof_lr_C": 0.01,
     "revision": "5617a9f61b028005a4858fdac845db406aefb181",
-    "revision_verified": true
+    "revision_verified": true,
+    "historical_inference_protocols": {
+      "core_1584": "Reused archived DEV/Eval caches; computed remaining 384 items on CPU in float32 with batch_size=8 (max_length=8192).",
+      "external_360": "Computed on CUDA GPU in bfloat16 with batch_size=1 (max_length=8192).",
+      "live_gpu_latency": "Computed on CUDA GPU in bfloat16 with batch_size=1 co-resident with NF4 LLM (max_length=8192)."
+    }
   },
   "backbones": {
     "Qwen2.5-7B": {

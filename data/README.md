@@ -43,7 +43,7 @@ sha256 = hashlib.sha256(norm.encode("utf-8")).hexdigest()
 | `split` | string | Split: `dev_fit`, `dev_cal`, `eval`, or `temporal` |
 | `platform` | string | Source platform: `Bluesky` or `Twitter/X` |
 | `source_stratum` | string | Sampling stratum: `Random`, `Topic`, `Challenge`, or `Storyline` |
-| `collection_window` | string | Collection period (`Bluesky_Window1_2026-10-04`, `Bluesky_Window2_2026-10-06`, `Bluesky_Search_2026-09-22_29`, `Twitter_Topic_2026-09-14_21`, `Twitter_Storyline_Archive`) |
+| `collection_window` | string | Fine-grained collection batch or storyline cohort (`Bluesky_Window1_2026-10-04`, `Bluesky_Window2_2026-10-06`, `Bluesky_Search_2026-09-22_28`, `Bluesky_Search_2026-09-29`, `Twitter_Topic_2026-09-14_21`, and seven storyline groups: `Twitter_Storyline_HardPool`, `Twitter_Storyline_Qatar2022`, `Twitter_Storyline_Starship2023`, `Twitter_Storyline_VisionPro2023`, `Twitter_Storyline_CrowdStrike2024`, `Twitter_Storyline_EUAIAct2024`, `Twitter_Storyline_USA2026`) |
 | `source_id` | string | Native platform identifier: AT-URI (`at://did:plc:...`) for Bluesky; numeric Tweet ID for Twitter/X |
 | `published_utc` | string | ISO-8601 timestamp (or `"unknown"` when unavailable) |
 | `is_reply` / `is_quote` / `has_media` | bool | Structural post metadata used in `BGE-M3` and LLM prompts |

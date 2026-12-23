@@ -60,18 +60,23 @@ python scripts/prepare_data.py --join-rumoureval /path/to/rumoureval2019 --out-d
 python scripts/prepare_data.py --verify-dir local_data/
 ```
 
-### Step 2: Run Frozen GPU Inference (Unified Per-Split Subdirectory Cache Layout)
+### Step 2: Run Frozen Inference (Unified Per-Split Subdirectory Cache Layout)
 
-All caches are written under `<cache_dir>/<split>/` (`bge_m3_embeddings.npz` and `<safe_backbone>_raw_outputs.npz`):
+All caches are written under `<cache_dir>/<split>/` (`bge_m3_embeddings.npz` and `<safe_backbone>_raw_outputs.npz`). By default, `scripts/run_inference.py` verifies each split strictly against the repository's public dehydrated `data/` manifests (IDs, order, canonical SHA-256, and structural metadata) and checks each LLM's `config.json` SHA-256 against `configs/models.json`.
+
+**Historical BGE-M3 encoding protocols:**
+- **Core 1,584 splits (`dev_fit`, `dev_cal`, `eval`, `temporal`):** Reused archived DEV/Eval caches and computed the remaining 384 items on **CPU (`float32`, `batch_size=8`, `max_length=8192`)** using pinned revision `5617a9f61b028005a4858fdac845db406aefb181` (`--bge-protocol core_cpu_fp32_bs8`, selected automatically for core splits).
+- **External 360 splits (`crisislext26`, `rumoureval_reddit`) & live GPU latency:** Computed on **CUDA GPU (`bfloat16`, `batch_size=1`, `max_length=8192`)** (`--bge-protocol external_gpu_bf16_bs1`, selected automatically for external splits).
+- **Bitwise reproduction boundary:** Archived prediction replay (Level A) reproduces all 78 rows / 510 metrics and 24 headline bootstrap CIs deterministically on CPU. Archived feature re-fitting (Level B) reproduces model parameters and thresholds given cached features. Fresh inference (Level C) may show tiny floating-point rounding differences relative to archived caches across CUDA/PyTorch/driver versions and has **not** been re-executed from scratch on the public scripts.
 
 ```bash
 for SPLIT in dev_fit dev_cal eval temporal; do
-  python scripts/run_inference.py --input-jsonl local_data/core/${SPLIT}.jsonl --cache-dir local_cache/ --split ${SPLIT} --backbone BGE-M3
+  python scripts/run_inference.py --input-jsonl local_data/core/${SPLIT}.jsonl --cache-dir local_cache/ --split ${SPLIT} --backbone BGE-M3 --bge-protocol core_cpu_fp32_bs8
   python scripts/run_inference.py --input-jsonl local_data/core/${SPLIT}.jsonl --cache-dir local_cache/ --split ${SPLIT} --backbone Qwen2.5-7B --layer-mode all
 done
 ```
 
-Use `--layer-mode all` to extract all 7 candidate layers for full CV layer selection, or `--layer-mode selected` to extract only the frozen selected layer from `configs/models.json`. `Gemma3-12B` automatically loads via `AutoModelForImageTextToText` with `gemma3_user_merge` and exports hidden states in native `float32`.
+Use `--layer-mode all` to extract all 7 candidate layers for full CV layer selection, or `--layer-mode selected` to extract only the frozen selected layer from `configs/models.json`. `Gemma3-12B` automatically loads via `AutoModelForImageTextToText` with `gemma3_user_merge`, `dtype=torch.bfloat16`, and exports hidden states in native `float32`. For exploratory runs on non-canonical splits, pass `--research-mode` explicitly.
 
 ### Step 3: Fit on DEV Fit/Cal and Score Held-Out Splits
 

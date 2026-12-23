@@ -10,9 +10,9 @@
 > **Research Question:** *Which incoming Web posts warrant admission into downstream event organization?*
 
 <p align="center">
-  <img src="assets/task_definition.png" alt="Item-level event admission task definition contrasting concrete event reporting against preparedness advice" width="96%"/>
+  <img src="assets/task_definition.png" alt="Item-level event admission versus event mention linking using the 2011 Tohoku Earthquake report and preparedness commentary" width="96%"/>
 </p>
-<p align="center"><em>Two open-web posts mentioning the same earthquake: only the concrete, self-contained event report warrants admission into downstream event organization, illustrating why event mention, topical relevance, and crisis informativeness do not equal event admission.</em></p>
+<p align="center"><em>Item-level event admission versus event mention linking: both posts reference the same canonical earthquake entry, yet only the concrete event report warrants admission into downstream event organization.</em></p>
 
 ---
 
@@ -29,8 +29,9 @@ This repository releases the **OpenWeb-EventAdmission** human-annotated gold lab
 We release **1,944 human-annotated items** across **three independent resources** spanning Bluesky, Twitter/X, and Reddit under one unified binary guideline ([annotation guidelines](data/annotation_guidelines.md); [data documentation](data/README.md)):
 
 <p align="center">
-  <img src="assets/dataset_overview.png" alt="Dataset overview separating Core Benchmark (1,584) from External Benchmarks (360)" width="96%"/>
+  <img src="assets/dataset_overview.png" alt="Core 1,584-item benchmark hierarchy, disjoint development and held-out splits, and human annotation protocol" width="96%"/>
 </p>
+<p align="center"><em>Core 1,584-item benchmark hierarchy and human annotation protocol (the table below summarizes both the core splits and the 360 separately evaluated external re-annotations).</em></p>
 
 | Resource | Split | Items | Double-Ann. | Admitted (`1`) | Admission Rate | Role |
 |---|---|---:|---:|---:|---:|---|
@@ -60,7 +61,7 @@ We release **1,944 human-annotated items** across **three independent resources*
 All six LLM backbones (`Qwen2.5-7B`, `Mistral-7B`, `Phi-4-mini`, `GLM-4-9B`, `Qwen3-14B`, `Gemma3-12B`) and `BGE-M3` use **frozen backbone parameters** (full mathematical details in [`docs/methodology.md`](docs/methodology.md) and [`configs/models.json`](configs/models.json)).
 
 <p align="center">
-  <img src="assets/method_overview.png" alt="LayerProbe and ConfCascade architecture overview" width="96%"/>
+  <img src="assets/method_overview.png" alt="Architecture of LayerProbe and ConfCascade separating online frozen inference from offline DEV Cal calibration" width="96%"/>
 </p>
 
 - **LayerProbe:** An L2-regularized logistic regression probe trained on normalized and standardized frozen hidden representations from a `DEV Fit` CV-selected intermediate layer, scoring every post in a single forward prefill without candidate generation.
@@ -104,7 +105,7 @@ Six-backbone macro-averaged complete-stream performance across two internal coho
 | `ConfCascade-Probe (CP)` | **0.9539** | **82.4%** / 15.4% | 0.9640 | **66.2%** / 3.3% | **0.8310** | 78.0% / 33.6% | **0.9299** | **52.3%** / 6.5% |
 
 <p align="center">
-  <img src="assets/key_results.png" alt="Cross-dataset AUROC transfer and live single-stream GPU latency efficiency" width="96%"/>
+  <img src="assets/key_results.png" alt="Cross-dataset generalization across Eval, Temporal, CrisisLexT26, and RumourEval Reddit: macro AUROC, actual FPR vs. 20% DEV target, and online Tier-0 early rejection vs. live single-stream GPU latency change" width="96%"/>
 </p>
 
 **Observed Operating Boundaries:**

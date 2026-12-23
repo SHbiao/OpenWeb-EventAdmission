@@ -784,11 +784,26 @@ def run_gpu_benchmark(args: argparse.Namespace) -> None:
         if args.compare_frozen:
             frozen_ref = load_frozen_reference_predictions(items, args.backbone, predictions_dir=args.predictions_dir)
 
-    bge_id = models_cfg["encoder"]["model_id"]
-    bge_tok = AutoTokenizer.from_pretrained(bge_id)
-    bge_model = AutoModel.from_pretrained(bge_id).eval().to(device="cuda:0", dtype=torch.bfloat16)
+    bge_id = args.bge_model_path or models_cfg["encoder"]["model_id"]
+    bge_rev = models_cfg["encoder"].get("revision")
+    bge_kw: Dict[str, Any] = {"trust_remote_code": False}
+    if bge_rev and not Path(bge_id).exists():
+        bge_kw["revision"] = bge_rev
+    bge_tok = AutoTokenizer.from_pretrained(bge_id, **bge_kw)
+    bge_model = AutoModel.from_pretrained(bge_id, **bge_kw).eval().to(device="cuda:0", dtype=torch.bfloat16)
 
     bb_cfg = models_cfg["backbones"][args.backbone]
+    llm_ref = args.llm_model_path or bb_cfg["model_id"]
+    from scripts.run_inference import verify_model_config_sha256
+
+    verify_model_config_sha256(
+        model_ref=llm_ref,
+        expected_sha256=bb_cfg.get("config_sha256"),
+        backbone_name=args.backbone,
+        revision=bb_cfg.get("hub_revision"),
+        strict=(args.mode == "formal"),
+    )
+
     qcfg = models_cfg["quantization"]
     bnb = BitsAndBytesConfig(
         load_in_4bit=bool(qcfg["load_in_4bit"]),
@@ -797,18 +812,36 @@ def run_gpu_benchmark(args: argparse.Namespace) -> None:
         bnb_4bit_compute_dtype=getattr(torch, qcfg["bnb_4bit_compute_dtype"]),
     )
     chat_mode = bb_cfg["chat_mode"]
-    # Explicit single-GPU device_map prevents silent CPU offload
+    # Explicit single-GPU device_map + dtype=torch.bfloat16 matching frozen BackboneEngine
     if bb_cfg["model_class"] == "AutoModelForImageTextToText":
-        proc = AutoProcessor.from_pretrained(bb_cfg["model_id"])
+        proc = AutoProcessor.from_pretrained(llm_ref, trust_remote_code=False)
         llm_tok = proc.tokenizer
         llm = AutoModelForImageTextToText.from_pretrained(
-            bb_cfg["model_id"], quantization_config=bnb, device_map={"": 0}, attn_implementation="sdpa"
+            llm_ref,
+            quantization_config=bnb,
+            device_map={"": "cuda:0"},
+            dtype=torch.bfloat16,
+            attn_implementation="sdpa",
+            trust_remote_code=False,
         ).eval()
     else:
-        llm_tok = AutoTokenizer.from_pretrained(bb_cfg["model_id"])
+        llm_tok = AutoTokenizer.from_pretrained(llm_ref, trust_remote_code=False)
         llm = AutoModelForCausalLM.from_pretrained(
-            bb_cfg["model_id"], quantization_config=bnb, device_map={"": 0}, attn_implementation="sdpa"
+            llm_ref,
+            quantization_config=bnb,
+            device_map={"": "cuda:0"},
+            dtype=torch.bfloat16,
+            attn_implementation="sdpa",
+            trust_remote_code=False,
         ).eval()
+
+    yes_ids = llm_tok.encode("yes", add_special_tokens=False)
+    no_ids = llm_tok.encode("no", add_special_tokens=False)
+    if len(yes_ids) != 1 or len(no_ids) != 1 or yes_ids[0] != int(bb_cfg["expected_yes_id"]) or no_ids[0] != int(bb_cfg["expected_no_id"]):
+        raise RuntimeError(
+            f"{args.backbone}: tokenizer yes/no IDs ({yes_ids}, {no_ids}) != expected "
+            f"({bb_cfg['expected_yes_id']}, {bb_cfg['expected_no_id']})"
+        )
 
     check_gpu_residency(bge_model, mode=args.mode)
     check_gpu_residency(llm, mode=args.mode)
@@ -918,6 +951,8 @@ def main() -> None:
     ap.add_argument("--public-data-dir", type=Path, default=DEFAULT_PUBLIC_DATA_DIR, help="Repository public dehydrated data/ directory for manifest verification.")
     ap.add_argument("--protocol-config", type=Path, default=DEFAULT_PROTOCOL_PATH, help="Formal latency protocol JSON configuration.")
     ap.add_argument("--predictions-dir", type=Path, default=DEFAULT_PREDICTIONS_DIR, help="Public frozen prediction archives directory.")
+    ap.add_argument("--llm-model-path", type=str, default=None, help="Optional local LLM directory overriding configs/models.json model_id.")
+    ap.add_argument("--bge-model-path", type=str, default=None, help="Optional local BGE-M3 directory overriding configs/models.json encoder.model_id.")
     ap.add_argument("--input-jsonl", type=Path, default=None, help="Single reconstructed JSONL file (required for --mode debug).")
     ap.add_argument("--max-items", type=int, default=0, help="Debug-mode item cap (0 = all items in --input-jsonl).")
     ap.add_argument("--allow-unverified", action="store_true", help="Debug-only: allow hash-unverified texts (never formal).")

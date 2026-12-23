@@ -1,4 +1,4 @@
-backend,policy,calibration,n_backbones,crisis_nDCG_at_5,crisis_Recall_at_5,crisis_Relevant_Retention,crisis_Index_Reduction,crisis_MAP,crisis_MRR,crisis_Coverage
+backend,policy,calibration,n_backbones,crisis_nDCG_at_5,crisis_Recall_at_5,crisis_Relevant_Retention,crisis_Candidate_Reduction,crisis_MAP,crisis_MRR,crisis_Coverage
 BM25,No Admission,—,1,0.4767,0.5673,1.0000,0.0000,0.4403,0.5633,1.0000
 BM25,BGE-M3 + LR,Frozen,1,0.4829,0.5545,0.8462,0.3232,0.4318,0.5798,1.0000
 BM25,Direct,Nominal,6,0.4946,0.5540,0.8499,0.3465,0.4452,0.6034,0.9872
