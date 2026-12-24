@@ -207,6 +207,86 @@ def load_split_caches(
     }
 
 
+def _combine_provenance(
+    fit_c: Dict,
+    cal_c: Dict,
+    *,
+    research_mode: bool,
+) -> Dict:
+    """Summarize cache provenance into a JSON-serializable block stored in the fitted model bundle."""
+    sources = [
+        fit_c["bge_provenance"],
+        fit_c["llm_provenance"],
+        cal_c["bge_provenance"],
+        cal_c["llm_provenance"],
+    ]
+    any_research = bool(research_mode) or any(s.get("research_mode") is True for s in sources)
+    any_manifest_false = any(s.get("manifest_verified") is False for s in sources)
+    any_protocol_false = any(s.get("protocol_verified") is False for s in sources)
+    all_legacy = all(bool(s.get("is_legacy_archived_cache")) for s in sources)
+    all_manifest_true = all(s.get("manifest_verified") is True for s in sources)
+    all_protocol_true = all(s.get("protocol_verified") is True for s in sources)
+
+    return {
+        "research_mode": any_research,
+        "manifest_verified": (False if any_manifest_false else (True if all_manifest_true else None)),
+        "protocol_verified": (False if any_protocol_false else (True if all_protocol_true else None)),
+        "is_legacy_archived_cache": all_legacy,
+        "dev_fit_bge": fit_c["bge_provenance"],
+        "dev_fit_llm": fit_c["llm_provenance"],
+        "dev_cal_bge": cal_c["bge_provenance"],
+        "dev_cal_llm": cal_c["llm_provenance"],
+    }
+
+
+def validate_bundle_provenance(
+    bundle: Dict,
+    bundle_path: Path,
+    *,
+    research_mode: bool = False,
+    allow_legacy_archived_cache: bool = True,
+) -> Dict:
+    """Reject exploratory/unverified model bundles during formal prediction while supporting legacy formal bundles."""
+    prov = bundle.get("provenance")
+    if prov is None:
+        if not research_mode and not allow_legacy_archived_cache:
+            raise ValueError(
+                f"{bundle_path}: missing provenance block while --disallow-legacy-archived-cache is enabled."
+            )
+        return {
+            "research_mode": None,
+            "manifest_verified": None,
+            "protocol_verified": None,
+            "is_legacy_bundle": True,
+        }
+
+    flag_research = prov.get("research_mode")
+    flag_manifest = prov.get("manifest_verified")
+    flag_protocol = prov.get("protocol_verified")
+    if not research_mode:
+        if flag_research is True:
+            raise ValueError(
+                f"{bundle_path}: model bundle was fitted in research_mode=True and cannot be used for formal prediction. "
+                "Pass --research-mode explicitly for exploratory runs."
+            )
+        if flag_manifest is False:
+            raise ValueError(
+                f"{bundle_path}: model bundle has manifest_verified=False and cannot be used for formal prediction. "
+                "Pass --research-mode explicitly for exploratory runs."
+            )
+        if flag_protocol is False:
+            raise ValueError(
+                f"{bundle_path}: model bundle has protocol_verified=False and cannot be used for formal prediction. "
+                "Pass --research-mode explicitly for exploratory runs."
+            )
+    return {
+        "research_mode": flag_research,
+        "manifest_verified": flag_manifest,
+        "protocol_verified": flag_protocol,
+        "is_legacy_bundle": False,
+    }
+
+
 def run_fit(args) -> None:
     research_mode = bool(getattr(args, "research_mode", False))
     allow_legacy = not bool(getattr(args, "disallow_legacy_archived_cache", False))
@@ -285,6 +365,7 @@ def run_fit(args) -> None:
         "seed": args.seed,
         "alpha": args.alpha,
         "delta": args.delta,
+        "provenance": _combine_provenance(fit_c, cal_c, research_mode=research_mode),
         "bge_head": bge_head,
         "surface_params": surf_params,
         "layerprobe": lp.to_dict(),
@@ -304,13 +385,16 @@ def run_fit(args) -> None:
 
 
 def run_predict(args) -> None:
+    research_mode = bool(getattr(args, "research_mode", False))
+    allow_legacy = not bool(getattr(args, "disallow_legacy_archived_cache", False))
     bundle = json.loads(args.model_bundle.read_text(encoding="utf-8"))
+    bundle_prov = validate_bundle_provenance(
+        bundle, args.model_bundle, research_mode=research_mode, allow_legacy_archived_cache=allow_legacy
+    )
     E_fit_l2 = np.load(args.model_bundle.with_suffix(".ood.npz"), allow_pickle=False)["E_fit_l2"]
     bb = bundle["backbone"]
     sbb = safe_name(bb)
 
-    research_mode = bool(getattr(args, "research_mode", False))
-    allow_legacy = not bool(getattr(args, "disallow_legacy_archived_cache", False))
     te = load_split_caches(
         args.cache_dir, args.split, bb, research_mode=research_mode, allow_legacy_archived_cache=allow_legacy
     )
@@ -369,6 +453,47 @@ def run_predict(args) -> None:
         f"{bb_pref}ConfCascade_Probe__Nom_pred": apply_threshold(s_cc_probe, float(ops["ConfCascade_Probe_Nom"]["threshold"])),
         f"{bb_pref}ConfCascade_Probe__CP_pred": apply_threshold(s_cc_probe, float(ops["ConfCascade_Probe_CP"]["threshold"])),
         f"{bb_pref}ext_state": te["ext_states"],
+        "provenance_research_mode": np.array(
+            bool(
+                research_mode
+                or bundle_prov.get("research_mode") is True
+                or te["bge_provenance"].get("research_mode") is True
+                or te["llm_provenance"].get("research_mode") is True
+            )
+        ),
+        "provenance_manifest_verified": np.array(
+            False
+            if (
+                bundle_prov.get("manifest_verified") is False
+                or te["bge_provenance"].get("manifest_verified") is False
+                or te["llm_provenance"].get("manifest_verified") is False
+            )
+            else (
+                bundle_prov.get("manifest_verified") is True
+                and te["bge_provenance"].get("manifest_verified") is True
+                and te["llm_provenance"].get("manifest_verified") is True
+            )
+        ),
+        "provenance_protocol_verified": np.array(
+            False
+            if (
+                bundle_prov.get("protocol_verified") is False
+                or te["bge_provenance"].get("protocol_verified") is False
+                or te["llm_provenance"].get("protocol_verified") is False
+            )
+            else (
+                bundle_prov.get("protocol_verified") is True
+                and te["bge_provenance"].get("protocol_verified") is True
+                and te["llm_provenance"].get("protocol_verified") is True
+            )
+        ),
+        "provenance_legacy_archived_compat": np.array(
+            bool(
+                bundle_prov.get("is_legacy_bundle")
+                or te["bge_provenance"].get("is_legacy_archived_cache")
+                or te["llm_provenance"].get("is_legacy_archived_cache")
+            )
+        ),
     }
     if is_core:
         out_arrays[f"{sp_pref}strata"] = te["strata"]

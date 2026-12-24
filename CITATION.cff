@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "When Inputs Receive No Score: Evaluating and Improving Open-Web Event Admission on the Complete Stream"
+title: "Open-Web Event Admission: A Human-Annotated Benchmark and Complete-Stream Evaluation"
 message: "If you use this benchmark, evaluation framework, or code, please cite the accompanying manuscript."
 type: software
 authors:

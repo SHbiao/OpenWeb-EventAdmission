@@ -724,3 +724,42 @@ def test_paired_comparisons_unified_state_fusion_nominal_naming():
     assert bare == [], f"Found non-unified bare State-Fusion comparison names: {bare[:3]}"
     nom_core = [r for r in rows if r["dataset"] in ("Eval", "Temporal") and "State-Fusion (Nom)" in r["comparison"]]
     assert len(nom_core) == 48
+
+
+def test_fit_provenance_propagation_and_formal_bundle_guard(tmp_path: Path):
+    from scripts.fit import _combine_provenance, validate_bundle_provenance
+
+    # 1. Research-mode training provenance propagates into bundle and blocks formal prediction
+    fit_res = {
+        "bge_provenance": {"research_mode": True, "manifest_verified": False, "protocol_verified": False, "is_legacy_archived_cache": False},
+        "llm_provenance": {"research_mode": False, "manifest_verified": True, "protocol_verified": True, "is_legacy_archived_cache": False},
+    }
+    cal_ok = {
+        "bge_provenance": {"research_mode": False, "manifest_verified": True, "protocol_verified": True, "is_legacy_archived_cache": False},
+        "llm_provenance": {"research_mode": False, "manifest_verified": True, "protocol_verified": True, "is_legacy_archived_cache": False},
+    }
+    prov_res = _combine_provenance(fit_res, cal_ok, research_mode=False)
+    assert prov_res["research_mode"] is True
+    assert prov_res["manifest_verified"] is False
+    assert prov_res["protocol_verified"] is False
+
+    bundle_res = {"backbone": "Qwen2.5-7B", "provenance": prov_res}
+    with pytest.raises(ValueError, match="research_mode=True"):
+        validate_bundle_provenance(bundle_res, tmp_path / "b_res.json", research_mode=False)
+    # Explicit research_mode=True permits exploratory prediction
+    p_allowed = validate_bundle_provenance(bundle_res, tmp_path / "b_res.json", research_mode=True)
+    assert p_allowed["research_mode"] is True and p_allowed["is_legacy_bundle"] is False
+
+    # 2. Formal-mode verified provenance passes cleanly
+    prov_formal = _combine_provenance(cal_ok, cal_ok, research_mode=False)
+    assert prov_formal["research_mode"] is False
+    assert prov_formal["manifest_verified"] is True
+    assert prov_formal["protocol_verified"] is True
+    p_ok = validate_bundle_provenance({"provenance": prov_formal}, tmp_path / "b_ok.json", research_mode=False)
+    assert p_ok["manifest_verified"] is True and p_ok["protocol_verified"] is True
+
+    # 3. Legacy formal bundle without provenance block remains compatible by default, rejected when disallowed
+    p_leg = validate_bundle_provenance({"backbone": "Qwen2.5-7B"}, tmp_path / "b_leg.json", research_mode=False, allow_legacy_archived_cache=True)
+    assert p_leg["is_legacy_bundle"] is True
+    with pytest.raises(ValueError, match="missing provenance block"):
+        validate_bundle_provenance({"backbone": "Qwen2.5-7B"}, tmp_path / "b_leg.json", research_mode=False, allow_legacy_archived_cache=False)

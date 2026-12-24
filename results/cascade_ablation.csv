@@ -1,0 +1,25 @@
+dataset,n,method,early_rejection,ood_guard,dual_fusion,llm_eval_rate,llm_eval_count,Retention,FPR,Precision,F1,AUROC,PR_AUC,pAUC_std,fpr_le_20_count,total_binary_diffs_vs_ccp_6bb
+Eval,564,LayerProbe (CP),False,False,False,1.0,564,0.907207,0.157432,0.738037,0.81368,0.949749,0.895519,0.875703,6/6,216
+Eval,564,"Full Ensemble (CP, fixed thr)",False,False,True,1.0,564,0.920721,0.153474,0.745626,0.823787,0.953847,0.904978,0.88336,6/6,0
+Eval,564,"Full Ensemble (CP, DEV-Cal recal)",False,False,True,1.0,564,0.920721,0.153474,0.745626,0.823787,0.953847,0.904978,0.88336,6/6,0
+Eval,564,"ConfCascade-Probe w/o OOD (CP, fixed thr)",True,False,True,0.799645,451,0.920721,0.153474,0.745626,0.823787,0.953907,0.90501,0.88336,6/6,0
+Eval,564,"ConfCascade-Probe w/o OOD (CP, DEV-Cal recal)",True,False,True,0.799645,451,0.920721,0.153474,0.745626,0.823787,0.953907,0.90501,0.88336,6/6,0
+Eval,564,ConfCascade-Probe (CP),True,True,True,0.803191,453,0.920721,0.153474,0.745626,0.823787,0.953904,0.905009,0.88336,6/6,0
+Temporal,329,LayerProbe (CP),False,False,False,1.0,329,0.8125,0.046326,0.489301,0.604977,0.971512,0.76874,0.927542,6/6,65
+Temporal,329,"Full Ensemble (CP, fixed thr)",False,False,True,1.0,329,0.8125,0.033014,0.560714,0.66179,0.963126,0.783014,0.91105,6/6,0
+Temporal,329,"Full Ensemble (CP, DEV-Cal recal)",False,False,True,1.0,329,0.8125,0.033014,0.560714,0.66179,0.963126,0.783014,0.91105,6/6,0
+Temporal,329,"ConfCascade-Probe w/o OOD (CP, fixed thr)",True,False,True,0.537994,177,0.8125,0.033014,0.560714,0.66179,0.964157,0.783539,0.91142,6/6,0
+Temporal,329,"ConfCascade-Probe w/o OOD (CP, DEV-Cal recal)",True,False,True,0.537994,177,0.8125,0.033014,0.560714,0.66179,0.964157,0.783539,0.91142,6/6,0
+Temporal,329,ConfCascade-Probe (CP),True,True,True,0.544073,179,0.8125,0.033014,0.560714,0.66179,0.963958,0.783409,0.911235,6/6,0
+CrisisLexT26,180,LayerProbe (CP),False,False,False,1.0,180,0.755556,0.306667,0.790222,0.762932,0.828275,0.876423,0.749442,2/6,122
+CrisisLexT26,180,"Full Ensemble (CP, fixed thr)",False,False,True,1.0,180,0.795238,0.335556,0.771368,0.779661,0.832783,0.883322,0.746384,0/6,0
+CrisisLexT26,180,"Full Ensemble (CP, DEV-Cal recal)",False,False,True,1.0,180,0.795238,0.335556,0.771368,0.779661,0.832783,0.883322,0.746384,0/6,0
+CrisisLexT26,180,"ConfCascade-Probe w/o OOD (CP, fixed thr)",True,False,True,0.988889,178,0.795238,0.335556,0.771368,0.779661,0.830984,0.882821,0.746384,0/6,0
+CrisisLexT26,180,"ConfCascade-Probe w/o OOD (CP, DEV-Cal recal)",True,False,True,0.988889,178,0.795238,0.335556,0.771368,0.779661,0.830984,0.882821,0.746384,0/6,0
+CrisisLexT26,180,ConfCascade-Probe (CP),True,True,True,0.988889,178,0.795238,0.335556,0.771368,0.779661,0.830984,0.882821,0.746384,0/6,0
+RumourEval2019_Reddit,180,LayerProbe (CP),False,False,False,1.0,180,0.783333,0.096078,0.343076,0.469752,0.929216,0.545364,0.841231,6/6,53
+RumourEval2019_Reddit,180,"Full Ensemble (CP, fixed thr)",False,False,True,1.0,180,0.733333,0.064706,0.410759,0.522707,0.928137,0.628247,0.860566,6/6,0
+RumourEval2019_Reddit,180,"Full Ensemble (CP, DEV-Cal recal)",False,False,True,1.0,180,0.733333,0.064706,0.410759,0.522707,0.928137,0.628247,0.860566,6/6,0
+RumourEval2019_Reddit,180,"ConfCascade-Probe w/o OOD (CP, fixed thr)",True,False,True,0.694444,125,0.733333,0.064706,0.410759,0.522707,0.930098,0.628661,0.860566,6/6,0
+RumourEval2019_Reddit,180,"ConfCascade-Probe w/o OOD (CP, DEV-Cal recal)",True,False,True,0.694444,125,0.733333,0.064706,0.410759,0.522707,0.930098,0.628661,0.860566,6/6,0
+RumourEval2019_Reddit,180,ConfCascade-Probe (CP),True,True,True,0.711111,128,0.733333,0.064706,0.410759,0.522707,0.929902,0.628617,0.860566,6/6,0

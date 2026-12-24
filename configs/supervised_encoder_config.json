@@ -1,0 +1,167 @@
+{
+  "DeBERTa-v3-base-FT": {
+    "repo_id": "microsoft/deberta-v3-base",
+    "pinned_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+    "config_sha256": "649f6a1ec33c6bdd9a6486d5c66019d461139e54957073eafe9bbc2d34c75b0b",
+    "weight_file": "pytorch_model.bin",
+    "weight_sha256": "691d48a2800b926a19e3051def466fc2cca4f59a15e42ce4a0cf7f1b380b5e33",
+    "tokenizer_class": "DebertaV2Tokenizer",
+    "max_length": 512,
+    "precision": "float32",
+    "truncation_counts": {
+      "dev_fit": 1,
+      "dev_cal": 2,
+      "eval": 4,
+      "temporal": 0,
+      "crisislext26": 0,
+      "rumoureval_reddit": 3
+    },
+    "selected_hyperparameters": {
+      "lr": 3e-05,
+      "epochs": 5,
+      "cv_mean_auroc": 0.928917,
+      "cv_std_auroc": 0.037033
+    },
+    "seeds": [
+      20260928,
+      20260929,
+      20260930
+    ],
+    "dev_cal_operating_points": {
+      "20260928": {
+        "Nominal": {
+          "threshold": -4.3200459480285645,
+          "cal_TP": 55,
+          "cal_FP": 21,
+          "cal_FPR": 0.17796610169491525,
+          "cal_Retention": 0.9166666666666666
+        },
+        "CP": {
+          "threshold": -3.299914598464966,
+          "cal_TP": 52,
+          "cal_FP": 18,
+          "cal_FPR": 0.15254237288135594,
+          "cal_Retention": 0.8666666666666667
+        }
+      },
+      "20260929": {
+        "Nominal": {
+          "threshold": -3.2223193645477295,
+          "cal_TP": 52,
+          "cal_FP": 20,
+          "cal_FPR": 0.1694915254237288,
+          "cal_Retention": 0.8666666666666667
+        },
+        "CP": {
+          "threshold": -2.785827875137329,
+          "cal_TP": 51,
+          "cal_FP": 16,
+          "cal_FPR": 0.13559322033898305,
+          "cal_Retention": 0.85
+        }
+      },
+      "20260930": {
+        "Nominal": {
+          "threshold": -3.3876447677612305,
+          "cal_TP": 53,
+          "cal_FP": 23,
+          "cal_FPR": 0.19491525423728814,
+          "cal_Retention": 0.8833333333333333
+        },
+        "CP": {
+          "threshold": -0.9445518255233765,
+          "cal_TP": 51,
+          "cal_FP": 14,
+          "cal_FPR": 0.11864406779661017,
+          "cal_Retention": 0.85
+        }
+      }
+    }
+  },
+  "RoBERTa-base-FT": {
+    "repo_id": "FacebookAI/roberta-base",
+    "pinned_revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+    "config_sha256": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+    "weight_file": "model.safetensors",
+    "weight_sha256": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81",
+    "tokenizer_class": "RobertaTokenizer",
+    "max_length": 512,
+    "precision": "bfloat16",
+    "truncation_counts": {
+      "dev_fit": 2,
+      "dev_cal": 3,
+      "eval": 5,
+      "temporal": 0,
+      "crisislext26": 0,
+      "rumoureval_reddit": 3
+    },
+    "selected_hyperparameters": {
+      "lr": 3e-05,
+      "epochs": 5,
+      "cv_mean_auroc": 0.930021,
+      "cv_std_auroc": 0.057768
+    },
+    "seeds": [
+      20260928,
+      20260929,
+      20260930
+    ],
+    "dev_cal_operating_points": {
+      "20260928": {
+        "Nominal": {
+          "threshold": -2.9296875,
+          "cal_TP": 52,
+          "cal_FP": 22,
+          "cal_FPR": 0.1864406779661017,
+          "cal_Retention": 0.8666666666666667
+        },
+        "CP": {
+          "threshold": -0.791015625,
+          "cal_TP": 47,
+          "cal_FP": 18,
+          "cal_FPR": 0.15254237288135594,
+          "cal_Retention": 0.7833333333333333
+        }
+      },
+      "20260929": {
+        "Nominal": {
+          "threshold": -3.3984375,
+          "cal_TP": 53,
+          "cal_FP": 22,
+          "cal_FPR": 0.1864406779661017,
+          "cal_Retention": 0.8833333333333333
+        },
+        "CP": {
+          "threshold": -1.76171875,
+          "cal_TP": 49,
+          "cal_FP": 15,
+          "cal_FPR": 0.1271186440677966,
+          "cal_Retention": 0.8166666666666667
+        }
+      },
+      "20260930": {
+        "Nominal": {
+          "threshold": -4.65625,
+          "cal_TP": 52,
+          "cal_FP": 22,
+          "cal_FPR": 0.1864406779661017,
+          "cal_Retention": 0.8666666666666667
+        },
+        "CP": {
+          "threshold": -3.03125,
+          "cal_TP": 50,
+          "cal_FP": 17,
+          "cal_FPR": 0.1440677966101695,
+          "cal_Retention": 0.8333333333333334
+        }
+      }
+    }
+  },
+  "BGE-M3-FT": {
+    "status": "NOT RUN",
+    "priority": "P1 (optional)",
+    "repo_id": "BAAI/bge-m3",
+    "pinned_revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "reason": "Full-parameter FP32 AdamW fine-tuning of 568M-parameter BGE-M3 (250k multilingual vocab) exceeded the 65% (10.35 GiB) host VRAM safety cap on RTX 5060 Ti 16 GB WDDM even at micro_batch_size=2 with gradient checkpointing and foreach=False; skipped cleanly to preserve host stability per Phase 2.1 optional P1 scope."
+  }
+}

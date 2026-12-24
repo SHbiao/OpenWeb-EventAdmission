@@ -101,6 +101,44 @@
           "cal_FPR": 0.13559322033898305,
           "cal_Retention": 0.8
         }
+      },
+      "confcascade_probe_fuser": {
+        "features": [
+          "bge_score",
+          "layerprobe_score"
+        ],
+        "scaler_mean": [
+          -2.3581402495101185,
+          -2.2700245925471885
+        ],
+        "scaler_scale": [
+          2.5398692356654684,
+          2.5034027270998527
+        ],
+        "coef": [
+          0.9457038815446666,
+          1.760279054923008
+        ],
+        "intercept": -2.3216203519586727
+      },
+      "confcascade_fusion_fuser": {
+        "features": [
+          "bge_score",
+          "state_fusion_logit"
+        ],
+        "scaler_mean": [
+          -2.3581402495101185,
+          -2.428069652576823
+        ],
+        "scaler_scale": [
+          2.5398692356654684,
+          2.5468147089836553
+        ],
+        "coef": [
+          1.1886356375311506,
+          1.6292505844972596
+        ],
+        "intercept": -2.411425570002562
       }
     },
     "Mistral-7B": {
@@ -161,6 +199,44 @@
           "cal_FPR": 0.1016949152542373,
           "cal_Retention": 0.8
         }
+      },
+      "confcascade_probe_fuser": {
+        "features": [
+          "bge_score",
+          "layerprobe_score"
+        ],
+        "scaler_mean": [
+          -2.3581402495101185,
+          -2.144918984368505
+        ],
+        "scaler_scale": [
+          2.5398692356654684,
+          2.6217817555455167
+        ],
+        "coef": [
+          1.004070138728046,
+          1.6124845025846573
+        ],
+        "intercept": -2.1760284153076017
+      },
+      "confcascade_fusion_fuser": {
+        "features": [
+          "bge_score",
+          "state_fusion_logit"
+        ],
+        "scaler_mean": [
+          -2.3581402495101185,
+          -2.0190977996693777
+        ],
+        "scaler_scale": [
+          2.5398692356654684,
+          2.090299966133824
+        ],
+        "coef": [
+          1.5323632288526825,
+          1.1789804603998328
+        ],
+        "intercept": -2.2295652268140613
       }
     },
     "Phi-4-mini": {
@@ -221,6 +297,44 @@
           "cal_FPR": 0.15254237288135594,
           "cal_Retention": 0.85
         }
+      },
+      "confcascade_probe_fuser": {
+        "features": [
+          "bge_score",
+          "layerprobe_score"
+        ],
+        "scaler_mean": [
+          -2.3581402495101185,
+          -2.355535669685395
+        ],
+        "scaler_scale": [
+          2.5398692356654684,
+          2.6966990408952753
+        ],
+        "coef": [
+          1.050850947842321,
+          1.5813141047225918
+        ],
+        "intercept": -2.238656819405194
+      },
+      "confcascade_fusion_fuser": {
+        "features": [
+          "bge_score",
+          "state_fusion_logit"
+        ],
+        "scaler_mean": [
+          -2.3581402495101185,
+          -1.8192246231037077
+        ],
+        "scaler_scale": [
+          2.5398692356654684,
+          2.017606368877579
+        ],
+        "coef": [
+          1.4756657735062186,
+          1.186411671848022
+        ],
+        "intercept": -2.1121320330062296
       }
     },
     "GLM-4-9B": {
@@ -281,6 +395,44 @@
           "cal_FPR": 0.1440677966101695,
           "cal_Retention": 0.8333333333333334
         }
+      },
+      "confcascade_probe_fuser": {
+        "features": [
+          "bge_score",
+          "layerprobe_score"
+        ],
+        "scaler_mean": [
+          -2.3581402495101185,
+          -2.0035877143183964
+        ],
+        "scaler_scale": [
+          2.5398692356654684,
+          2.124975480854531
+        ],
+        "coef": [
+          1.182060263917036,
+          1.49926600996076
+        ],
+        "intercept": -2.266050621693407
+      },
+      "confcascade_fusion_fuser": {
+        "features": [
+          "bge_score",
+          "state_fusion_logit"
+        ],
+        "scaler_mean": [
+          -2.3581402495101185,
+          -1.9460959986479776
+        ],
+        "scaler_scale": [
+          2.5398692356654684,
+          1.999781928641768
+        ],
+        "coef": [
+          1.5587865723809007,
+          1.153301058290231
+        ],
+        "intercept": -2.2475767793105965
       }
     },
     "Qwen3-14B": {
@@ -341,6 +493,44 @@
           "cal_FPR": 0.1440677966101695,
           "cal_Retention": 0.85
         }
+      },
+      "confcascade_probe_fuser": {
+        "features": [
+          "bge_score",
+          "layerprobe_score"
+        ],
+        "scaler_mean": [
+          -2.3581402495101185,
+          -2.572681892560262
+        ],
+        "scaler_scale": [
+          2.5398692356654684,
+          3.0011668779544487
+        ],
+        "coef": [
+          0.6747905856526566,
+          2.2426164816672327
+        ],
+        "intercept": -2.4532432585798345
+      },
+      "confcascade_fusion_fuser": {
+        "features": [
+          "bge_score",
+          "state_fusion_logit"
+        ],
+        "scaler_mean": [
+          -2.3581402495101185,
+          -2.5842850358381373
+        ],
+        "scaler_scale": [
+          2.5398692356654684,
+          2.6524988220356707
+        ],
+        "coef": [
+          1.1722331363800127,
+          1.8664160724696701
+        ],
+        "intercept": -2.642126996889162
       }
     },
     "Gemma3-12B": {
@@ -401,6 +591,44 @@
           "cal_FPR": 0.15254237288135594,
           "cal_Retention": 0.8666666666666667
         }
+      },
+      "confcascade_probe_fuser": {
+        "features": [
+          "bge_score",
+          "layerprobe_score"
+        ],
+        "scaler_mean": [
+          -2.3581402495101185,
+          -5.500713833425185
+        ],
+        "scaler_scale": [
+          2.5398692356654684,
+          6.450543865740694
+        ],
+        "coef": [
+          0.8282059461764857,
+          2.101597203963865
+        ],
+        "intercept": -2.53670439728185
+      },
+      "confcascade_fusion_fuser": {
+        "features": [
+          "bge_score",
+          "state_fusion_logit"
+        ],
+        "scaler_mean": [
+          -2.3581402495101185,
+          -3.8586183488362917
+        ],
+        "scaler_scale": [
+          2.5398692356654684,
+          4.711446611617066
+        ],
+        "coef": [
+          1.2368683497845054,
+          3.0017745659847086
+        ],
+        "intercept": -3.391714415643388
       }
     }
   }

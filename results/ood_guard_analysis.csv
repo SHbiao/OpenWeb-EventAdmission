@@ -1,0 +1,5 @@
+dataset,n,n_positives,ood_flagged_count,ood_flagged_rate,orig_early_reject_count,orig_early_reject_pos_loss,without_ood_early_reject_count,without_ood_early_reject_pos_loss,additional_escalations_by_ood,positives_among_ood_escalations,positives_rescued_6bb_sum,binary_decision_changes_6bb_sum,orig_ccp_AUROC,without_ood_AUROC,orig_ccp_F1,without_ood_F1,orig_ccp_Retention,without_ood_Retention,orig_ccp_FPR,without_ood_FPR
+Eval,564,185,29,0.051418,111,0,113,0,2,0,0,0,0.953904,0.953907,0.823787,0.823787,0.920721,0.920721,0.153474,0.153474
+Temporal,329,16,29,0.088146,150,0,152,0,2,0,0,0,0.963958,0.964157,0.66179,0.66179,0.8125,0.8125,0.033014,0.033014
+CrisisLexT26,180,105,21,0.116667,2,1,2,1,0,0,0,0,0.830984,0.830984,0.779661,0.779661,0.795238,0.795238,0.335556,0.335556
+RumourEval2019_Reddit,180,10,37,0.205556,52,0,55,0,3,0,0,0,0.929902,0.930098,0.522707,0.522707,0.733333,0.733333,0.064706,0.064706
