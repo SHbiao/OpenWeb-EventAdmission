@@ -1,0 +1,34 @@
+{
+  "Eval": {
+    "tau_bge_cp": -0.9103485194883811,
+    "tau_bge_nom": -1.4309449410640616,
+    "spearman_margin_cp_vs_entropy": 0.870106,
+    "spearman_margin_nom_vs_entropy": 0.67633,
+    "identical_order": false,
+    "explanation": "Entropy H(sigmoid(s_bge)) peaks strictly at s_bge=0 (p=0.5), whereas Margin peaks at s_bge=tau_bge (!=0); therefore they induce distinct priority rankings."
+  },
+  "Temporal": {
+    "tau_bge_cp": -0.9103485194883811,
+    "tau_bge_nom": -1.4309449410640616,
+    "spearman_margin_cp_vs_entropy": 0.986111,
+    "spearman_margin_nom_vs_entropy": 0.954681,
+    "identical_order": false,
+    "explanation": "Entropy H(sigmoid(s_bge)) peaks strictly at s_bge=0 (p=0.5), whereas Margin peaks at s_bge=tau_bge (!=0); therefore they induce distinct priority rankings."
+  },
+  "CrisisLexT26": {
+    "tau_bge_cp": -0.9103485194883811,
+    "tau_bge_nom": -1.4309449410640616,
+    "spearman_margin_cp_vs_entropy": 0.53806,
+    "spearman_margin_nom_vs_entropy": 0.077712,
+    "identical_order": false,
+    "explanation": "Entropy H(sigmoid(s_bge)) peaks strictly at s_bge=0 (p=0.5), whereas Margin peaks at s_bge=tau_bge (!=0); therefore they induce distinct priority rankings."
+  },
+  "RumourEval2019_Reddit": {
+    "tau_bge_cp": -0.9103485194883811,
+    "tau_bge_nom": -1.4309449410640616,
+    "spearman_margin_cp_vs_entropy": 0.988761,
+    "spearman_margin_nom_vs_entropy": 0.952048,
+    "identical_order": false,
+    "explanation": "Entropy H(sigmoid(s_bge)) peaks strictly at s_bge=0 (p=0.5), whereas Margin peaks at s_bge=tau_bge (!=0); therefore they induce distinct priority rankings."
+  }
+}

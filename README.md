@@ -1,148 +1,154 @@
-# OpenWeb-EventAdmission
+# When Do Large Language Models Help Open-Web Event Admission? Evidence Across Supervision and Inference Budgets
 
-**Open-Web Event Admission: A Human-Annotated Benchmark and Complete-Stream Evaluation**
+This repository provides the human-annotated benchmark metadata, frozen prediction caches, supervision-scaling and selective-routing artifacts, recorded GPU latency traces, and CPU reproduction suite accompanying the manuscript *"When Do Large Language Models Help Open-Web Event Admission? Evidence Across Supervision and Inference Budgets"*.
 
-[![Benchmark](https://img.shields.io/badge/Benchmark-1%2C944%20Human--Annotated%20Items-345381)](data/README.md)
-[![Backbones](https://img.shields.io/badge/Models-6%20Frozen%20LLMs%20%2B%202%20FT%20Encoders%20%2B%20BGE--M3-68A7BE)](configs/models.json)
-[![Reproduction](https://img.shields.io/badge/CPU%20Replay-78%20Core%20%2B%2016%20FT%20%2B%20Ablations-789681)](docs/reproduction.md)
-[![License](https://img.shields.io/badge/Code%20License-MIT-D6B483)](LICENSE)
+---
 
-> **Research Question:** *Which incoming Web posts provide sufficient standalone evidence of a concrete real-world event to warrant admission into downstream event organization?*
+## 1. Research Question
+
+> **When is invoking a large language model worthwhile for open-Web event admission under limited supervision and computational budgets?**
 
 <p align="center">
-  <img src="assets/task_definition.png" alt="Item-level event admission versus event mention linking using the 2011 Tohoku Earthquake report and preparedness commentary" width="96%"/>
+  <img src="assets/fig1_task_definition.png" alt="Item-level event admission versus event mention linking" width="92%">
 </p>
-<p align="center"><em>Item-level event admission versus event mention linking: both posts reference the same canonical earthquake entry, yet only the concrete event report warrants admission into downstream event organization.</em></p>
+
+An earthquake report and a preparedness reminder can name the exact same event, yet only the standalone report supplies concrete event evidence suitable for downstream indexing, clustering, or timeline construction. Evaluating admission on the **complete incoming stream** exposes unrecoverable upstream score loss, asymmetric missingness risks, and sharp model-selection trade-offs as labeled data, call budgets, and distributions shift.
 
 ---
 
-## Overview
+## 2. Main Findings
 
-Open-web event organization pipelines—covering indexing, clustering, event linking, and timeline construction—operate over continuous social streams dominated by opinions, advice, and conversational replies. **Item-level event admission** formalizes the upstream entry-gate decision: judging from visible text and minimal item metadata alone whether an incoming post provides standalone evidence of a concrete real-world occurrence.
-
-This repository releases the **OpenWeb-EventAdmission** human-annotated gold labels, native source identifiers, canonical verification hashes, annotation guidelines, complete-stream evaluation code, frozen-LLM probing and cascading implementations (**LayerProbe** and **ConfCascade**), fine-tuned compact encoder baselines (**DeBERTa-v3-base-FT** and **RoBERTa-base-FT**), cascade component ablation scripts, sanitized prediction artifacts for CPU-only reproduction, and automated tests.
+- **Task Distinctness & Natural-Stream Sparsity:** Across 1,944 human-annotated posts (499 admissible), qualified event records represent roughly 5% of natural Bluesky streams (`4.65%` Eval-Random, `4.86%` Temporal) and `2.86%` (`4/140`) of sampled Reddit replies, while diverging bidirectionally from CrisisLexT26 informativeness (`48/150 = 32.0%`) and co-triggered `EVENTX` event mentions (`82/122 = 67.2%` rejected).
+- **Supervision Scaling:** With `N = 64` training labels plus a fixed 178-item calibration set, frozen LLM intermediate-layer probes (`LayerProbe`) outperform fine-tuned `DeBERTa-v3-base-FT` on three of four cohorts (`p_Holm <= 0.0360` under both empirical and plus-one sensitivity adjustment). As training supervision grows toward `N = 513`, compact fine-tuned encoders rapidly narrow the gap while requiring far less memory and compute.
+- **Error Complementarity vs. Net Escalation Gain:** Two models making different errors does not imply that invoking the larger model will improve final decisions. Although `DeBERTa-v3-base-FT` and `LayerProbe` exhibit low error overlap (Jaccard `0.270–0.370`), blind replacement yields negative mean net correction across all four cohorts (`-9.7` to `-3.8` items). Matched-protocol hybrid cascades improve in-domain `Eval` F1 (`+2.53` to `+2.70 pp`) but show zero confirmed gains on shifted cohorts.
+- **Online Budget Drift & Real GPU Trade-Offs:** Frozen `DEV Cal` quantile routers targeting a `30%` call budget drift by **`-25.6` to `+40.0 pp`** under shift. Single-stream cascades reduce mean latency on sparse streams (`-12.4%` to `-39.1%`) while degrading **P95 (`+6.8%` to `+16.0%`)** and **P99 (`+3.1%` to `+17.6%`)** tail latency on every cohort, and batched compact encoders run **`5.4x–22.2x`** faster at matched batch sizes than a live-timed hybrid LLM cascade.
 
 ---
 
-## Dataset
+## 3. Benchmark
 
-We release **1,944 human-annotated items** across **three independent resources** spanning Bluesky, Twitter/X, and Reddit under one unified binary guideline ([annotation guidelines](data/annotation_guidelines.md); [data documentation](data/README.md)):
+Three strictly separated human-annotated resources span Twitter/X, Bluesky, and Reddit (`1,944` items total; `1,233` independently double-blind annotated and `711` core items single-annotated):
+
+| Resource | Split / Subset | Total (`n`) | Double-Ann. | Single-Ann. | Admissible (`y=1`) | Pos. Rate |
+|---|---|---:|---:|---:|---:|---:|
+| **Core (`1,584`)** | `DEV Fit` (`data/core/dev_fit.jsonl`) | 513 | 190 | 323 | 123 | 23.98% |
+| | `DEV Cal` (`data/core/dev_cal.jsonl`) | 178 | 178 | 0 | 60 | 33.71% |
+| | `Eval` (`data/core/eval.jsonl`) | 564 | 314 | 250 | 185 | 32.80% |
+| | `Temporal` (`data/core/temporal.jsonl`) | 329 | 191 | 138 | 16 | 4.86% |
+| **External 1** | `CrisisLexT26` (`G=26` crises) | 180 | 180 | 0 | 105 | 58.33% |
+| **External 2** | `RumourEval 2019 Reddit` (`G=65` threads) | 180 | 180 | 0 | 10 | 5.56% |
+| **Grand Total** | **All 3 Platforms** | **1,944** | **1,233** | **711** | **499** | **25.67%** |
+
+Annotation guidelines and inter-annotator agreement records are provided in [data/annotation_guidelines.md](data/annotation_guidelines.md) and [data/agreement.csv](data/agreement.csv).
+
+---
+
+## 4. Supervision Scaling
 
 <p align="center">
-  <img src="assets/dataset_overview.png" alt="Core 1,584-item benchmark hierarchy, disjoint development and held-out splits, and human annotation protocol" width="96%"/>
+  <img src="assets/fig2_supervision_scaling.png" alt="Supervision scaling curves across N=64..513" width="94%">
 </p>
-<p align="center"><em>Core 1,584-item benchmark hierarchy and human annotation protocol (the table below summarizes both the core splits and the 360 separately evaluated external re-annotations).</em></p>
 
-| Resource | Split | Items | Double-Ann. | Admitted (`1`) | Admission Rate | Role |
-|---|---|---:|---:|---:|---:|---|
-| **Core Benchmark** | `DEV Fit` | 513 | 190 | 123 | 23.98% | Model/probe/encoder fitting & OOD anchor |
-| **Core Benchmark** | `DEV Cal` | 178 | 178 | 60 | 33.71% | Operating-point calibration (`FPR ≤ 20%`) |
-| **Core Benchmark** | `Eval` | 564 | 314 | 185 | 32.80% | Multi-source internal evaluation (Bluesky + Twitter/X) |
-| **Core Benchmark** | `Temporal` | 329 | 191 | 16 | 4.86% | Independent Bluesky Window 2 stream |
-| **External Resource** | `CrisisLexT26` | 180 | 180 | 105 | 58.33% | Zero-adaptation test (Twitter 2012–2013; 26 crises) |
-| **External Resource** | `RumourEval 2019 Reddit` | 180 | 180 | 10 | 5.56% | Zero-adaptation test (2009–2018 sample; 65 threads) |
-| **Total** | **Three Independent Resources** | **1,944** | **1,233** | **499** | **25.67%** | **Evaluated separately; zero AI-generated gold** |
-
-- **Human reliability:** Core planned double-annotated items (`n = 776`) reach Cohen's $\kappa = 0.850$ (95% CI `[0.806, 0.890]`, `94.33%` raw agreement); supplemental `DEV Fit` double items (`n = 97`) reach $\kappa = 0.754$; external cohorts (`n = 360`, 100% double-annotated) reach combined $\kappa = 0.877$ (Gwet's AC1 = `0.908`; [`data/agreement.csv`](data/agreement.csv)).
-- **Data distribution:** Raw third-party social media post texts are not included directly. The repository provides human gold labels, native identifiers (Bluesky AT-URIs, Twitter/X IDs, CrisisLexT26 and RumourEval 2019 keys), canonical SHA-256 verification hashes, and local reconstruction scripts ([`scripts/prepare_data.py`](scripts/prepare_data.py)).
+Nested training subsets `D_64 ⊂ D_128 ⊂ D_256 ⊂ D_513` (`results/ins_supervision_scaling/subset_manifest.csv`) are evaluated across three seeds (`20260928–20260930`) with fixed `DEV Cal` (`n = 178`). On `CrisisLexT26` at `N = 513`, `DeBERTa-v3-base-FT` achieves a `+5.57 pp` F1 point lead over `LayerProbe` (`n_min = 25/10,000`), sitting on the multiplicity boundary (`p_Holm = 0.0500` empirical vs. `0.0520` under plus-one sensitivity) with nearly identical AUROC (`-0.15 pp`, `p_Holm = 1.0`).
 
 ---
 
-## Key Benchmark Findings
-
-1. **Natural-Stream Sparsity:** Roughly 5% of posts qualify for admission in two independently sampled Bluesky evaluation streams—`4.65%` (`8/172`) in Window 1 `Eval-Random` and `4.86%` (`16/329`) in Window 2 `Temporal` (`5.30%` = `23/434` across all Window 1 random items combined). Sampled Reddit replies admit `2.86%` (`4/140`; stratified conversation subset, not platform-wide prevalence).
-2. **Bidirectional Divergence from Related Tasks:** In `CrisisLexT26`, third-party human *informativeness* labels disagree bidirectionally with independent human admission on `48/150` (`32.00%`) crisis-related tweets (`22/90` informative rejected; `26/60` non-informative admitted). In `DEV Fit`, `82/122` (`67.21%`) unanimously annotated posts co-triggered by two `EVENTX` extractors (Iqbal et al., Findings IJCNLP-AACL 2026) are rejected for admission (model proxy evidence, not human mention gold).
-3. **Complete-Stream Scoring Gaps:** Candidate-dependent pipelines leave admissible inputs unscored, creating upstream loss that threshold tuning cannot recover (e.g., on `Eval`, `Qwen2.5-7B Extraction` misses `18` positives from missing scores alongside `11` threshold rejections, with `VALID_EMPTY` at `1/43 = 2.33%` vs. `TECH_FAILURE` at `17/43 = 39.53%`; see [`results/failure_states.csv`](results/failure_states.csv)).
-
----
-
-## Methods
-
-We evaluate three complementary admission paradigms under the identical `DEV Fit` / `DEV Cal` protocol (details in [`docs/methodology.md`](docs/methodology.md), [`configs/models.json`](configs/models.json), and [`configs/supervised_encoder_config.json`](configs/supervised_encoder_config.json)):
+## 5. Selective Inference & Error Complementarity
 
 <p align="center">
-  <img src="assets/method_overview.png" alt="Architecture of LayerProbe and ConfCascade separating online frozen inference from offline DEV Cal calibration" width="96%"/>
+  <img src="assets/fig3_budget_routing.png" alt="Offline exact-budget routing curves" width="94%">
 </p>
 
-- **LayerProbe (Frozen LLM Probing):** An L2-regularized logistic regression probe trained on normalized and standardized frozen hidden representations from a `DEV Fit` CV-selected intermediate layer across six frozen open-weights LLMs (`Qwen2.5-7B`, `Mistral-7B`, `Phi-4-mini`, `GLM-4-9B`, `Qwen3-14B`, `Gemma3-12B`), scoring every post in a single forward prefill without candidate generation.
-- **ConfCascade (FPR-Calibrated Cascading):** Pairs an empirical Tier-0 early-rejection gate (`BGE-M3 + LR` + 5-NN cosine OOD guard) with Tier-1 out-of-fold score fusion (`LayerProbe` or `State-Fusion`) and conservative Clopper-Pearson (`CP`) operating-point calibration on `DEV Cal` (`N_neg = 118`, `k_max = 18`, empirical cap = `15.25%`, one-sided upper bound = `19.44%` at $\alpha = 0.20, \delta = 0.15$).
-- **Compact Fine-Tuned Supervised Encoders:** Full-parameter fine-tuned `DeBERTa-v3-base-FT` (`float32`, 184M) and `RoBERTa-base-FT` (`bfloat16`, 125M), selected strictly via 5-fold `StratifiedGroupKFold` CV on `DEV Fit` and evaluated across 3 pre-specified seeds (`20260928–20260930`). Optional `BGE-M3-FT` (568M) is transparently marked `NOT RUN` after exceeding our 16 GB WDDM VRAM cap.
+<p align="center">
+  <img src="assets/fig4_error_complementarity.png" alt="Pairwise error complementarity" width="92%">
+</p>
+
+Artifacts in `results/ins_selective_routing/` and `results/ins_complementarity_and_hybrids/` separate offline exact-budget routing (`Protocol A`), online frozen-threshold transfer (`Protocol B`), pairwise Fix/Break/Net/Jaccard counts, and matched-protocol hybrid cascades (`RoB->LP`, `DeB->LP`, `RoB->DeB`, `BGE->LP`).
 
 ---
 
-## Quick Start
+## 6. Hardware Measurements
+
+<p align="center">
+  <img src="assets/fig5_latency_frontier.png" alt="Single-checkpoint accuracy-latency trade-off via recorded execution routes" width="94%">
+</p>
+
+<p align="center">
+  <img src="assets/fig6_tail_latency_batching.png" alt="Single-stream tail latency and live GPU batching throughput" width="92%">
+</p>
+
+All GPU timing archives (`results/ins_systems_latency/`) were collected GPU-resident with CUDA synchronization on one RTX 5060 Ti (16 GB VRAM, 72% memory cap, no CPU offloading). Live hybrid timings measure **model-and-routing latency** and pair with single-checkpoint (`seed = 20260928`, `Qwen2.5-7B`) CP performance **reconstructed from frozen scores using recorded GPU execution routes** (`latency_measurement_scope.csv`). Unbucketed `Qwen2.5-7B` standalone and `ConfCascade-Probe` runs at `BS = 8, 16` encountered honest OOM failures (`OOM_NO_CPU_OFFLOAD`) due to long-tail posts (`>4,096` tokens).
+
+---
+
+## 7. Complete Result Archive & Repository Navigation
+
+In addition to the main INS V3.2 study artifacts (`results/ins_*`), all original-protocol benchmark, diagnostic, ablation, robustness, and per-backbone tables remain archived directly under `results/`:
+
+| File | Scope & Contents |
+|---|---|
+| `results/main_results.csv`, `results/external_results.csv` | Complete-stream metrics (Retention, FPR, Precision, F1, AUROC, PR-AUC, McClish pAUC) across all 4 cohorts (original protocol) |
+| `results/per_backbone_results.csv` | Per-backbone breakdowns across all 6 frozen open-weights LLMs (3.8B–14B) on all 4 cohorts |
+| `results/paired_comparisons.csv` | 10,000-resample original-protocol paired bootstrap intervals (stratified core + cluster external) |
+| `results/failure_states.csv` | Extraction `valid-empty` vs. `technical failure` conditional positive rates & Fisher exact tests |
+| `results/layer_depth_profile.csv` | 7-depth (50%–100%) intermediate vs. final-layer linear probing curves across all 6 backbones |
+| `results/cascade_ablation.csv`, `results/ood_guard_analysis.csv`, `results/tier0_early_rejection.csv` | 4-cohort component ablation (`LayerProbe` / `Full Ensemble` / `w/o OOD` / `ConfCascade-Probe`), 5-NN OOD guard audit, and Tier-0 early-rejection counts |
+| `results/long_input_sensitivity.csv` | `Eval` sensitivity excluding the sole `>4,096`-token post `EA-CORE-1100` (`N=564 -> 563`) |
+| `results/robustness.csv`, `results/double_agreed_bootstrap.csv` | 6-regime `Eval` IPW sensitivity, missing-score ranking representation, adjudicated-item exclusion, and `Double_Agreed_Only` bootstrap (`Eval` & `Temporal`) |
+| `results/cleaning_robustness.csv` | Historical display-safety cleaning audit (`1,520 -> 1,584` pool across 12 core baselines; `-0.35` to `+0.43 pp` F1) |
+| `results/same_source_drift.csv` | Same-source Bluesky cross-window drift (`Window 1 Eval-Random n=172` vs. `Window 2 Temporal n=329`) |
+| `results/downstream_retrieval.csv`, `results/downstream_loss_decomposition.csv` | Controlled CrisisLexT26 candidate-filtering retrieval & relevant-document loss decomposition across 6 information types |
+| `results/ins_selective_routing/p0_1_routing_correction_diff.json` | Exact before/after audit of the Protocol B online `OOD-aware Score` frozen `DEV Cal` offset fix (`C_cal = 123.0644`; online `Random` uses per-item `Bernoulli(b)`) |
+
+---
+
+## 8. Quick Start
 
 ```bash
 pip install -r requirements.txt
 
-# 1. Inspect benchmark splits and positive rates
-python scripts/prepare_data.py --stats
+# 1. Run full automated unit & logic test suite (core + INS V3.2)
+pytest -q
 
-# 2. CPU-only reproduction from frozen predictions (78 core/external rows = 510 metrics)
+# 2. Level A (Core + External): Recompute core/external tables & cascade ablations from frozen predictions
 python scripts/reproduce.py --from-predictions
-
-# 3. Verify fine-tuned compact encoder results (16 summary + 48 per-seed rows)
-python scripts/evaluate_supervised_encoder.py
-
-# 4. Verify ConfCascade component ablation & OOD guard breakdown (7,518 item-backbone decisions)
 python scripts/reproduce_cascade_ablations.py
 
-# 5. Optional: recompute the 24 headline 10,000x stratified/cluster paired bootstrap CIs
-python scripts/reproduce.py --from-predictions --bootstrap
+# 3. Level A (INS Study — Fast mode, ~5s): Recomputes all 96 scaling rows, ALL 672 Protocol-A & 672 Protocol-B routing rows (14-point grid) + single/batch/shuffle invariance,
+#    all 16 complementarity rows, all 60 recorded-route Fig. 5 groups, batching ratios, and 80/80 Holm adjustments
+python scripts/reproduce_ins_v3.py
 
-# 6. Run full automated test suite
-pytest -v tests/
+# 4. Level A (INS Study — Full 80-row x 10,000 paired bootstrap from raw predictions, ~2-3 min CPU)
+python scripts/reproduce_ins_v3.py --full-bootstrap
 ```
 
-See [`docs/reproduction.md`](docs/reproduction.md) for single-backbone diagnostics, local text reconstruction, CPU re-fitting (Level B), and GPU inference/training/timing (Level C).
+---
+
+## 9. Reproduction Levels
+
+Exact command-by-command recipes, required inputs, and verified vs. not-rerun boundaries are documented in [docs/reproduction.md](docs/reproduction.md):
+
+- **Level A (CPU, Public Frozen Predictions & Scalar Scores — Verified):** Directly recomputes from shipped `.npz` predictions and scalar calibration archives: all 1,944-item denominators, all 96 CP supervision-scaling summary rows (`N = 64, 128, 256, 513`), offline exact-budget routing (`Protocol A`) and online frozen-threshold budget drift (`Protocol B`), all 16 pairwise Fix/Break/Net/Jaccard rows, all 60 recorded-route Figure 5 replay groups (including DEV Fit OOF combiner fitting and DEV Cal CP calibration) plus all 4 CP Pareto frontiers, GPU batching speedup ratios & OOM guards, and (with `--full-bootstrap`) all 80 × 10,000 paired bootstrap empirical + plus-one sensitivity Holm comparisons.
+- **Level B (Feature-Level Refitting — `NOT RUN` in CPU Freeze):** Re-fits linear probes, OOF combiners, and Clopper–Pearson calibrators via `scripts/fit.py` once high-dimensional `BGE-M3` embeddings and frozen LLM hidden states are regenerated from hydrated texts.
+- **Level C (Full Text Hydration, Fine-Tuning, LLM Inference & GPU Timing — `NOT RUN` in CPU Freeze):** Restores permitted social texts via native IDs / upstream corpora (`scripts/prepare_data.py`), runs LLM prefill/extraction (`scripts/run_inference.py`), fine-tunes compact encoders (`scripts/train_supervised_encoder.py`), and benchmarks live GPU latency (`scripts/benchmark_latency.py`).
 
 ---
 
-## Main Results
+## 10. Data Availability and Limitations
 
-Six-backbone macro-averaged complete-stream performance and 3-seed fine-tuned encoder comparisons across two internal cohorts (`Eval`, `Temporal`) and two zero-adaptation external cohorts (`CrisisLexT26`, `RumourEval 2019 Reddit`; full tables in [`results/`](results/)):
-
-| Method | Eval AUROC | Eval F1 / FPR | Temporal AUROC | Temporal F1 / FPR | CrisisLexT26 AUROC | CrisisLexT26 F1 / FPR | Reddit AUROC | Reddit F1 / FPR |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Direct` (calibrated, 6-LLM) | 0.8849 | 72.7% / 21.2% | 0.9352 | 49.4% / 7.2% | 0.7850 | 74.3% / 45.6% | 0.7779 | 27.4% / 15.1% |
-| `Extraction` (6-LLM) | 0.8530 | 72.1% / 23.2% | 0.8230 | 33.9% / 11.0% | 0.7956 | 77.4% / 40.9% | 0.7617 | 27.0% / 16.2% |
-| `BGE-M3 + LR` (frozen) | 0.9095 | 74.9% / 23.5% | 0.9012 | 49.0% / 6.7% | 0.7479 | 76.7% / 46.7% | 0.8576 | 41.2% / 10.0% |
-| `RoBERTa-base-FT (CP, 3-seed)` | 0.9388 | 80.6% / 13.8% | 0.9432 | 59.0% / 2.9% | 0.8326 | 81.3% / 36.4% | 0.9088 | 48.8% / 8.4% |
-| `DeBERTa-v3-base-FT (CP, 3-seed)` | 0.9482 | 82.3% / 14.2% | 0.9060 | 64.2% / 1.9% | **0.8445** | **82.1%** / 31.6% | **0.9312** | 50.2% / 7.1% |
-| `State-Fusion (Nom, 6-LLM)` | 0.9090 | 75.9% / 21.5% | 0.9445 | 50.7% / 7.4% | 0.8260 | 79.5% / 49.8% | 0.8423 | 37.0% / 13.3% |
-| `LayerProbe (Nom, 6-LLM)` | 0.9497 | 80.7% / 18.9% | **0.9715** | 56.4% / 6.1% | 0.8283 | 77.7% / 38.2% | 0.9292 | 43.6% / 12.2% |
-| `ConfCascade-Probe (CP, 6-LLM)` | **0.9539** | **82.4%** / 15.4% | 0.9640 | **66.2%** / 3.3% | 0.8310 | 78.0% / 33.6% | 0.9299 | **52.3%** / 6.5% |
-
-<p align="center">
-  <img src="assets/key_results.png" alt="Cross-dataset generalization across Eval, Temporal, CrisisLexT26, and RumourEval Reddit: macro AUROC, actual FPR vs. 20% DEV target, and online Tier-0 early rejection vs. live single-stream GPU latency change" width="96%"/>
-</p>
-
-**Observed Operating Boundaries:**
-- **Fine-tuned compact encoders vs. frozen LLM probing:** When task-specific fine-tuning is permissible, `DeBERTa-v3-base-FT` (`17.6 ms/item`, `0.85 GB` VRAM) and `RoBERTa-base-FT` (`6.3 ms/item`, `0.32 GB` VRAM) offer strong standalone gates—matching frozen LLM probing on `Eval` and `Reddit` and beating standalone `LayerProbe (CP)` F1 on `CrisisLexT26`—while frozen `LayerProbe` retains stronger sparse cross-window `Temporal` AUROC (`0.9715` vs. `0.9060±0.0384`) without fine-tuning seed variance.
-- **Ranking vs. threshold transfer across all model families:** Every model family overshoots the 20% FPR cap on `CrisisLexT26` (`ConfCascade-Probe CP`: `33.56%`, `0/6` backbones; `DeBERTa-v3-base-FT CP`: `31.56%`, `0/3` seeds; `RoBERTa-base-FT CP`: `36.44%`, `0/3` seeds), driven by hard `Related and informative` non-event tweets (`52.27%` FPR vs. `25.79%` on remaining negatives).
-- **Cascade decomposition & regime-dependent efficiency:** Component ablation ([`results/cascade_ablation.csv`](results/cascade_ablation.csv)) shows that dual-signal score fusion accounts for `ConfCascade-Probe (CP)`'s operating-point F1 gains over standalone `LayerProbe (CP)`, whereas Tier-0 early rejection preserves all `7,518/7,518` calibrated binary decisions and cuts live single-stream GPU latency by `39.11%` (`Temporal`), `20.96%` (`Reddit`), and `12.38%` (`Eval`), while adding `+5.13%` overhead on dense `CrisisLexT26` (`98.9%` escalation). Removing the 5-NN OOD guard alters only `7/1,253` routes (all negative, `0` positives rescued, `0` decision changes).
-- **Downstream trade-off:** In controlled `CrisisLexT26` retrieval filtering, `ConfCascade-Probe (CP)` removes `39.75%` of candidates while retaining `82.10%` of third-party relevant documents (outperforming equal-size random pruning without confirmed nDCG@5 gain over unfiltered retrieval).
+- Raw third-party social media texts are **not redistributed** (`"text": null` in all JSONL files); every item includes its `text_sha256` digest and native platform/corpus identifier for compliant hydration.
+- Full fine-tuning of 568M-parameter `BGE-M3-FT` exceeded our 16 GB FP32 memory limit and was not executed (`NOT RUN`).
+- All four evaluation cohorts were observed during benchmark construction prior to the supervision-scaling, routing, and hardware experiments; test labels were strictly excluded from all training, layer selection, calibration, and online routing cutoffs.
+- README figure provenance (source vector PDF, export command, and SHA-256 digests) is recorded in [assets/ASSET_PROVENANCE.csv](assets/ASSET_PROVENANCE.csv).
 
 ---
 
-## Citation
+## 11. License
 
-If you use this benchmark, evaluation framework, or code, please cite the accompanying paper (see [`CITATION.cff`](CITATION.cff)):
-
-```bibtex
-@misc{openweb_event_admission_2026,
-  title  = {Open-Web Event Admission: A Human-Annotated Benchmark and Complete-Stream Evaluation},
-  author = {Anonymous Authors},
-  year   = {2026}
-}
-```
-
-When using the external splits or `EVENTX` baselines, please also cite CrisisLexT26 (Olteanu et al., CSCW 2015), RumourEval 2019 (Gorrell et al., SemEval 2019), and EVENTX (Iqbal et al., Findings of IJCNLP-AACL 2026).
+Released under the [MIT License](LICENSE) for source code, evaluation scripts, tests, and configurations. Derived human annotation labels and guidelines are provided for academic research use; upstream social texts remain governed by their original platform terms and corpus licenses.
 
 ---
 
-## License
+## 12. Citation
 
-- **Code, evaluation scripts, and configuration files:** [MIT License](LICENSE).
-- **Derived human gold annotations, splits, and guidelines:** Shared for academic research use (see [`data/README.md`](data/README.md)).
-- **Third-party source content:** Original Bluesky, Twitter/X, CrisisLexT26, and RumourEval 2019 posts remain governed by their respective platform terms and upstream dataset licenses and are not redistributed here.
+See [CITATION.cff](CITATION.cff) for structured citation metadata for the accompanying manuscript (currently in preparation for journal submission).

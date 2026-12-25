@@ -1,14 +1,27 @@
 cff-version: 1.2.0
-title: "Open-Web Event Admission: A Human-Annotated Benchmark and Complete-Stream Evaluation"
-message: "If you use this benchmark, evaluation framework, or code, please cite the accompanying manuscript."
+title: "When Do Large Language Models Help Open-Web Event Admission? Evidence Across Supervision and Inference Budgets"
+message: "If you use this benchmark, evaluation framework, or reproduction code, please cite the accompanying manuscript."
 type: software
 authors:
-  - name: "Anonymous Authors"
+  - family-names: "Zhou"
+    given-names: "Shengqi"
+  - family-names: "Liu"
+    given-names: "Zhigang"
+  - family-names: "Zhu"
+    given-names: "Wenxiang"
+  - family-names: "Du"
+    given-names: "Boyong"
+  - family-names: "Yang"
+    given-names: "Kairui"
+  - family-names: "Huang"
+    given-names: "Haicheng"
+  - family-names: "Bu"
+    given-names: "Weijian"
 license: MIT
 keywords:
-  - event admission
-  - open-web streams
-  - complete-stream evaluation
-  - representation probing
-  - risk-controlled cascading
-  - social media event organization
+  - open-web event admission
+  - model selection
+  - supervision scaling
+  - selective inference
+  - model cascading
+  - tail latency

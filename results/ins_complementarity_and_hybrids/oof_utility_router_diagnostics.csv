@@ -1,0 +1,5 @@
+pair,n_instances,mean_dev_fit_oof_fix,mean_dev_fit_oof_break,mean_dev_fit_oof_net
+BGE-M3+LR -> LayerProbe,6,37.67,30.67,7.0
+RoBERTa-FT -> DeBERTa-FT,3,16.0,22.33,-6.33
+RoBERTa-FT -> LayerProbe,18,26.5,31.83,-5.33
+DeBERTa-FT -> LayerProbe,18,32.0,31.0,1.0

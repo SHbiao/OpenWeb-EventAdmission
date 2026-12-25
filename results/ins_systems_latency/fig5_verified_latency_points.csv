@@ -1,0 +1,69 @@
+dataset,system,family,operating_point,latency_scope,perf_provenance,mean_ms,p95_ms,F1,FPR,Retention,actual_esc_rate,eligible_for_cp_pareto,on_cp_pareto_frontier
+Eval,BGE-M3 + LR (Nom; Tier-0 gate),frozen_encoder_ref,Nominal,Tier-0 gate (incl. 5-NN OOD),Frozen Nominal score,14.95,nan,0.7489,0.2348,0.8865,0.0,0,0
+Eval,"RoBERTa-FT (s28, CP)",finetuned_encoder,CP,Measured inference latency (b=0%),Frozen s28 CP score,8.562,19.929,0.793187,0.166227,0.881081,0.0,1,1
+Eval,"DeBERTa-FT (s28, CP)",finetuned_encoder,CP,Measured inference latency (b=0%),Frozen s28 CP score,23.052,62.374,0.7981,0.17942,0.908108,0.0,1,0
+Eval,Qwen2.5-7B LayerProbe (CP),frozen_llm_probe,CP,Measured full decision latency,Frozen/live-verified CP decision,182.859,205.34,0.819,0.1662,0.9297,1.0,1,0
+Eval,Qwen2.5-7B ConfCascade-Probe (CP),original_cascade,CP,Measured full decision latency,Frozen/live-verified CP decision,164.866,238.343,0.8293,0.1451,0.9189,nan,1,0
+Eval,"RoB->DeB (s28, b=10%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,9.785,25.018,0.804878,0.158311,0.891892,0.085106,1,1
+Eval,"RoB->DeB (s28, b=25%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,14.817,41.48,0.804878,0.158311,0.891892,0.225177,1,0
+Eval,"RoB->DeB (s28, b=50%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,26.246,83.214,0.804878,0.158311,0.891892,0.531915,1,0
+Eval,"RoB->DeB (s28, b=100%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,31.082,79.604,0.804878,0.158311,0.891892,1.0,1,0
+Eval,"RoB->QwenLP (s28, b=10%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,30.861,197.866,0.824096,0.155673,0.924324,0.085106,1,1
+Eval,"RoB->QwenLP (s28, b=25%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,60.583,247.253,0.840295,0.134565,0.924324,0.225177,1,1
+Eval,"RoB->QwenLP (s28, b=50%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,133.346,324.475,0.846535,0.126649,0.924324,0.531915,1,1
+Eval,"RoB->QwenLP (s28, b=100%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,220.635,314.89,0.842893,0.124011,0.913514,1.0,1,0
+Eval,"DeB->QwenLP (s28, b=10%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,37.846,189.905,0.811594,0.16095,0.908108,0.069149,1,0
+Eval,"DeB->QwenLP (s28, b=25%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,66.179,238.784,0.824096,0.155673,0.924324,0.193262,1,0
+Eval,"DeB->QwenLP (s28, b=50%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,122.689,307.459,0.831731,0.153034,0.935135,0.475177,1,0
+Eval,"DeB->QwenLP (s28, b=100%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,259.21,398.72,0.843137,0.134565,0.92973,1.0,1,0
+Temporal,BGE-M3 + LR (Nom; Tier-0 gate),frozen_encoder_ref,Nominal,Tier-0 gate (incl. 5-NN OOD),Frozen Nominal score,12.82,nan,0.4898,0.0671,0.75,0.0,0,0
+Temporal,"RoBERTa-FT (s28, CP)",finetuned_encoder,CP,Measured inference latency (b=0%),Frozen s28 CP score,11.751,33.09,0.628571,0.025559,0.6875,0.0,1,1
+Temporal,"DeBERTa-FT (s28, CP)",finetuned_encoder,CP,Measured inference latency (b=0%),Frozen s28 CP score,22.489,65.405,0.625,0.019169,0.625,0.0,1,0
+Temporal,Qwen2.5-7B LayerProbe (CP),frozen_llm_probe,CP,Measured full decision latency,Frozen/live-verified CP decision,170.753,191.805,0.5833,0.0575,0.875,1.0,1,0
+Temporal,Qwen2.5-7B ConfCascade-Probe (CP),original_cascade,CP,Measured full decision latency,Frozen/live-verified CP decision,106.419,216.038,0.6842,0.0288,0.8125,nan,1,1
+Temporal,"RoB->DeB (s28, b=10%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,8.838,22.88,0.571429,0.028754,0.625,0.036474,1,1
+Temporal,"RoB->DeB (s28, b=25%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,13.535,36.952,0.571429,0.028754,0.625,0.142857,1,0
+Temporal,"RoB->DeB (s28, b=50%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,19.487,58.695,0.571429,0.028754,0.625,0.553191,1,0
+Temporal,"RoB->DeB (s28, b=100%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,32.688,77.942,0.571429,0.028754,0.625,1.0,1,0
+Temporal,"RoB->QwenLP (s28, b=10%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,17.953,40.041,0.588235,0.025559,0.625,0.036474,1,0
+Temporal,"RoB->QwenLP (s28, b=25%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,41.464,219.978,0.588235,0.025559,0.625,0.142857,1,0
+Temporal,"RoB->QwenLP (s28, b=50%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,132.224,313.134,0.647059,0.022364,0.6875,0.553191,1,0
+Temporal,"RoB->QwenLP (s28, b=100%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,207.059,277.863,0.647059,0.022364,0.6875,1.0,1,0
+Temporal,"DeB->QwenLP (s28, b=10%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,28.081,89.899,0.645161,0.015974,0.625,0.039514,1,1
+Temporal,"DeB->QwenLP (s28, b=25%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,58.035,229.735,0.645161,0.015974,0.625,0.145897,1,0
+Temporal,"DeB->QwenLP (s28, b=50%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,126.901,289.349,0.647059,0.022364,0.6875,0.541033,1,0
+Temporal,"DeB->QwenLP (s28, b=100%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,229.856,335.206,0.685714,0.022364,0.75,1.0,1,1
+CrisisLexT26,BGE-M3 + LR (Nom; Tier-0 gate),frozen_encoder_ref,Nominal,Tier-0 gate (incl. 5-NN OOD),Frozen Nominal score,14.72,nan,0.7665,0.4667,0.8286,0.0,0,0
+CrisisLexT26,"RoBERTa-FT (s28, CP)",finetuned_encoder,CP,Measured inference latency (b=0%),Frozen s28 CP score,11.289,31.008,0.813853,0.426667,0.895238,0.0,1,1
+CrisisLexT26,"DeBERTa-FT (s28, CP)",finetuned_encoder,CP,Measured inference latency (b=0%),Frozen s28 CP score,27.719,69.613,0.828829,0.333333,0.87619,0.0,1,1
+CrisisLexT26,Qwen2.5-7B LayerProbe (CP),frozen_llm_probe,CP,Measured full decision latency,Frozen/live-verified CP decision,166.429,174.332,0.7719,0.4667,0.8381,1.0,1,0
+CrisisLexT26,Qwen2.5-7B ConfCascade-Probe (CP),original_cascade,CP,Measured full decision latency,Frozen/live-verified CP decision,177.109,216.419,0.787,0.3467,0.8095,nan,1,0
+CrisisLexT26,"RoB->DeB (s28, b=10%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,9.467,25.937,0.810573,0.4,0.87619,0.094444,1,1
+CrisisLexT26,"RoB->DeB (s28, b=25%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,12.22,32.131,0.814159,0.386667,0.87619,0.216667,1,1
+CrisisLexT26,"RoB->DeB (s28, b=50%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,20.145,56.161,0.814159,0.386667,0.87619,0.35,1,0
+CrisisLexT26,"RoB->DeB (s28, b=100%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,33.414,72.269,0.814159,0.386667,0.87619,1.0,1,0
+CrisisLexT26,"RoB->QwenLP (s28, b=10%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,29.537,170.024,0.823009,0.373333,0.885714,0.094444,1,0
+CrisisLexT26,"RoB->QwenLP (s28, b=25%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,52.996,212.929,0.823009,0.373333,0.885714,0.216667,1,0
+CrisisLexT26,"RoB->QwenLP (s28, b=50%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,87.247,258.763,0.826667,0.36,0.885714,0.35,1,0
+CrisisLexT26,"RoB->QwenLP (s28, b=100%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,218.151,402.773,0.81982,0.346667,0.866667,1.0,1,0
+CrisisLexT26,"DeB->QwenLP (s28, b=10%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,30.384,165.215,0.818182,0.333333,0.857143,0.044444,1,0
+CrisisLexT26,"DeB->QwenLP (s28, b=25%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,60.949,223.451,0.816143,0.36,0.866667,0.177778,1,0
+CrisisLexT26,"DeB->QwenLP (s28, b=50%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,94.381,250.544,0.810811,0.36,0.857143,0.4,1,0
+CrisisLexT26,"DeB->QwenLP (s28, b=100%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,218.407,319.309,0.803653,0.346667,0.838095,1.0,1,0
+RumourEval2019_Reddit,BGE-M3 + LR (Nom; Tier-0 gate),frozen_encoder_ref,Nominal,Tier-0 gate (incl. 5-NN OOD),Frozen Nominal score,13.98,nan,0.4118,0.1,0.7,0.0,0,0
+RumourEval2019_Reddit,"RoBERTa-FT (s28, CP)",finetuned_encoder,CP,Measured inference latency (b=0%),Frozen s28 CP score,9.574,27.291,0.4,0.082353,0.6,0.0,1,0
+RumourEval2019_Reddit,"DeBERTa-FT (s28, CP)",finetuned_encoder,CP,Measured inference latency (b=0%),Frozen s28 CP score,22.071,53.552,0.410256,0.123529,0.8,0.0,1,0
+RumourEval2019_Reddit,Qwen2.5-7B LayerProbe (CP),frozen_llm_probe,CP,Measured full decision latency,Frozen/live-verified CP decision,182.129,237.091,0.5294,0.0882,0.9,1.0,1,0
+RumourEval2019_Reddit,Qwen2.5-7B ConfCascade-Probe (CP),original_cascade,CP,Measured full decision latency,Frozen/live-verified CP decision,147.8,260.421,0.5926,0.0529,0.8,nan,1,1
+RumourEval2019_Reddit,"RoB->DeB (s28, b=10%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,9.295,23.117,0.444444,0.064706,0.6,0.105556,1,1
+RumourEval2019_Reddit,"RoB->DeB (s28, b=25%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,14.412,34.308,0.444444,0.064706,0.6,0.288889,1,0
+RumourEval2019_Reddit,"RoB->DeB (s28, b=50%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,30.586,81.515,0.444444,0.064706,0.6,0.772222,1,0
+RumourEval2019_Reddit,"RoB->DeB (s28, b=100%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,27.126,63.679,0.444444,0.064706,0.6,1.0,1,0
+RumourEval2019_Reddit,"RoB->QwenLP (s28, b=10%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,41.348,231.596,0.521739,0.041176,0.6,0.105556,1,1
+RumourEval2019_Reddit,"RoB->QwenLP (s28, b=25%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,74.834,257.848,0.5,0.047059,0.6,0.288889,1,0
+RumourEval2019_Reddit,"RoB->QwenLP (s28, b=50%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,185.605,343.815,0.5,0.047059,0.6,0.772222,1,0
+RumourEval2019_Reddit,"RoB->QwenLP (s28, b=100%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,203.066,338.813,0.5,0.047059,0.6,1.0,1,0
+RumourEval2019_Reddit,"DeB->QwenLP (s28, b=10%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,65.419,280.866,0.5,0.082353,0.8,0.144444,1,0
+RumourEval2019_Reddit,"DeB->QwenLP (s28, b=25%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,93.848,316.181,0.484848,0.088235,0.8,0.305556,1,0
+RumourEval2019_Reddit,"DeB->QwenLP (s28, b=50%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,188.564,371.713,0.470588,0.094118,0.8,0.727778,1,0
+RumourEval2019_Reddit,"DeB->QwenLP (s28, b=100%)",hybrid_cascade,CP,Measured model-and-routing latency,Reconstructed from frozen scores via recorded GPU routes,233.676,353.946,0.484848,0.088235,0.8,1.0,1,0

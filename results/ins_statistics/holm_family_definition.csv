@@ -1,0 +1,6 @@
+family,metric,m_comparisons,datasets_covered,n_sig_empirical_05,n_sig_sensitivity_05,n_decision_changes
+F1_Supervision_Scaling,F1,16,"Eval, Temporal, CrisisLexT26, RumourEval2019_Reddit",7,6,1
+F1_Supervision_Scaling,AUROC,16,"Eval, Temporal, CrisisLexT26, RumourEval2019_Reddit",5,5,0
+F2_Budget_Routing,F1,24,"Eval, Temporal, CrisisLexT26, RumourEval2019_Reddit",3,3,0
+F3_Matched_Offline_vs_DeB,F1,16,"Eval, Temporal, CrisisLexT26, RumourEval2019_Reddit",3,3,0
+F3_Matched_Online_vs_DeB,F1,8,"Eval, Temporal, CrisisLexT26, RumourEval2019_Reddit",2,2,0

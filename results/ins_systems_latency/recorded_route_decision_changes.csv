@@ -1,0 +1,13 @@
+pair,dataset,target_budget,item_index,public_id,y_true,cached_s0,cached_margin_neg,m_cut,cached_esc,exec_r0_esc,exec_r1_esc,pred_tier0,pred_fused,final_pred_cached,final_pred_exec_r0,final_pred_exec_r1,decision_changed
+RoBERTa-FT -> DeBERTa-FT,Eval,0.1,357,EA-CORE-1049,0,-0.789062,-1.414062,-1.361719,0,1,1,1,1,1,1,1,0
+RoBERTa-FT -> DeBERTa-FT,Eval,0.1,479,EA-CORE-1171,0,-0.886719,-1.316406,-1.361719,1,0,0,1,1,1,1,1,0
+RoBERTa-FT -> DeBERTa-FT,Eval,0.25,101,EA-CORE-0793,0,-4.875,-2.671875,-2.609375,0,1,1,0,0,0,0,0,0
+RoBERTa-FT -> DeBERTa-FT,Eval,0.5,29,EA-CORE-0721,0,-5.59375,-3.390625,-3.359375,0,1,1,0,0,0,0,0,0
+RoBERTa-FT -> DeBERTa-FT,Eval,0.5,209,EA-CORE-0901,0,-5.5625,-3.359375,-3.359375,1,0,0,0,0,0,0,0,0
+RoBERTa-FT -> DeBERTa-FT,Temporal,0.5,85,EA-CORE-1341,0,-5.59375,-3.390625,-3.359375,0,1,1,0,0,0,0,0,0
+RoBERTa-FT -> Qwen2.5-7B LayerProbe,Eval,0.1,357,EA-CORE-1049,0,-0.789062,-1.414062,-1.361719,0,1,1,1,0,1,0,0,1
+RoBERTa-FT -> Qwen2.5-7B LayerProbe,Eval,0.1,479,EA-CORE-1171,0,-0.886719,-1.316406,-1.361719,1,0,0,1,1,1,1,1,0
+RoBERTa-FT -> Qwen2.5-7B LayerProbe,Eval,0.25,101,EA-CORE-0793,0,-4.875,-2.671875,-2.609375,0,1,1,0,0,0,0,0,0
+RoBERTa-FT -> Qwen2.5-7B LayerProbe,Eval,0.5,29,EA-CORE-0721,0,-5.59375,-3.390625,-3.359375,0,1,1,0,0,0,0,0,0
+RoBERTa-FT -> Qwen2.5-7B LayerProbe,Eval,0.5,209,EA-CORE-0901,0,-5.5625,-3.359375,-3.359375,1,0,0,0,0,0,0,0,0
+RoBERTa-FT -> Qwen2.5-7B LayerProbe,Temporal,0.5,85,EA-CORE-1341,0,-5.59375,-3.390625,-3.359375,0,1,1,0,0,0,0,0,0

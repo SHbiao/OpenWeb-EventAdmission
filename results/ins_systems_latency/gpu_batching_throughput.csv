@@ -1,0 +1,16 @@
+model,batch_size,n_items_per_round,rounds,status,items_per_sec,mean_batch_ms,mean_per_item_ms,mean_escalated_subbatch,peak_vram_gb,dtype
+RoBERTa-base-FT,1,893,2,PASS,115.61,8.65,8.65,1.0,0.973,bfloat16
+RoBERTa-base-FT,8,893,2,PASS,580.02,13.746,1.724,8.0,1.05,bfloat16
+RoBERTa-base-FT,16,893,2,PASS,462.15,34.505,2.164,16.0,1.14,bfloat16
+DeBERTa-v3-base-FT,1,893,2,PASS,49.34,20.268,20.268,1.0,1.059,float32
+DeBERTa-v3-base-FT,8,893,2,PASS,181.51,43.926,5.509,8.0,1.651,float32
+DeBERTa-v3-base-FT,16,893,2,PASS,150.54,105.927,6.643,16.0,2.335,float32
+Qwen2.5-7B LayerProbe,1,893,2,PASS,4.6,217.206,217.206,1.0,6.7,NF4
+Qwen2.5-7B LayerProbe,8,893,0,OOM_NO_CPU_OFFLOAD,0.0,0.0,0.0,0.0,15.93,NF4
+Qwen2.5-7B LayerProbe,16,893,0,OOM_NO_CPU_OFFLOAD,0.0,0.0,0.0,0.0,15.93,NF4
+Hybrid RoBERTa-FT -> Qwen2.5-7B LP (b=25%),1,893,2,PASS,15.73,63.563,63.563,0.195,6.361,bf16+NF4
+Hybrid RoBERTa-FT -> Qwen2.5-7B LP (b=25%),8,893,2,PASS,26.1,305.52,38.318,1.545,6.504,bf16+NF4
+Hybrid RoBERTa-FT -> Qwen2.5-7B LP (b=25%),16,893,2,PASS,27.8,573.682,35.976,3.107,6.575,bf16+NF4
+Original ConfCascade-Probe (Qwen2.5-7B),1,893,2,PASS,5.19,192.723,192.723,0.705,7.521,bf16+NF4
+Original ConfCascade-Probe (Qwen2.5-7B),8,893,0,OOM_NO_CPU_OFFLOAD,0.0,0.0,0.0,0.0,15.93,bf16+NF4
+Original ConfCascade-Probe (Qwen2.5-7B),16,893,0,OOM_NO_CPU_OFFLOAD,0.0,0.0,0.0,0.0,15.93,bf16+NF4

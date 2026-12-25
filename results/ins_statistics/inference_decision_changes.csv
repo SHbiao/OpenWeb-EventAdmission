@@ -1,0 +1,2 @@
+family,dataset,n_pos,comparison,metric,unit_note,delta,ci_lo,ci_hi,excludes_zero,B_eff,n_le_zero,n_ge_zero,n_eq_zero,n_min_tail,p_raw_empirical,p_raw_sensitivity,family_m,p_holm_empirical,p_holm_sensitivity,sig_empirical_05,sig_sensitivity_05,decision_changed
+F1_Supervision_Scaling,CrisisLexT26,105,LayerProbe(N=513) - DeBERTa-v3-base-FT(N=513),F1,6LLMx3seed_vs_3seed,-0.05571146202132793,-0.09411882334402431,-0.016172853044706396,1,10000,9975,25,0,25,0.005,0.0051994800519948,16,0.05,0.051994800519948,1,0,1
