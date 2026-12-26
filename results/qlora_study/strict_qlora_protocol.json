@@ -1,0 +1,83 @@
+{
+  "protocol_name": "strict_per_subset_qlora_supervision_scaling",
+  "backbone": {
+    "name": "Qwen2.5-7B",
+    "model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "config_sha256": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+    "quantization": "4-bit NF4, double quant, bfloat16 compute, sdpa"
+  },
+  "quantization": "4-bit NF4 double quantization, bfloat16 compute",
+  "lora_config": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "trainable_params": 40370176
+  },
+  "max_length": 512,
+  "train_ns": [
+    64,
+    128,
+    256,
+    513
+  ],
+  "seeds": [
+    20260928,
+    20260929,
+    20260930
+  ],
+  "fixed_dev_cal_n": 178,
+  "total_labeled_budgets": {
+    "64": 242,
+    "128": 306,
+    "256": 434,
+    "513": 691
+  },
+  "inner_cv_splitter": "StratifiedGroupKFold (3-fold strictly inside D_{N,seed})",
+  "hyperparameter_grid": {
+    "N64_N128": {
+      "lr": [
+        0.0001,
+        0.0002
+      ],
+      "epochs": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "N256": {
+      "lr": [
+        0.0001,
+        0.0002
+      ],
+      "epochs": [
+        2,
+        3
+      ]
+    },
+    "N513": {
+      "lr": [
+        0.0002
+      ],
+      "epochs": [
+        4
+      ]
+    }
+  },
+  "calibration": {
+    "Nominal": "k_max=23/118",
+    "CP": "alpha=0.20, delta=0.15, k_max=18/118"
+  },
+  "direct_matched_n_refit": "1-D StandardScaler + L2 LogisticRegression(C=1.0) refit strictly on each D_{N,seed}"
+}

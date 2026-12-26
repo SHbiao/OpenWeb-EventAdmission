@@ -1,0 +1,5 @@
+dataset,n_items,max_abs_diff,mean_abs_diff,p99_abs_diff,cp_decision_flips,nom_decision_flips,delta_auroc_pp,delta_cp_f1_pp
+Eval,564,3e-08,1e-08,2e-08,0,0,0.0,0.0
+Temporal,329,3e-08,1e-08,2e-08,0,0,0.0,0.0
+CrisisLexT26,180,0.0,0.0,0.0,0,0,0.0,0.0
+RumourEval2019_Reddit,180,0.0,0.0,0.0,0,0,0.0,0.0

@@ -1,0 +1,13 @@
+train_n,seed,cv_unique_n,train_unique_n,union_unique_n,cal_n,total_labeled_n,cv_subset_of_train,cv_splitter,selected_hp,execution_mode
+64,20260928,64,64,64,178,242,True,StratifiedGroupKFold,"lr=2e-04,ep=3",reused_verified_checkpoint
+64,20260929,64,64,64,178,242,True,StratifiedGroupKFold,"lr=1e-04,ep=5",trained_strict_inner_cv
+64,20260930,64,64,64,178,242,True,StratifiedGroupKFold,"lr=1e-04,ep=3",trained_strict_inner_cv
+128,20260928,128,128,128,178,306,True,StratifiedGroupKFold,"lr=1e-04,ep=5",trained_strict_inner_cv
+128,20260929,128,128,128,178,306,True,StratifiedGroupKFold,"lr=2e-04,ep=3",reused_verified_checkpoint
+128,20260930,128,128,128,178,306,True,StratifiedGroupKFold,"lr=2e-04,ep=3",reused_verified_checkpoint
+256,20260928,256,256,256,178,434,True,StratifiedGroupKFold,"lr=2e-04,ep=2",trained_strict_inner_cv
+256,20260929,256,256,256,178,434,True,StratifiedGroupKFold,"lr=1e-04,ep=3",trained_strict_inner_cv
+256,20260930,256,256,256,178,434,True,StratifiedGroupKFold,"lr=1e-04,ep=2",trained_strict_inner_cv
+513,20260928,513,513,513,178,691,True,StratifiedGroupKFold,"lr=2e-04,ep=4",reused_verified_checkpoint
+513,20260929,513,513,513,178,691,True,StratifiedGroupKFold,"lr=2e-04,ep=4",reused_verified_checkpoint
+513,20260930,513,513,513,178,691,True,StratifiedGroupKFold,"lr=2e-04,ep=4",reused_verified_checkpoint

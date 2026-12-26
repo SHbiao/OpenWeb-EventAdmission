@@ -1,33 +1,33 @@
-# When Do Large Language Models Help Open-Web Event Admission? Evidence Across Supervision and Inference Budgets
+# When Do Large Language Models Help Open-Web Event Admission? Evidence Across Supervision, Adaptation, and Inference Budgets
 
-This repository provides the human-annotated benchmark metadata, frozen prediction caches, supervision-scaling and selective-routing artifacts, recorded GPU latency traces, and CPU reproduction suite accompanying the manuscript *"When Do Large Language Models Help Open-Web Event Admission? Evidence Across Supervision and Inference Budgets"*.
+This repository provides the human-annotated benchmark metadata, frozen prediction caches, supervision-scaling and strict-budget QLoRA artifacts, selective-routing and error-complementarity analyses, CUDA-synchronized GPU latency traces, and CPU reproduction suite accompanying the manuscript *"When Do Large Language Models Help Open-Web Event Admission? Evidence Across Supervision, Adaptation, and Inference Budgets"*.
 
 ---
 
 ## 1. Research Question
 
-> **When is invoking a large language model worthwhile for open-Web event admission under limited supervision and computational budgets?**
+> **When is invoking a large language model worthwhile for open-Web event admission across supervision, adaptation, call budgets, and hardware constraints?**
 
 <p align="center">
   <img src="assets/fig1_task_definition.png" alt="Item-level event admission versus event mention linking" width="92%">
 </p>
 
-An earthquake report and a preparedness reminder can name the exact same event, yet only the standalone report supplies concrete event evidence suitable for downstream indexing, clustering, or timeline construction. Evaluating admission on the **complete incoming stream** exposes unrecoverable upstream score loss, asymmetric missingness risks, and sharp model-selection trade-offs as labeled data, call budgets, and distributions shift.
+An earthquake dispatch and a preparedness reminder can name the exact same event, yet only the standalone dispatch supplies concrete event evidence suitable for downstream indexing, clustering, or timeline construction. Evaluating admission on the **complete incoming stream** exposes unrecoverable upstream score loss, asymmetric missingness risks, and sharp trade-offs across frozen probing, parameter-efficient fine-tuning, compact encoders, and selective cascading as supervision, call budgets, and distributions shift.
 
 ---
 
-## 2. Main Findings
+## 2. Key Empirical Findings
 
-- **Task Distinctness & Natural-Stream Sparsity:** Across 1,944 human-annotated posts (499 admissible), qualified event records represent roughly 5% of natural Bluesky streams (`4.65%` Eval-Random, `4.86%` Temporal) and `2.86%` (`4/140`) of sampled Reddit replies, while diverging bidirectionally from CrisisLexT26 informativeness (`48/150 = 32.0%`) and co-triggered `EVENTX` event mentions (`82/122 = 67.2%` rejected).
-- **Supervision Scaling:** With `N = 64` training labels plus a fixed 178-item calibration set, frozen LLM intermediate-layer probes (`LayerProbe`) outperform fine-tuned `DeBERTa-v3-base-FT` on three of four cohorts (`p_Holm <= 0.0360` under both empirical and plus-one sensitivity adjustment). As training supervision grows toward `N = 513`, compact fine-tuned encoders rapidly narrow the gap while requiring far less memory and compute.
-- **Error Complementarity vs. Net Escalation Gain:** Two models making different errors does not imply that invoking the larger model will improve final decisions. Although `DeBERTa-v3-base-FT` and `LayerProbe` exhibit low error overlap (Jaccard `0.270–0.370`), blind replacement yields negative mean net correction across all four cohorts (`-9.7` to `-3.8` items). Matched-protocol hybrid cascades improve in-domain `Eval` F1 (`+2.53` to `+2.70 pp`) but show zero confirmed gains on shifted cohorts.
-- **Online Budget Drift & Real GPU Trade-Offs:** Frozen `DEV Cal` quantile routers targeting a `30%` call budget drift by **`-25.6` to `+40.0 pp`** under shift. Single-stream cascades reduce mean latency on sparse streams (`-12.4%` to `-39.1%`) while degrading **P95 (`+6.8%` to `+16.0%`)** and **P99 (`+3.1%` to `+17.6%`)** tail latency on every cohort, and batched compact encoders run **`5.4x–22.2x`** faster at matched batch sizes than a live-timed hybrid LLM cascade.
+- **Task Distinctness & Natural-Stream Sparsity:** Across 1,944 human-annotated posts (499 admissible), qualified event records account for roughly 5% of natural Bluesky streams (`4.65%` Eval-Random, `4.86%` Temporal) and `2.86%` (`4/140`) of sampled Reddit replies, while diverging bidirectionally from CrisisLexT26 informativeness (`48/150 = 32.0%`) and co-triggered `EVENTX` event mentions (`82/122 = 67.2%` rejected).
+- **Supervision Scaling & Strict-Budget QLoRA:** With `N = 64` training examples plus a fixed 178-item calibration set (`242` total labeled), both 6-LLM frozen intermediate-layer probes (`LayerProbe`) and strict-budget 4-bit QLoRA on `Qwen2.5-7B-Instruct` outperform fine-tuned `DeBERTa-v3-base-FT` on three of four cohorts (`p_Holm <= 0.0360` and `<= 0.0088`). As training labels grow toward `N = 513`, compact fine-tuned encoders narrow the accuracy gap; meanwhile, QLoRA yields **zero** Holm-confirmed improvements over same-backbone `Qwen2.5-7B LayerProbe` across all 16 tested comparisons (`p_Holm,sens >= 0.2040`), requires ~24 minutes of GPU training per seed at `N = 513` (`8.99 GiB` peak training VRAM), and amplifies crisis-domain false-positive overshoot (`53.78%` CP FPR on `CrisisLexT26`).
+- **Error Complementarity vs. Selective Escalation:** Low error overlap between `DeBERTa-v3-base-FT` and `LayerProbe` (Jaccard `0.270–0.370`) coexists with negative blind net correction on every cohort (`-9.7` to `-3.8` items). Online frozen quantile routers targeting a `30%` call budget drift by **`-25.6` to `+40.0 pp`** under shift, and matched-protocol hybrid cascades confirm F1 gains only in-domain (`+2.53` to `+2.70 pp` on `Eval`), not on the three shifted cohorts.
+- **Tail Latency & Unified GPU Batching:** On one `16 GiB` RTX 5060 Ti, single-stream cascades cut average latency on sparse streams (`-12.4%` to `-39.1%`) yet worsen **P95 (`+6.8%` to `+16.0%`)** and **P99 (`+3.1%` to `+17.6%`)** tail latency across all four cohorts. Under our unified standalone four-model GPU benchmark, `RoBERTa-base-FT` (`695.1 items/s` at `BS=16`, `0.44 GiB`) and `DeBERTa-v3-base-FT` (`211.6 items/s` at `BS=8`, `1.41 GiB`) outpace standalone `Qwen2.5-7B-LayerProbe` (`6.4 items/s` at `BS=8`, `9.89 GiB`, OOM at `BS=16`) by `108.6x` and `33.0x` (and `Qwen2.5-7B-QLoRA`, `4.8 items/s` at `BS=1`, OOM at `BS=8, 16`, by `146.1x` and `44.5x`), while live hooked `Qwen2.5-7B-LayerProbe` matches archived frozen predictions across all `1,253/1,253` test items (`max |Δs| = 3e-8`, `0` decision flips).
 
 ---
 
 ## 3. Benchmark
 
-Three strictly separated human-annotated resources span Twitter/X, Bluesky, and Reddit (`1,944` items total; `1,233` independently double-blind annotated and `711` core items single-annotated):
+Three strictly separated human-annotated resources span Twitter/X, Bluesky, and Reddit (`1,944` unique posts; `1,233` independently double-blind annotated and `711` core items single-annotated):
 
 | Resource | Split / Subset | Total (`n`) | Double-Ann. | Single-Ann. | Admissible (`y=1`) | Pos. Rate |
 |---|---|---:|---:|---:|---:|---:|
@@ -43,17 +43,17 @@ Annotation guidelines and inter-annotator agreement records are provided in [dat
 
 ---
 
-## 4. Supervision Scaling
+## 4. Supervision Scaling & Same-Backbone QLoRA Adaptation
 
 <p align="center">
-  <img src="assets/fig2_supervision_scaling.png" alt="Supervision scaling curves across N=64..513" width="94%">
+  <img src="assets/fig2_supervision_scaling.png" alt="Supervision scaling curves across N=64..513 including strict-budget Qwen2.5-7B QLoRA" width="94%">
 </p>
 
-Nested training subsets `D_64 ⊂ D_128 ⊂ D_256 ⊂ D_513` (`results/ins_supervision_scaling/subset_manifest.csv`) are evaluated across three seeds (`20260928–20260930`) with fixed `DEV Cal` (`n = 178`). On `CrisisLexT26` at `N = 513`, `DeBERTa-v3-base-FT` achieves a `+5.57 pp` F1 point lead over `LayerProbe` (`n_min = 25/10,000`), sitting on the multiplicity boundary (`p_Holm = 0.0500` empirical vs. `0.0520` under plus-one sensitivity) with nearly identical AUROC (`-0.15 pp`, `p_Holm = 1.0`).
+Nested training subsets `D_64 ⊂ D_128 ⊂ D_256 ⊂ D_513` (`results/ins_supervision_scaling/subset_manifest.csv`) are evaluated across three seeds (`20260928–20260930`) with fixed `DEV Cal` (`n = 178`, strict total labeled budgets `242 / 306 / 434 / 691`). Every `Qwen2.5-7B-Instruct` 4-bit QLoRA run executes 3-fold `StratifiedGroupKFold` inner CV strictly inside its own `D_{N, seed}` (`results/qlora_study/qlora_budget_verification.csv`), and same-backbone `Direct` comparisons refit their 1-D calibration head strictly inside each `D_{N, seed}`.
 
 ---
 
-## 5. Selective Inference & Error Complementarity
+## 5. Selective Routing & Error Complementarity
 
 <p align="center">
   <img src="assets/fig3_budget_routing.png" alt="Offline exact-budget routing curves" width="94%">
@@ -77,78 +77,73 @@ Artifacts in `results/ins_selective_routing/` and `results/ins_complementarity_a
   <img src="assets/fig6_tail_latency_batching.png" alt="Single-stream tail latency and live GPU batching throughput" width="92%">
 </p>
 
-All GPU timing archives (`results/ins_systems_latency/`) were collected GPU-resident with CUDA synchronization on one RTX 5060 Ti (16 GB VRAM, 72% memory cap, no CPU offloading). Live hybrid timings measure **model-and-routing latency** and pair with single-checkpoint (`seed = 20260928`, `Qwen2.5-7B`) CP performance **reconstructed from frozen scores using recorded GPU execution routes** (`latency_measurement_scope.csv`). Unbucketed `Qwen2.5-7B` standalone and `ConfCascade-Probe` runs at `BS = 8, 16` encountered honest OOM failures (`OOM_NO_CPU_OFFLOAD`) due to long-tail posts (`>4,096` tokens).
+All GPU timing archives (`results/ins_systems_latency/` and `results/qlora_study/`) were collected GPU-resident with CUDA synchronization on one RTX 5060 Ti (`16 GiB` VRAM, 72% memory cap, zero CPU offloading; all memory values in binary `GiB = bytes / 1024^3`). In addition to 30,072 full-decision cascade timings, live single-checkpoint hybrid routes, and co-resident batching, `results/qlora_study/` archives our **unified standalone four-model benchmark** (`RoBERTa-base-FT`, `DeBERTa-v3-base-FT`, `Qwen2.5-7B-LayerProbe`, and `Qwen2.5-7B-QLoRA` in isolated subprocesses with live tokenization inside the timing window) together with the full 1,253-item `Qwen2.5-7B LayerProbe` numerical parity audit.
 
 ---
 
 ## 7. Complete Result Archive & Repository Navigation
 
-In addition to the main INS V3.2 study artifacts (`results/ins_*`), all original-protocol benchmark, diagnostic, ablation, robustness, and per-backbone tables remain archived directly under `results/`:
-
-| File | Scope & Contents |
+| Directory / File | Scope & Contents |
 |---|---|
-| `results/main_results.csv`, `results/external_results.csv` | Complete-stream metrics (Retention, FPR, Precision, F1, AUROC, PR-AUC, McClish pAUC) across all 4 cohorts (original protocol) |
-| `results/per_backbone_results.csv` | Per-backbone breakdowns across all 6 frozen open-weights LLMs (3.8B–14B) on all 4 cohorts |
-| `results/paired_comparisons.csv` | 10,000-resample original-protocol paired bootstrap intervals (stratified core + cluster external) |
-| `results/failure_states.csv` | Extraction `valid-empty` vs. `technical failure` conditional positive rates & Fisher exact tests |
-| `results/layer_depth_profile.csv` | 7-depth (50%–100%) intermediate vs. final-layer linear probing curves across all 6 backbones |
-| `results/cascade_ablation.csv`, `results/ood_guard_analysis.csv`, `results/tier0_early_rejection.csv` | 4-cohort component ablation (`LayerProbe` / `Full Ensemble` / `w/o OOD` / `ConfCascade-Probe`), 5-NN OOD guard audit, and Tier-0 early-rejection counts |
-| `results/long_input_sensitivity.csv` | `Eval` sensitivity excluding the sole `>4,096`-token post `EA-CORE-1100` (`N=564 -> 563`) |
-| `results/robustness.csv`, `results/double_agreed_bootstrap.csv` | 6-regime `Eval` IPW sensitivity, missing-score ranking representation, adjudicated-item exclusion, and `Double_Agreed_Only` bootstrap (`Eval` & `Temporal`) |
-| `results/cleaning_robustness.csv` | Historical display-safety cleaning audit (`1,520 -> 1,584` pool across 12 core baselines; `-0.35` to `+0.43 pp` F1) |
-| `results/same_source_drift.csv` | Same-source Bluesky cross-window drift (`Window 1 Eval-Random n=172` vs. `Window 2 Temporal n=329`) |
-| `results/downstream_retrieval.csv`, `results/downstream_loss_decomposition.csv` | Controlled CrisisLexT26 candidate-filtering retrieval & relevant-document loss decomposition across 6 information types |
-| `results/ins_selective_routing/p0_1_routing_correction_diff.json` | Exact before/after audit of the Protocol B online `OOD-aware Score` frozen `DEV Cal` offset fix (`C_cal = 123.0644`; online `Random` uses per-item `Bernoulli(b)`) |
+| `results/main_results.csv`, `results/external_results.csv`, `results/per_backbone_results.csv` | Complete-stream metrics (Retention, FPR, Precision, F1, AUROC, PR-AUC, McClish pAUC) across all 4 cohorts and all 6 frozen open-weights LLMs (3.8B–14B) |
+| `results/paired_comparisons.csv`, `results/failure_states.csv`, `results/layer_depth_profile.csv` | 10,000-resample paired bootstrap intervals, extraction `valid-empty` vs. `technical failure` conditional positive rates, and 7-depth (50%–100%) probing profiles |
+| `results/cascade_ablation.csv`, `results/ood_guard_analysis.csv`, `results/tier0_early_rejection.csv` | 4-cohort cascade component ablation, 5-NN OOD guard counts, and Tier-0 early-rejection audit |
+| `results/downstream_retrieval.csv`, `results/downstream_loss_decomposition.csv` | Controlled `CrisisLexT26` candidate-filtering retrieval and relevant-document loss decomposition across 6 crisis information types |
+| `results/robustness.csv`, `results/long_input_sensitivity.csv`, `results/cleaning_robustness.csv`, `results/same_source_drift.csv` | IPW sensitivity, missing-score ranking encodings, long-input exclusion, cleaning stability, double-agreed bootstrap, and same-source Bluesky drift |
+| `results/ins_supervision_scaling/`, `results/ins_selective_routing/`, `results/ins_complementarity_and_hybrids/`, `results/ins_systems_latency/` | 3-seed supervision scaling, 14-point offline/online routing, pairwise Fix/Break/Net/Jaccard complementarity, hybrid cascades, and GPU latency/batching archives |
+| `results/qlora_study/` | Strict per-`(N, seed)` QLoRA inner-CV & budget verification, 96-row QLoRA & matched-`N` Direct predictions, per-seed breakdowns across all models, dedicated 48-row paired bootstrap Holm ledger, unified standalone 4-model GPU benchmark, and 1,253-item `LayerProbe` parity audit |
 
 ---
 
-## 8. Quick Start
+## 8. Quick Start (CPU Reproduction)
 
 ```bash
 pip install -r requirements.txt
 
-# 1. Run full automated unit & logic test suite (core + INS V3.2)
+# 1. Run full automated unit & logic test suite (including strict QLoRA supervision-budget assertions)
 pytest -q
 
-# 2. Level A (Core + External): Recompute core/external tables & cascade ablations from frozen predictions
+# 2. Recompute core/external complete-stream tables & 7,518-decision cascade ablations
 python scripts/reproduce.py --from-predictions
 python scripts/reproduce_cascade_ablations.py
 
-# 3. Level A (INS Study — Fast mode, ~5s): Recomputes all 96 scaling rows, ALL 672 Protocol-A & 672 Protocol-B routing rows (14-point grid) + single/batch/shuffle invariance,
-#    all 16 complementarity rows, all 60 recorded-route Fig. 5 groups, batching ratios, and 80/80 Holm adjustments
+# 3. Recompute supervision scaling, 14-point offline/online routing + invariance,
+#    error complementarity, 60 recorded-route replay groups, batching ratios, and 80/80 Holm tests (~5s)
 python scripts/reproduce_ins_v3.py
 
-# 4. Level A (INS Study — Full 80-row x 10,000 paired bootstrap from raw predictions, ~2-3 min CPU)
+# 4. Recompute strict QLoRA budget verification, 96 QLoRA + 96 matched-N Direct replay rows,
+#    48/48 dedicated QLoRA Holm adjustments, and unified 4-model GPU/parity checks (~2s)
+python scripts/reproduce_qlora_study.py
+
+# 5. Optional: Full 10,000-resample paired bootstrap recomputation from raw prediction arrays
 python scripts/reproduce_ins_v3.py --full-bootstrap
+python scripts/reproduce_qlora_study.py --full-bootstrap
 ```
 
----
-
-## 9. Reproduction Levels
-
-Exact command-by-command recipes, required inputs, and verified vs. not-rerun boundaries are documented in [docs/reproduction.md](docs/reproduction.md):
-
-- **Level A (CPU, Public Frozen Predictions & Scalar Scores — Verified):** Directly recomputes from shipped `.npz` predictions and scalar calibration archives: all 1,944-item denominators, all 96 CP supervision-scaling summary rows (`N = 64, 128, 256, 513`), offline exact-budget routing (`Protocol A`) and online frozen-threshold budget drift (`Protocol B`), all 16 pairwise Fix/Break/Net/Jaccard rows, all 60 recorded-route Figure 5 replay groups (including DEV Fit OOF combiner fitting and DEV Cal CP calibration) plus all 4 CP Pareto frontiers, GPU batching speedup ratios & OOM guards, and (with `--full-bootstrap`) all 80 × 10,000 paired bootstrap empirical + plus-one sensitivity Holm comparisons.
-- **Level B (Feature-Level Refitting — `NOT RUN` in CPU Freeze):** Re-fits linear probes, OOF combiners, and Clopper–Pearson calibrators via `scripts/fit.py` once high-dimensional `BGE-M3` embeddings and frozen LLM hidden states are regenerated from hydrated texts.
-- **Level C (Full Text Hydration, Fine-Tuning, LLM Inference & GPU Timing — `NOT RUN` in CPU Freeze):** Restores permitted social texts via native IDs / upstream corpora (`scripts/prepare_data.py`), runs LLM prefill/extraction (`scripts/run_inference.py`), fine-tunes compact encoders (`scripts/train_supervised_encoder.py`), and benchmarks live GPU latency (`scripts/benchmark_latency.py`).
+GPU training, inference, and benchmarking entry points (`scripts/train_supervised_encoder.py`, `scripts/train_qlora_strict_cv.py`, `scripts/run_inference.py`, `scripts/benchmark_latency.py`, and `scripts/benchmark_unified_4model_gpu.py`) are documented in [docs/reproduction.md](docs/reproduction.md).
 
 ---
 
-## 10. Data Availability and Limitations
+## 9. Data Availability and Limitations
 
-- Raw third-party social media texts are **not redistributed** (`"text": null` in all JSONL files); every item includes its `text_sha256` digest and native platform/corpus identifier for compliant hydration.
-- Full fine-tuning of 568M-parameter `BGE-M3-FT` exceeded our 16 GB FP32 memory limit and was not executed (`NOT RUN`).
-- All four evaluation cohorts were observed during benchmark construction prior to the supervision-scaling, routing, and hardware experiments; test labels were strictly excluded from all training, layer selection, calibration, and online routing cutoffs.
+- Raw third-party social media texts are **not redistributed** (`"text": null` in all JSONL files); every item includes its canonical `text_sha256` digest and native platform/corpus identifier for compliant hydration.
+- Full-parameter fine-tuning of 568M-parameter `BGE-M3-FT` exceeded our `16 GiB` FP32 memory cap and was omitted (`NOT RUN`).
+- All four evaluation cohorts were observed during benchmark construction prior to the supervision-scaling, QLoRA, routing, and hardware experiments; test labels were strictly excluded from all training, inner-CV, layer selection, calibration, and routing steps.
 - README figure provenance (source vector PDF, export command, and SHA-256 digests) is recorded in [assets/ASSET_PROVENANCE.csv](assets/ASSET_PROVENANCE.csv).
 
 ---
 
-## 11. License
+## 10. License and Citation
 
 Released under the [MIT License](LICENSE) for source code, evaluation scripts, tests, and configurations. Derived human annotation labels and guidelines are provided for academic research use; upstream social texts remain governed by their original platform terms and corpus licenses.
 
----
+Structured citation metadata is provided in [CITATION.cff](CITATION.cff):
 
-## 12. Citation
-
-See [CITATION.cff](CITATION.cff) for structured citation metadata for the accompanying manuscript (currently in preparation for journal submission).
+```bibtex
+@misc{zhou2026openwebeventadmission,
+  title  = {When Do Large Language Models Help Open-Web Event Admission? Evidence Across Supervision, Adaptation, and Inference Budgets},
+  author = {Zhou, Shengqi and Liu, Zhigang and Zhu, Wenxiang and Du, Boyong and Yang, Kairui and Huang, Haicheng and Bu, Weijian},
+  year   = {2026},
+  url    = {https://github.com/SHbiao/OpenWeb-EventAdmission}
+}
+```

@@ -1,0 +1,385 @@
+dataset,model,scope,train_n,seed,calibration,AUROC,F1,Retention,Precision,FPR
+Eval,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,64,20260928,Nominal,0.917864,0.764151,0.875676,0.677824,0.203166
+Eval,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,64,20260929,Nominal,0.917864,0.764151,0.875676,0.677824,0.203166
+Eval,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,64,20260930,Nominal,0.917864,0.764151,0.875676,0.677824,0.203166
+Eval,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,64,20260928,CP,0.917864,0.772487,0.789189,0.756477,0.124011
+Eval,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,64,20260929,CP,0.917864,0.772487,0.789189,0.756477,0.124011
+Eval,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,64,20260930,CP,0.917864,0.772487,0.789189,0.756477,0.124011
+Eval,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,64,20260928,CP,0.935884,0.789598,0.902703,0.701681,0.187335
+Eval,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,64,20260929,CP,0.937011,0.793814,0.832432,0.758621,0.129288
+Eval,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,64,20260930,CP,0.924538,0.773399,0.848649,0.710407,0.168865
+Eval,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,64,20260928,Nominal,0.935884,0.778802,0.913514,0.678715,0.211082
+Eval,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,64,20260929,Nominal,0.937011,0.775701,0.897297,0.683128,0.203166
+Eval,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,64,20260930,Nominal,0.924538,0.762791,0.886486,0.669388,0.21372
+Eval,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,64,20260928,CP,0.913984,0.760925,0.8,0.72549,0.147757
+Eval,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,64,20260929,CP,0.9302,0.796954,0.848649,0.751196,0.137203
+Eval,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,64,20260930,CP,0.927719,0.788945,0.848649,0.737089,0.147757
+Eval,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,64,20260928,CP,0.920958,0.784416,0.816216,0.755,0.129288
+Eval,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,64,20260929,CP,0.940127,0.79597,0.854054,0.745283,0.14248
+Eval,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,64,20260930,CP,0.940455,0.822384,0.913514,0.747788,0.150396
+Eval,DeBERTa-v3-base-FT,compact_encoder,64,20260928,CP,0.827369,0.584022,0.572973,0.595506,0.189974
+Eval,DeBERTa-v3-base-FT,compact_encoder,64,20260929,CP,0.790245,0.553459,0.475676,0.661654,0.118734
+Eval,DeBERTa-v3-base-FT,compact_encoder,64,20260930,CP,0.80686,0.596591,0.567568,0.628743,0.163588
+Eval,RoBERTa-base-FT,compact_encoder,64,20260928,CP,0.852571,0.659631,0.675676,0.64433,0.182058
+Eval,RoBERTa-base-FT,compact_encoder,64,20260929,CP,0.81233,0.553846,0.486486,0.642857,0.131926
+Eval,RoBERTa-base-FT,compact_encoder,64,20260930,CP,0.776489,0.392027,0.318919,0.508621,0.150396
+Eval,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,128,20260928,Nominal,0.917864,0.764151,0.875676,0.677824,0.203166
+Eval,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,128,20260929,Nominal,0.917864,0.764151,0.875676,0.677824,0.203166
+Eval,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,128,20260930,Nominal,0.917864,0.764151,0.875676,0.677824,0.203166
+Eval,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,128,20260928,CP,0.917864,0.772487,0.789189,0.756477,0.124011
+Eval,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,128,20260929,CP,0.917864,0.772487,0.789189,0.756477,0.124011
+Eval,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,128,20260930,CP,0.917864,0.772487,0.789189,0.756477,0.124011
+Eval,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,128,20260928,CP,0.916844,0.751843,0.827027,0.689189,0.182058
+Eval,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,128,20260929,CP,0.951886,0.825,0.891892,0.767442,0.131926
+Eval,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,128,20260930,CP,0.946445,0.81203,0.875676,0.757009,0.137203
+Eval,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,128,20260928,Nominal,0.916844,0.759091,0.902703,0.654902,0.23219
+Eval,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,128,20260929,Nominal,0.951886,0.807692,0.908108,0.727273,0.166227
+Eval,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,128,20260930,Nominal,0.946445,0.813896,0.886486,0.752294,0.14248
+Eval,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,128,20260928,CP,0.922185,0.775,0.837838,0.72093,0.158311
+Eval,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,128,20260929,CP,0.937802,0.794595,0.794595,0.794595,0.100264
+Eval,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,128,20260930,CP,0.936076,0.790698,0.827027,0.757426,0.129288
+Eval,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,128,20260928,CP,0.932696,0.780612,0.827027,0.73913,0.14248
+Eval,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,128,20260929,CP,0.948499,0.831354,0.945946,0.741525,0.16095
+Eval,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,128,20260930,CP,0.939942,0.818898,0.843243,0.795918,0.105541
+Eval,DeBERTa-v3-base-FT,compact_encoder,128,20260928,CP,0.868944,0.6469,0.648649,0.645161,0.174142
+Eval,DeBERTa-v3-base-FT,compact_encoder,128,20260929,CP,0.852999,0.654155,0.659459,0.648936,0.174142
+Eval,DeBERTa-v3-base-FT,compact_encoder,128,20260930,CP,0.853255,0.66313,0.675676,0.651042,0.176781
+Eval,RoBERTa-base-FT,compact_encoder,128,20260928,CP,0.890052,0.745763,0.832432,0.675439,0.195251
+Eval,RoBERTa-base-FT,compact_encoder,128,20260929,CP,0.865549,0.666667,0.637838,0.698225,0.134565
+Eval,RoBERTa-base-FT,compact_encoder,128,20260930,CP,0.844819,0.654545,0.583784,0.744828,0.097625
+Eval,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,256,20260928,Nominal,0.917864,0.764151,0.875676,0.677824,0.203166
+Eval,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,256,20260929,Nominal,0.917864,0.764151,0.875676,0.677824,0.203166
+Eval,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,256,20260930,Nominal,0.917864,0.764151,0.875676,0.677824,0.203166
+Eval,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,256,20260928,CP,0.917864,0.772487,0.789189,0.756477,0.124011
+Eval,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,256,20260929,CP,0.917864,0.772487,0.789189,0.756477,0.124011
+Eval,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,256,20260930,CP,0.917864,0.772487,0.789189,0.756477,0.124011
+Eval,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,256,20260928,CP,0.957591,0.819048,0.92973,0.731915,0.166227
+Eval,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,256,20260929,CP,0.94785,0.838196,0.854054,0.822917,0.08971
+Eval,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,256,20260930,CP,0.945326,0.800959,0.902703,0.719828,0.171504
+Eval,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,256,20260928,Nominal,0.957591,0.819048,0.92973,0.731915,0.166227
+Eval,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,256,20260929,Nominal,0.94785,0.804598,0.945946,0.7,0.197889
+Eval,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,256,20260930,Nominal,0.945326,0.778032,0.918919,0.674603,0.216359
+Eval,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,256,20260928,CP,0.951779,0.807786,0.897297,0.734513,0.158311
+Eval,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,256,20260929,CP,0.93321,0.803069,0.848649,0.762136,0.129288
+Eval,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,256,20260930,CP,0.938701,0.806045,0.864865,0.754717,0.137203
+Eval,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,256,20260928,CP,0.951922,0.823245,0.918919,0.745614,0.153034
+Eval,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,256,20260929,CP,0.942152,0.809524,0.918919,0.723404,0.171504
+Eval,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,256,20260930,CP,0.948028,0.795518,0.767568,0.825581,0.079156
+Eval,DeBERTa-v3-base-FT,compact_encoder,256,20260928,CP,0.90333,0.789216,0.87027,0.721973,0.163588
+Eval,DeBERTa-v3-base-FT,compact_encoder,256,20260929,CP,0.923811,0.796954,0.848649,0.751196,0.137203
+Eval,DeBERTa-v3-base-FT,compact_encoder,256,20260930,CP,0.918691,0.790123,0.864865,0.727273,0.158311
+Eval,RoBERTa-base-FT,compact_encoder,256,20260928,CP,0.928318,0.79902,0.881081,0.730942,0.158311
+Eval,RoBERTa-base-FT,compact_encoder,256,20260929,CP,0.936347,0.814433,0.854054,0.778325,0.118734
+Eval,RoBERTa-base-FT,compact_encoder,256,20260930,CP,0.924224,0.774684,0.827027,0.728571,0.150396
+Eval,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,513,20260928,Nominal,0.917864,0.764151,0.875676,0.677824,0.203166
+Eval,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,513,20260929,Nominal,0.917864,0.764151,0.875676,0.677824,0.203166
+Eval,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,513,20260930,Nominal,0.917864,0.764151,0.875676,0.677824,0.203166
+Eval,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,513,20260928,CP,0.917864,0.772487,0.789189,0.756477,0.124011
+Eval,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,513,20260929,CP,0.917864,0.772487,0.789189,0.756477,0.124011
+Eval,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,513,20260930,CP,0.917864,0.772487,0.789189,0.756477,0.124011
+Eval,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,513,20260928,CP,0.958112,0.831683,0.908108,0.767123,0.134565
+Eval,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,513,20260929,CP,0.95195,0.838235,0.924324,0.766816,0.137203
+Eval,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,513,20260930,CP,0.957356,0.833333,0.945946,0.744681,0.158311
+Eval,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,513,20260928,Nominal,0.958112,0.824074,0.962162,0.720648,0.182058
+Eval,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,513,20260929,Nominal,0.95195,0.820513,0.951351,0.721311,0.17942
+Eval,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,513,20260930,Nominal,0.957356,0.816705,0.951351,0.715447,0.184697
+Eval,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,513,20260928,CP,0.956885,0.819048,0.92973,0.731915,0.166227
+Eval,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,513,20260929,CP,0.95573,0.824691,0.902703,0.759091,0.139842
+Eval,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,513,20260930,CP,0.956885,0.819048,0.92973,0.731915,0.166227
+Eval,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,513,20260928,CP,0.958411,0.829268,0.918919,0.755556,0.145119
+Eval,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,513,20260929,CP,0.959424,0.83293,0.92973,0.754386,0.147757
+Eval,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,513,20260930,CP,0.958654,0.831296,0.918919,0.758929,0.14248
+Eval,DeBERTa-v3-base-FT,compact_encoder,513,20260928,CP,0.944163,0.7981,0.908108,0.711864,0.17942
+Eval,DeBERTa-v3-base-FT,compact_encoder,513,20260929,CP,0.945989,0.798077,0.897297,0.718615,0.171504
+Eval,DeBERTa-v3-base-FT,compact_encoder,513,20260930,CP,0.941453,0.81068,0.902703,0.735683,0.158311
+Eval,RoBERTa-base-FT,compact_encoder,513,20260928,CP,0.937709,0.793187,0.881081,0.721239,0.166227
+Eval,RoBERTa-base-FT,compact_encoder,513,20260929,CP,0.93281,0.80402,0.864865,0.751174,0.139842
+Eval,RoBERTa-base-FT,compact_encoder,513,20260930,CP,0.941011,0.828784,0.902703,0.766055,0.134565
+Temporal,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,64,20260928,Nominal,0.9374,0.4,0.75,0.272727,0.102236
+Temporal,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,64,20260929,Nominal,0.9374,0.4,0.75,0.272727,0.102236
+Temporal,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,64,20260930,Nominal,0.9374,0.4,0.75,0.272727,0.102236
+Temporal,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,64,20260928,CP,0.9374,0.536585,0.6875,0.44,0.044728
+Temporal,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,64,20260929,CP,0.9374,0.536585,0.6875,0.44,0.044728
+Temporal,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,64,20260930,CP,0.9374,0.536585,0.6875,0.44,0.044728
+Temporal,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,64,20260928,CP,0.951278,0.604651,0.8125,0.481481,0.044728
+Temporal,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,64,20260929,CP,0.948782,0.578947,0.6875,0.5,0.035144
+Temporal,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,64,20260930,CP,0.939796,0.48,0.75,0.352941,0.070288
+Temporal,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,64,20260928,Nominal,0.951278,0.577778,0.8125,0.448276,0.051118
+Temporal,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,64,20260929,Nominal,0.948782,0.509804,0.8125,0.371429,0.070288
+Temporal,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,64,20260930,Nominal,0.939796,0.40678,0.75,0.27907,0.099042
+Temporal,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,64,20260928,CP,0.927117,0.5,0.8125,0.361111,0.073482
+Temporal,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,64,20260929,CP,0.940296,0.48,0.75,0.352941,0.070288
+Temporal,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,64,20260930,CP,0.949281,0.52381,0.6875,0.423077,0.047923
+Temporal,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,64,20260928,CP,0.920327,0.702703,0.8125,0.619048,0.025559
+Temporal,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,64,20260929,CP,0.94369,0.55814,0.75,0.444444,0.047923
+Temporal,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,64,20260930,CP,0.966054,0.666667,0.75,0.6,0.025559
+Temporal,DeBERTa-v3-base-FT,compact_encoder,64,20260928,CP,0.829872,0.0,0.0,0.0,0.003195
+Temporal,DeBERTa-v3-base-FT,compact_encoder,64,20260929,CP,0.815895,0.35,0.4375,0.291667,0.054313
+Temporal,DeBERTa-v3-base-FT,compact_encoder,64,20260930,CP,0.836661,0.358974,0.4375,0.304348,0.051118
+Temporal,RoBERTa-base-FT,compact_encoder,64,20260928,CP,0.860224,0.352941,0.375,0.333333,0.038339
+Temporal,RoBERTa-base-FT,compact_encoder,64,20260929,CP,0.84355,0.285714,0.375,0.230769,0.063898
+Temporal,RoBERTa-base-FT,compact_encoder,64,20260930,CP,0.83097,0.177778,0.25,0.137931,0.079872
+Temporal,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,128,20260928,Nominal,0.9374,0.4,0.75,0.272727,0.102236
+Temporal,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,128,20260929,Nominal,0.9374,0.4,0.75,0.272727,0.102236
+Temporal,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,128,20260930,Nominal,0.9374,0.4,0.75,0.272727,0.102236
+Temporal,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,128,20260928,CP,0.9374,0.536585,0.6875,0.44,0.044728
+Temporal,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,128,20260929,CP,0.9374,0.536585,0.6875,0.44,0.044728
+Temporal,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,128,20260930,CP,0.9374,0.536585,0.6875,0.44,0.044728
+Temporal,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,128,20260928,CP,0.92522,0.425532,0.625,0.322581,0.067093
+Temporal,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,128,20260929,CP,0.973343,0.684211,0.8125,0.590909,0.028754
+Temporal,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,128,20260930,CP,0.977037,0.606061,0.625,0.588235,0.022364
+Temporal,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,128,20260928,Nominal,0.92522,0.4,0.6875,0.282051,0.089457
+Temporal,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,128,20260929,Nominal,0.973343,0.634146,0.8125,0.52,0.038339
+Temporal,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,128,20260930,Nominal,0.977037,0.628571,0.6875,0.578947,0.025559
+Temporal,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,128,20260928,CP,0.934305,0.461538,0.75,0.333333,0.076677
+Temporal,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,128,20260929,CP,0.939896,0.6,0.75,0.5,0.038339
+Temporal,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,128,20260930,CP,0.970447,0.536585,0.6875,0.44,0.044728
+Temporal,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,128,20260928,CP,0.913938,0.615385,0.75,0.521739,0.035144
+Temporal,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,128,20260929,CP,0.955671,0.509804,0.8125,0.371429,0.070288
+Temporal,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,128,20260930,CP,0.965455,0.6875,0.6875,0.6875,0.015974
+Temporal,DeBERTa-v3-base-FT,compact_encoder,128,20260928,CP,0.903355,0.454545,0.3125,0.833333,0.003195
+Temporal,DeBERTa-v3-base-FT,compact_encoder,128,20260929,CP,0.852636,0.461538,0.375,0.6,0.01278
+Temporal,DeBERTa-v3-base-FT,compact_encoder,128,20260930,CP,0.865016,0.434783,0.3125,0.714286,0.00639
+Temporal,RoBERTa-base-FT,compact_encoder,128,20260928,CP,0.895068,0.5,0.5,0.5,0.025559
+Temporal,RoBERTa-base-FT,compact_encoder,128,20260929,CP,0.852536,0.363636,0.375,0.352941,0.035144
+Temporal,RoBERTa-base-FT,compact_encoder,128,20260930,CP,0.855431,0.296296,0.25,0.363636,0.022364
+Temporal,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,256,20260928,Nominal,0.9374,0.4,0.75,0.272727,0.102236
+Temporal,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,256,20260929,Nominal,0.9374,0.4,0.75,0.272727,0.102236
+Temporal,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,256,20260930,Nominal,0.9374,0.4,0.75,0.272727,0.102236
+Temporal,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,256,20260928,CP,0.9374,0.536585,0.6875,0.44,0.044728
+Temporal,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,256,20260929,CP,0.9374,0.536585,0.6875,0.44,0.044728
+Temporal,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,256,20260930,CP,0.9374,0.536585,0.6875,0.44,0.044728
+Temporal,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,256,20260928,CP,0.972544,0.65,0.8125,0.541667,0.035144
+Temporal,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,256,20260929,CP,0.975439,0.6,0.75,0.5,0.038339
+Temporal,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,256,20260930,CP,0.960962,0.577778,0.8125,0.448276,0.051118
+Temporal,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,256,20260928,Nominal,0.972544,0.65,0.8125,0.541667,0.035144
+Temporal,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,256,20260929,Nominal,0.975439,0.464286,0.8125,0.325,0.086262
+Temporal,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,256,20260930,Nominal,0.960962,0.481481,0.8125,0.342105,0.079872
+Temporal,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,256,20260928,CP,0.946685,0.590909,0.8125,0.464286,0.047923
+Temporal,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,256,20260929,CP,0.939896,0.490566,0.8125,0.351351,0.076677
+Temporal,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,256,20260930,CP,0.948283,0.545455,0.75,0.428571,0.051118
+Temporal,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,256,20260928,CP,0.92492,0.685714,0.75,0.631579,0.022364
+Temporal,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,256,20260929,CP,0.960863,0.490566,0.8125,0.351351,0.076677
+Temporal,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,256,20260930,CP,0.955671,0.689655,0.625,0.769231,0.009585
+Temporal,DeBERTa-v3-base-FT,compact_encoder,256,20260928,CP,0.947085,0.740741,0.625,0.909091,0.003195
+Temporal,DeBERTa-v3-base-FT,compact_encoder,256,20260929,CP,0.881989,0.666667,0.625,0.714286,0.01278
+Temporal,DeBERTa-v3-base-FT,compact_encoder,256,20260930,CP,0.909744,0.645161,0.625,0.666667,0.015974
+Temporal,RoBERTa-base-FT,compact_encoder,256,20260928,CP,0.935004,0.545455,0.5625,0.529412,0.025559
+Temporal,RoBERTa-base-FT,compact_encoder,256,20260929,CP,0.909645,0.666667,0.625,0.714286,0.01278
+Temporal,RoBERTa-base-FT,compact_encoder,256,20260930,CP,0.90016,0.526316,0.625,0.454545,0.038339
+Temporal,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,513,20260928,Nominal,0.9374,0.4,0.75,0.272727,0.102236
+Temporal,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,513,20260929,Nominal,0.9374,0.4,0.75,0.272727,0.102236
+Temporal,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,513,20260930,Nominal,0.9374,0.4,0.75,0.272727,0.102236
+Temporal,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,513,20260928,CP,0.9374,0.536585,0.6875,0.44,0.044728
+Temporal,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,513,20260929,CP,0.9374,0.536585,0.6875,0.44,0.044728
+Temporal,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,513,20260930,CP,0.9374,0.536585,0.6875,0.44,0.044728
+Temporal,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,513,20260928,CP,0.980931,0.684211,0.8125,0.590909,0.028754
+Temporal,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,513,20260929,CP,0.986522,0.722222,0.8125,0.65,0.022364
+Temporal,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,513,20260930,CP,0.980731,0.565217,0.8125,0.433333,0.054313
+Temporal,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,513,20260928,Nominal,0.980931,0.571429,0.875,0.424242,0.060703
+Temporal,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,513,20260929,Nominal,0.986522,0.595745,0.875,0.451613,0.054313
+Temporal,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,513,20260930,Nominal,0.980731,0.588235,0.9375,0.428571,0.063898
+Temporal,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,513,20260928,CP,0.955072,0.583333,0.875,0.4375,0.057508
+Temporal,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,513,20260929,CP,0.948283,0.604651,0.8125,0.481481,0.044728
+Temporal,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,513,20260930,CP,0.955072,0.583333,0.875,0.4375,0.057508
+Temporal,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,513,20260928,CP,0.951078,0.684211,0.8125,0.590909,0.028754
+Temporal,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,513,20260929,CP,0.946685,0.634146,0.8125,0.52,0.038339
+Temporal,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,513,20260930,CP,0.951278,0.684211,0.8125,0.590909,0.028754
+Temporal,DeBERTa-v3-base-FT,compact_encoder,513,20260928,CP,0.907748,0.625,0.625,0.625,0.019169
+Temporal,DeBERTa-v3-base-FT,compact_encoder,513,20260929,CP,0.913139,0.647059,0.6875,0.611111,0.022364
+Temporal,DeBERTa-v3-base-FT,compact_encoder,513,20260930,CP,0.927316,0.625,0.625,0.625,0.019169
+Temporal,RoBERTa-base-FT,compact_encoder,513,20260928,CP,0.901158,0.628571,0.6875,0.578947,0.025559
+Temporal,RoBERTa-base-FT,compact_encoder,513,20260929,CP,0.930511,0.540541,0.625,0.47619,0.035144
+Temporal,RoBERTa-base-FT,compact_encoder,513,20260930,CP,0.939397,0.666667,0.6875,0.647059,0.019169
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,64,20260928,Nominal,0.781333,0.768559,0.838095,0.709677,0.48
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,64,20260929,Nominal,0.781333,0.768559,0.838095,0.709677,0.48
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,64,20260930,Nominal,0.781333,0.768559,0.838095,0.709677,0.48
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,64,20260928,CP,0.781333,0.764151,0.771429,0.757009,0.346667
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,64,20260929,CP,0.781333,0.764151,0.771429,0.757009,0.346667
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,64,20260930,CP,0.781333,0.764151,0.771429,0.757009,0.346667
+CrisisLexT26,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,64,20260928,CP,0.821778,0.772358,0.904762,0.673759,0.613333
+CrisisLexT26,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,64,20260929,CP,0.841143,0.805085,0.904762,0.725191,0.48
+CrisisLexT26,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,64,20260930,CP,0.795048,0.772532,0.857143,0.703125,0.506667
+CrisisLexT26,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,64,20260928,Nominal,0.821778,0.777778,0.933333,0.666667,0.653333
+CrisisLexT26,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,64,20260929,Nominal,0.841143,0.8,0.933333,0.7,0.56
+CrisisLexT26,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,64,20260930,Nominal,0.795048,0.771784,0.885714,0.683824,0.573333
+CrisisLexT26,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,64,20260928,CP,0.782603,0.758929,0.809524,0.714286,0.453333
+CrisisLexT26,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,64,20260929,CP,0.806222,0.792793,0.838095,0.752137,0.386667
+CrisisLexT26,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,64,20260930,CP,0.808381,0.756757,0.8,0.717949,0.44
+CrisisLexT26,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,64,20260928,CP,0.805587,0.760976,0.742857,0.78,0.293333
+CrisisLexT26,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,64,20260929,CP,0.803556,0.788732,0.8,0.777778,0.32
+CrisisLexT26,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,64,20260930,CP,0.808635,0.777293,0.847619,0.717742,0.466667
+CrisisLexT26,DeBERTa-v3-base-FT,compact_encoder,64,20260928,CP,0.637587,0.625641,0.580952,0.677778,0.386667
+CrisisLexT26,DeBERTa-v3-base-FT,compact_encoder,64,20260929,CP,0.653714,0.0,0.0,0.0,0.0
+CrisisLexT26,DeBERTa-v3-base-FT,compact_encoder,64,20260930,CP,0.648,0.172414,0.095238,0.909091,0.013333
+CrisisLexT26,RoBERTa-base-FT,compact_encoder,64,20260928,CP,0.682984,0.582857,0.485714,0.728571,0.253333
+CrisisLexT26,RoBERTa-base-FT,compact_encoder,64,20260929,CP,0.669524,0.037383,0.019048,1.0,0.0
+CrisisLexT26,RoBERTa-base-FT,compact_encoder,64,20260930,CP,0.670159,0.036697,0.019048,0.5,0.026667
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,128,20260928,Nominal,0.781333,0.768559,0.838095,0.709677,0.48
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,128,20260929,Nominal,0.781333,0.768559,0.838095,0.709677,0.48
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,128,20260930,Nominal,0.781333,0.768559,0.838095,0.709677,0.48
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,128,20260928,CP,0.781333,0.764151,0.771429,0.757009,0.346667
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,128,20260929,CP,0.781333,0.764151,0.771429,0.757009,0.346667
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,128,20260930,CP,0.781333,0.764151,0.771429,0.757009,0.346667
+CrisisLexT26,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,128,20260928,CP,0.783302,0.761905,0.914286,0.653061,0.68
+CrisisLexT26,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,128,20260929,CP,0.862857,0.803571,0.857143,0.756303,0.386667
+CrisisLexT26,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,128,20260930,CP,0.850222,0.803571,0.857143,0.756303,0.386667
+CrisisLexT26,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,128,20260928,Nominal,0.783302,0.755725,0.942857,0.630573,0.773333
+CrisisLexT26,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,128,20260929,Nominal,0.862857,0.834043,0.933333,0.753846,0.426667
+CrisisLexT26,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,128,20260930,Nominal,0.850222,0.803571,0.857143,0.756303,0.386667
+CrisisLexT26,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,128,20260928,CP,0.800889,0.753623,0.742857,0.764706,0.32
+CrisisLexT26,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,128,20260929,CP,0.841016,0.78,0.742857,0.821053,0.226667
+CrisisLexT26,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,128,20260930,CP,0.840889,0.808696,0.885714,0.744,0.426667
+CrisisLexT26,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,128,20260928,CP,0.831746,0.78341,0.809524,0.758929,0.36
+CrisisLexT26,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,128,20260929,CP,0.848889,0.8,0.857143,0.75,0.4
+CrisisLexT26,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,128,20260930,CP,0.789333,0.77512,0.771429,0.778846,0.306667
+CrisisLexT26,DeBERTa-v3-base-FT,compact_encoder,128,20260928,CP,0.638349,0.656863,0.638095,0.676768,0.426667
+CrisisLexT26,DeBERTa-v3-base-FT,compact_encoder,128,20260929,CP,0.657524,0.447368,0.32381,0.723404,0.173333
+CrisisLexT26,DeBERTa-v3-base-FT,compact_encoder,128,20260930,CP,0.674794,0.625,0.571429,0.689655,0.36
+CrisisLexT26,RoBERTa-base-FT,compact_encoder,128,20260928,CP,0.706159,0.747826,0.819048,0.688,0.52
+CrisisLexT26,RoBERTa-base-FT,compact_encoder,128,20260929,CP,0.691175,0.216667,0.12381,0.866667,0.026667
+CrisisLexT26,RoBERTa-base-FT,compact_encoder,128,20260930,CP,0.730222,0.0,0.0,0.0,0.0
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,256,20260928,Nominal,0.781333,0.768559,0.838095,0.709677,0.48
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,256,20260929,Nominal,0.781333,0.768559,0.838095,0.709677,0.48
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,256,20260930,Nominal,0.781333,0.768559,0.838095,0.709677,0.48
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,256,20260928,CP,0.781333,0.764151,0.771429,0.757009,0.346667
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,256,20260929,CP,0.781333,0.764151,0.771429,0.757009,0.346667
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,256,20260930,CP,0.781333,0.764151,0.771429,0.757009,0.346667
+CrisisLexT26,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,256,20260928,CP,0.840825,0.784483,0.866667,0.716535,0.48
+CrisisLexT26,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,256,20260929,CP,0.848444,0.79803,0.771429,0.826531,0.226667
+CrisisLexT26,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,256,20260930,CP,0.813206,0.782979,0.87619,0.707692,0.506667
+CrisisLexT26,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,256,20260928,Nominal,0.840825,0.784483,0.866667,0.716535,0.48
+CrisisLexT26,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,256,20260929,Nominal,0.848444,0.796537,0.87619,0.730159,0.453333
+CrisisLexT26,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,256,20260930,Nominal,0.813206,0.777328,0.914286,0.676056,0.613333
+CrisisLexT26,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,256,20260928,CP,0.816127,0.772727,0.809524,0.73913,0.4
+CrisisLexT26,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,256,20260929,CP,0.85054,0.777251,0.780952,0.773585,0.32
+CrisisLexT26,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,256,20260930,CP,0.820952,0.778281,0.819048,0.741379,0.4
+CrisisLexT26,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,256,20260928,CP,0.828698,0.778281,0.819048,0.741379,0.4
+CrisisLexT26,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,256,20260929,CP,0.841397,0.808889,0.866667,0.758333,0.386667
+CrisisLexT26,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,256,20260930,CP,0.824508,0.772277,0.742857,0.804124,0.253333
+CrisisLexT26,DeBERTa-v3-base-FT,compact_encoder,256,20260928,CP,0.71073,0.767123,0.8,0.736842,0.4
+CrisisLexT26,DeBERTa-v3-base-FT,compact_encoder,256,20260929,CP,0.764698,0.77451,0.752381,0.79798,0.266667
+CrisisLexT26,DeBERTa-v3-base-FT,compact_encoder,256,20260930,CP,0.771429,0.754902,0.733333,0.777778,0.293333
+CrisisLexT26,RoBERTa-base-FT,compact_encoder,256,20260928,CP,0.787556,0.813559,0.914286,0.732824,0.466667
+CrisisLexT26,RoBERTa-base-FT,compact_encoder,256,20260929,CP,0.79581,0.807339,0.838095,0.778761,0.333333
+CrisisLexT26,RoBERTa-base-FT,compact_encoder,256,20260930,CP,0.797841,0.796209,0.8,0.792453,0.293333
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,513,20260928,Nominal,0.781333,0.768559,0.838095,0.709677,0.48
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,513,20260929,Nominal,0.781333,0.768559,0.838095,0.709677,0.48
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,513,20260930,Nominal,0.781333,0.768559,0.838095,0.709677,0.48
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,513,20260928,CP,0.781333,0.764151,0.771429,0.757009,0.346667
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,513,20260929,CP,0.781333,0.764151,0.771429,0.757009,0.346667
+CrisisLexT26,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,513,20260930,CP,0.781333,0.764151,0.771429,0.757009,0.346667
+CrisisLexT26,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,513,20260928,CP,0.875429,0.812749,0.971429,0.69863,0.586667
+CrisisLexT26,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,513,20260929,CP,0.828063,0.777778,0.866667,0.705426,0.506667
+CrisisLexT26,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,513,20260930,CP,0.871492,0.829268,0.971429,0.723404,0.52
+CrisisLexT26,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,513,20260928,Nominal,0.875429,0.8,0.990476,0.670968,0.68
+CrisisLexT26,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,513,20260929,Nominal,0.828063,0.76378,0.92381,0.651007,0.693333
+CrisisLexT26,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,513,20260930,Nominal,0.871492,0.819277,0.971429,0.708333,0.56
+CrisisLexT26,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,513,20260928,CP,0.825905,0.77193,0.838095,0.715447,0.466667
+CrisisLexT26,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,513,20260929,CP,0.814857,0.742574,0.714286,0.773196,0.293333
+CrisisLexT26,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,513,20260930,CP,0.825905,0.77193,0.838095,0.715447,0.466667
+CrisisLexT26,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,513,20260928,CP,0.824762,0.787037,0.809524,0.765766,0.346667
+CrisisLexT26,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,513,20260929,CP,0.822476,0.760563,0.771429,0.75,0.36
+CrisisLexT26,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,513,20260930,CP,0.826413,0.78341,0.809524,0.758929,0.36
+CrisisLexT26,DeBERTa-v3-base-FT,compact_encoder,513,20260928,CP,0.838349,0.828829,0.87619,0.786325,0.333333
+CrisisLexT26,DeBERTa-v3-base-FT,compact_encoder,513,20260929,CP,0.812825,0.81448,0.857143,0.775862,0.346667
+CrisisLexT26,DeBERTa-v3-base-FT,compact_encoder,513,20260930,CP,0.839111,0.823529,0.933333,0.736842,0.466667
+CrisisLexT26,RoBERTa-base-FT,compact_encoder,513,20260928,CP,0.834921,0.813853,0.895238,0.746032,0.426667
+CrisisLexT26,RoBERTa-base-FT,compact_encoder,513,20260929,CP,0.820762,0.817778,0.87619,0.766667,0.373333
+CrisisLexT26,RoBERTa-base-FT,compact_encoder,513,20260930,CP,0.843365,0.814159,0.87619,0.760331,0.386667
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,64,20260928,Nominal,0.859706,0.275862,0.4,0.210526,0.088235
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,64,20260929,Nominal,0.859706,0.275862,0.4,0.210526,0.088235
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,64,20260930,Nominal,0.859706,0.275862,0.4,0.210526,0.088235
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,64,20260928,CP,0.859706,0.111111,0.1,0.125,0.041176
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,64,20260929,CP,0.859706,0.111111,0.1,0.125,0.041176
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,64,20260930,CP,0.859706,0.111111,0.1,0.125,0.041176
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,64,20260928,CP,0.835588,0.344828,0.5,0.263158,0.082353
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,64,20260929,CP,0.91,0.444444,0.6,0.352941,0.064706
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,64,20260930,CP,0.893235,0.26087,0.3,0.230769,0.058824
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,64,20260928,Nominal,0.835588,0.333333,0.5,0.25,0.088235
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,64,20260929,Nominal,0.91,0.342857,0.6,0.24,0.111765
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,64,20260930,Nominal,0.893235,0.322581,0.5,0.238095,0.094118
+RumourEval2019_Reddit,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,64,20260928,CP,0.816471,0.333333,0.4,0.285714,0.058824
+RumourEval2019_Reddit,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,64,20260929,CP,0.876471,0.37037,0.5,0.294118,0.070588
+RumourEval2019_Reddit,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,64,20260930,CP,0.87,0.181818,0.2,0.166667,0.058824
+RumourEval2019_Reddit,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,64,20260928,CP,0.764706,0.333333,0.2,1.0,0.0
+RumourEval2019_Reddit,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,64,20260929,CP,0.920588,0.357143,0.5,0.277778,0.076471
+RumourEval2019_Reddit,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,64,20260930,CP,0.905294,0.333333,0.3,0.375,0.029412
+RumourEval2019_Reddit,DeBERTa-v3-base-FT,compact_encoder,64,20260928,CP,0.761765,0.181818,0.3,0.130435,0.117647
+RumourEval2019_Reddit,DeBERTa-v3-base-FT,compact_encoder,64,20260929,CP,0.78,0.20339,0.6,0.122449,0.252941
+RumourEval2019_Reddit,DeBERTa-v3-base-FT,compact_encoder,64,20260930,CP,0.792941,0.222222,0.6,0.136364,0.223529
+RumourEval2019_Reddit,RoBERTa-base-FT,compact_encoder,64,20260928,CP,0.856176,0.285714,0.7,0.179487,0.188235
+RumourEval2019_Reddit,RoBERTa-base-FT,compact_encoder,64,20260929,CP,0.825588,0.246154,0.8,0.145455,0.276471
+RumourEval2019_Reddit,RoBERTa-base-FT,compact_encoder,64,20260930,CP,0.801765,0.191781,0.7,0.111111,0.329412
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,128,20260928,Nominal,0.859706,0.275862,0.4,0.210526,0.088235
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,128,20260929,Nominal,0.859706,0.275862,0.4,0.210526,0.088235
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,128,20260930,Nominal,0.859706,0.275862,0.4,0.210526,0.088235
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,128,20260928,CP,0.859706,0.111111,0.1,0.125,0.041176
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,128,20260929,CP,0.859706,0.111111,0.1,0.125,0.041176
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,128,20260930,CP,0.859706,0.111111,0.1,0.125,0.041176
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,128,20260928,CP,0.855,0.352941,0.3,0.428571,0.023529
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,128,20260929,CP,0.938529,0.451613,0.7,0.333333,0.082353
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,128,20260930,CP,0.901176,0.5,0.7,0.388889,0.064706
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,128,20260928,Nominal,0.855,0.37037,0.5,0.294118,0.070588
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,128,20260929,Nominal,0.938529,0.378378,0.7,0.259259,0.117647
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,128,20260930,Nominal,0.901176,0.482759,0.7,0.368421,0.070588
+RumourEval2019_Reddit,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,128,20260928,CP,0.877647,0.347826,0.4,0.307692,0.052941
+RumourEval2019_Reddit,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,128,20260929,CP,0.904118,0.380952,0.8,0.25,0.141176
+RumourEval2019_Reddit,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,128,20260930,CP,0.898824,0.342857,0.6,0.24,0.111765
+RumourEval2019_Reddit,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,128,20260928,CP,0.88,0.315789,0.3,0.333333,0.035294
+RumourEval2019_Reddit,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,128,20260929,CP,0.916471,0.4,1.0,0.25,0.176471
+RumourEval2019_Reddit,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,128,20260930,CP,0.917647,0.526316,0.5,0.555556,0.023529
+RumourEval2019_Reddit,DeBERTa-v3-base-FT,compact_encoder,128,20260928,CP,0.824118,0.181818,0.2,0.166667,0.058824
+RumourEval2019_Reddit,DeBERTa-v3-base-FT,compact_encoder,128,20260929,CP,0.805294,0.217391,0.5,0.138889,0.182353
+RumourEval2019_Reddit,DeBERTa-v3-base-FT,compact_encoder,128,20260930,CP,0.831176,0.258065,0.4,0.190476,0.1
+RumourEval2019_Reddit,RoBERTa-base-FT,compact_encoder,128,20260928,CP,0.903824,0.333333,0.5,0.25,0.088235
+RumourEval2019_Reddit,RoBERTa-base-FT,compact_encoder,128,20260929,CP,0.860294,0.244898,0.6,0.153846,0.194118
+RumourEval2019_Reddit,RoBERTa-base-FT,compact_encoder,128,20260930,CP,0.781176,0.083333,0.1,0.071429,0.076471
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,256,20260928,Nominal,0.859706,0.275862,0.4,0.210526,0.088235
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,256,20260929,Nominal,0.859706,0.275862,0.4,0.210526,0.088235
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,256,20260930,Nominal,0.859706,0.275862,0.4,0.210526,0.088235
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,256,20260928,CP,0.859706,0.111111,0.1,0.125,0.041176
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,256,20260929,CP,0.859706,0.111111,0.1,0.125,0.041176
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,256,20260930,CP,0.859706,0.111111,0.1,0.125,0.041176
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,256,20260928,CP,0.919118,0.461538,0.6,0.375,0.058824
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,256,20260929,CP,0.946471,0.4,0.5,0.333333,0.058824
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,256,20260930,CP,0.920294,0.4,0.8,0.266667,0.129412
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,256,20260928,Nominal,0.919118,0.461538,0.6,0.375,0.058824
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,256,20260929,Nominal,0.946471,0.45,0.9,0.3,0.123529
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,256,20260930,Nominal,0.920294,0.363636,0.8,0.235294,0.152941
+RumourEval2019_Reddit,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,256,20260928,CP,0.936471,0.4375,0.7,0.318182,0.088235
+RumourEval2019_Reddit,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,256,20260929,CP,0.868235,0.301887,0.8,0.186047,0.205882
+RumourEval2019_Reddit,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,256,20260930,CP,0.907059,0.413793,0.6,0.315789,0.076471
+RumourEval2019_Reddit,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,256,20260928,CP,0.933529,0.296296,0.4,0.235294,0.076471
+RumourEval2019_Reddit,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,256,20260929,CP,0.837059,0.296296,0.8,0.181818,0.211765
+RumourEval2019_Reddit,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,256,20260930,CP,0.916471,0.4,0.3,0.6,0.011765
+RumourEval2019_Reddit,DeBERTa-v3-base-FT,compact_encoder,256,20260928,CP,0.914118,0.413793,0.6,0.315789,0.076471
+RumourEval2019_Reddit,DeBERTa-v3-base-FT,compact_encoder,256,20260929,CP,0.911765,0.518519,0.7,0.411765,0.058824
+RumourEval2019_Reddit,DeBERTa-v3-base-FT,compact_encoder,256,20260930,CP,0.900588,0.4,0.7,0.28,0.105882
+RumourEval2019_Reddit,RoBERTa-base-FT,compact_encoder,256,20260928,CP,0.895,0.466667,0.7,0.35,0.076471
+RumourEval2019_Reddit,RoBERTa-base-FT,compact_encoder,256,20260929,CP,0.912941,0.608696,0.7,0.538462,0.035294
+RumourEval2019_Reddit,RoBERTa-base-FT,compact_encoder,256,20260930,CP,0.876765,0.358974,0.7,0.241379,0.129412
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,513,20260928,Nominal,0.859706,0.275862,0.4,0.210526,0.088235
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,513,20260929,Nominal,0.859706,0.275862,0.4,0.210526,0.088235
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, Nom)",single_backbone_Qwen2.5_7B,513,20260930,Nominal,0.859706,0.275862,0.4,0.210526,0.088235
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,513,20260928,CP,0.859706,0.111111,0.1,0.125,0.041176
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,513,20260929,CP,0.859706,0.111111,0.1,0.125,0.041176
+RumourEval2019_Reddit,"Qwen2.5-7B Direct (Matched-N, CP)",single_backbone_Qwen2.5_7B,513,20260930,CP,0.859706,0.111111,0.1,0.125,0.041176
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,513,20260928,CP,0.935,0.636364,0.7,0.583333,0.029412
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,513,20260929,CP,0.952059,0.518519,0.7,0.411765,0.058824
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA,single_backbone_Qwen2.5_7B,513,20260930,CP,0.961765,0.432432,0.8,0.296296,0.111765
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,513,20260928,Nominal,0.935,0.56,0.7,0.466667,0.047059
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,513,20260929,Nominal,0.952059,0.461538,0.9,0.310345,0.117647
+RumourEval2019_Reddit,Qwen2.5-7B QLoRA (Nom),single_backbone_Qwen2.5_7B,513,20260930,Nominal,0.961765,0.418605,0.9,0.272727,0.141176
+RumourEval2019_Reddit,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,513,20260928,CP,0.954706,0.529412,0.9,0.375,0.088235
+RumourEval2019_Reddit,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,513,20260929,CP,0.952941,0.482759,0.7,0.368421,0.070588
+RumourEval2019_Reddit,Qwen2.5-7B LayerProbe,single_backbone_Qwen2.5_7B,513,20260930,CP,0.954706,0.529412,0.9,0.375,0.088235
+RumourEval2019_Reddit,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,513,20260928,CP,0.947059,0.592593,0.8,0.470588,0.052941
+RumourEval2019_Reddit,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,513,20260929,CP,0.947647,0.592593,0.8,0.470588,0.052941
+RumourEval2019_Reddit,Qwen2.5-7B ConfCascade-Probe,single_backbone_Qwen2.5_7B,513,20260930,CP,0.947647,0.615385,0.8,0.5,0.047059
+RumourEval2019_Reddit,DeBERTa-v3-base-FT,compact_encoder,513,20260928,CP,0.915882,0.410256,0.8,0.275862,0.123529
+RumourEval2019_Reddit,DeBERTa-v3-base-FT,compact_encoder,513,20260929,CP,0.943529,0.470588,0.8,0.333333,0.094118
+RumourEval2019_Reddit,DeBERTa-v3-base-FT,compact_encoder,513,20260930,CP,0.930588,0.538462,0.7,0.4375,0.052941
+RumourEval2019_Reddit,RoBERTa-base-FT,compact_encoder,513,20260928,CP,0.896471,0.4,0.6,0.3,0.082353
+RumourEval2019_Reddit,RoBERTa-base-FT,compact_encoder,513,20260929,CP,0.818529,0.451613,0.7,0.333333,0.082353
+RumourEval2019_Reddit,RoBERTa-base-FT,compact_encoder,513,20260930,CP,0.908235,0.482759,0.7,0.368421,0.070588

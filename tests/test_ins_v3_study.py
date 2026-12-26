@@ -1,4 +1,4 @@
-"""Automated logic and boundary tests for INS V3 supervision scaling, routing, replay, hardware, and statistics."""
+"""Automated logic and boundary tests for supervision scaling, routing, replay, hardware, and statistics."""
 from __future__ import annotations
 
 import csv

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Level A Complete CPU Reproduction for INS V3.2.
+"""Level A Complete CPU Reproduction for Supervision Scaling, Selective Routing, and Hardware Study.
 
 Recomputes every INS empirical table and verification check directly from the public frozen
 prediction and scalar-score archives shipped in this repository (zero raw social texts, zero GPU):
@@ -101,7 +101,7 @@ def boot_auroc_from_draws(y: np.ndarray, draws: list[np.ndarray], scores_a: list
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Reproduce all INS V3.2 Level-A CPU results from public frozen predictions.")
+    parser = argparse.ArgumentParser(description="Reproduce all Level-A CPU supervision-scaling, routing, and hardware results from public frozen predictions.")
     parser.add_argument("--full-bootstrap", action="store_true", help="Recompute ALL 80 x 10,000 paired bootstrap rows from raw predictions (~2-3 min CPU).")
     parser.add_argument("--n-boot", type=int, default=10000, help="Bootstrap resamples for --full-bootstrap (default: 10000).")
     args = parser.parse_args()
@@ -578,7 +578,7 @@ def main() -> None:
         assert res_cl["n_min_tail"] == 25 and abs(res_cl["p_raw_empirical"] - 0.0050) < 1e-6
         print("  [PASS] Live CrisisLexT26 N=513 cluster bootstrap verified (n_min=25/10,000); pass --full-bootstrap to recompute all 80/80 rows.")
 
-    print("\nALL LEVEL-A INS V3.2 CPU REPRODUCTION CHECKS PASSED!")
+    print("\nALL LEVEL-A CPU REPRODUCTION CHECKS PASSED!")
 
 
 if __name__ == "__main__":
