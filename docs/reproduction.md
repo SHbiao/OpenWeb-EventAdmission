@@ -31,10 +31,11 @@ This guide maps each reproducibility tier directly to the concrete CLI commands 
   python scripts/reproduce_ins_v3.py --full-bootstrap
 
   # Controlled QLoRA & unified GPU audit (fast mode, ~2s):
-  #   - 12/12 strict per-(N, seed) supervision-budget assertions (union == N, total == N + 178)
-  #   - 96/96 QLoRA & 96/96 matched-N Direct DEV Cal threshold replay rows
+  #   - 12/12 strict per-(N, seed) supervision-budget, nested-subset & exact CV-grid checks (union == N, total == N + 178)
+  #   - 96/96 QLoRA & 96/96 matched-N Direct DEV Cal threshold replay, stored binary-decision parity (0 flips), and 3-seed summaries
   #   - 48/48 dedicated QLoRA unrounded Holm-Bonferroni adjustments (empirical & plus-one sensitivity)
-  #   - Unified standalone 4-model GPU benchmark & 1,253-item LayerProbe numerical parity verification
+  #   - Programmatic recomputation of all unified 4-model GPU BS=1 means/quantiles/ratios from raw timings_*.npz,
+  #     batching throughput arithmetic, OOM status, and 1,253-item LayerProbe parity bounds
   python scripts/reproduce_qlora_study.py
 
   # Full 48-row x 10,000 QLoRA paired bootstrap recomputation from raw predictions (~30s CPU)
