@@ -1,0 +1,278 @@
+{
+  "protocol": "Fixed 242-item labeled budget: 64/178 vs 180/62",
+  "seeds": {
+    "20260928": {
+      "pool_total": 242,
+      "pool_pos": 74,
+      "pool_neg": 168,
+      "pool_groups": 242,
+      "alloc_64_178": {
+        "train_n": 64,
+        "train_pos": 14,
+        "train_neg": 50,
+        "train_groups": 64,
+        "cal_n": 178,
+        "cal_pos": 60,
+        "cal_neg": 118,
+        "cal_groups": 178,
+        "cp_k_max": 18,
+        "nom_k_max": 23
+      },
+      "alloc_180_62": {
+        "train_n": 180,
+        "train_pos": 55,
+        "train_neg": 125,
+        "train_groups": 180,
+        "train_from_d64": 48,
+        "train_from_dev_cal": 132,
+        "cal_n": 62,
+        "cal_pos": 19,
+        "cal_neg": 43,
+        "cal_groups": 62,
+        "cal_from_d64": 16,
+        "cal_from_dev_cal": 46,
+        "cp_k_max": 5,
+        "nom_k_max": 8,
+        "cp_effective_fpr_cap": 0.1163
+      },
+      "merged_strata": {
+        "(0, 'Bluesky', 'Challenge')": {
+          "total_groups": 11,
+          "total_items": 11,
+          "cal_groups": 3,
+          "cal_items": 3
+        },
+        "(0, 'Bluesky', 'Random')": {
+          "total_groups": 83,
+          "total_items": 83,
+          "cal_groups": 21,
+          "cal_items": 21
+        },
+        "(0, 'Bluesky', 'Topic')": {
+          "total_groups": 20,
+          "total_items": 20,
+          "cal_groups": 5,
+          "cal_items": 5
+        },
+        "(0, 'Twitter/X', 'Storyline')": {
+          "total_groups": 27,
+          "total_items": 27,
+          "cal_groups": 7,
+          "cal_items": 7
+        },
+        "(0, 'Twitter/X', 'Topic')": {
+          "total_groups": 27,
+          "total_items": 27,
+          "cal_groups": 7,
+          "cal_items": 7
+        },
+        "(1, 'Bluesky', 'Random')": {
+          "total_groups": 5,
+          "total_items": 5,
+          "cal_groups": 1,
+          "cal_items": 1
+        },
+        "(1, 'Bluesky', 'Topic')": {
+          "total_groups": 20,
+          "total_items": 20,
+          "cal_groups": 5,
+          "cal_items": 5
+        },
+        "(1, 'Twitter/X', 'Storyline')": {
+          "total_groups": 34,
+          "total_items": 34,
+          "cal_groups": 9,
+          "cal_items": 9
+        },
+        "(1, 'Twitter/X', 'Topic')": {
+          "total_groups": 15,
+          "total_items": 15,
+          "cal_groups": 4,
+          "cal_items": 4
+        }
+      }
+    },
+    "20260929": {
+      "pool_total": 242,
+      "pool_pos": 74,
+      "pool_neg": 168,
+      "pool_groups": 242,
+      "alloc_64_178": {
+        "train_n": 64,
+        "train_pos": 14,
+        "train_neg": 50,
+        "train_groups": 64,
+        "cal_n": 178,
+        "cal_pos": 60,
+        "cal_neg": 118,
+        "cal_groups": 178,
+        "cp_k_max": 18,
+        "nom_k_max": 23
+      },
+      "alloc_180_62": {
+        "train_n": 180,
+        "train_pos": 55,
+        "train_neg": 125,
+        "train_groups": 180,
+        "train_from_d64": 49,
+        "train_from_dev_cal": 131,
+        "cal_n": 62,
+        "cal_pos": 19,
+        "cal_neg": 43,
+        "cal_groups": 62,
+        "cal_from_d64": 15,
+        "cal_from_dev_cal": 47,
+        "cp_k_max": 5,
+        "nom_k_max": 8,
+        "cp_effective_fpr_cap": 0.1163
+      },
+      "merged_strata": {
+        "(0, 'Bluesky', 'Challenge')": {
+          "total_groups": 11,
+          "total_items": 11,
+          "cal_groups": 3,
+          "cal_items": 3
+        },
+        "(0, 'Bluesky', 'Random')": {
+          "total_groups": 83,
+          "total_items": 83,
+          "cal_groups": 21,
+          "cal_items": 21
+        },
+        "(0, 'Bluesky', 'Topic')": {
+          "total_groups": 20,
+          "total_items": 20,
+          "cal_groups": 5,
+          "cal_items": 5
+        },
+        "(0, 'Twitter/X', 'Storyline')": {
+          "total_groups": 27,
+          "total_items": 27,
+          "cal_groups": 7,
+          "cal_items": 7
+        },
+        "(0, 'Twitter/X', 'Topic')": {
+          "total_groups": 27,
+          "total_items": 27,
+          "cal_groups": 7,
+          "cal_items": 7
+        },
+        "(1, 'Bluesky', 'Random')": {
+          "total_groups": 5,
+          "total_items": 5,
+          "cal_groups": 1,
+          "cal_items": 1
+        },
+        "(1, 'Bluesky', 'Topic')": {
+          "total_groups": 20,
+          "total_items": 20,
+          "cal_groups": 5,
+          "cal_items": 5
+        },
+        "(1, 'Twitter/X', 'Storyline')": {
+          "total_groups": 34,
+          "total_items": 34,
+          "cal_groups": 9,
+          "cal_items": 9
+        },
+        "(1, 'Twitter/X', 'Topic')": {
+          "total_groups": 15,
+          "total_items": 15,
+          "cal_groups": 4,
+          "cal_items": 4
+        }
+      }
+    },
+    "20260930": {
+      "pool_total": 242,
+      "pool_pos": 74,
+      "pool_neg": 168,
+      "pool_groups": 242,
+      "alloc_64_178": {
+        "train_n": 64,
+        "train_pos": 14,
+        "train_neg": 50,
+        "train_groups": 64,
+        "cal_n": 178,
+        "cal_pos": 60,
+        "cal_neg": 118,
+        "cal_groups": 178,
+        "cp_k_max": 18,
+        "nom_k_max": 23
+      },
+      "alloc_180_62": {
+        "train_n": 180,
+        "train_pos": 55,
+        "train_neg": 125,
+        "train_groups": 180,
+        "train_from_d64": 54,
+        "train_from_dev_cal": 126,
+        "cal_n": 62,
+        "cal_pos": 19,
+        "cal_neg": 43,
+        "cal_groups": 62,
+        "cal_from_d64": 10,
+        "cal_from_dev_cal": 52,
+        "cp_k_max": 5,
+        "nom_k_max": 8,
+        "cp_effective_fpr_cap": 0.1163
+      },
+      "merged_strata": {
+        "(0, 'Bluesky', 'Challenge')": {
+          "total_groups": 11,
+          "total_items": 11,
+          "cal_groups": 3,
+          "cal_items": 3
+        },
+        "(0, 'Bluesky', 'Random')": {
+          "total_groups": 83,
+          "total_items": 83,
+          "cal_groups": 21,
+          "cal_items": 21
+        },
+        "(0, 'Bluesky', 'Topic')": {
+          "total_groups": 20,
+          "total_items": 20,
+          "cal_groups": 5,
+          "cal_items": 5
+        },
+        "(0, 'Twitter/X', 'Storyline')": {
+          "total_groups": 27,
+          "total_items": 27,
+          "cal_groups": 7,
+          "cal_items": 7
+        },
+        "(0, 'Twitter/X', 'Topic')": {
+          "total_groups": 27,
+          "total_items": 27,
+          "cal_groups": 7,
+          "cal_items": 7
+        },
+        "(1, 'Bluesky', 'Random')": {
+          "total_groups": 5,
+          "total_items": 5,
+          "cal_groups": 1,
+          "cal_items": 1
+        },
+        "(1, 'Bluesky', 'Topic')": {
+          "total_groups": 20,
+          "total_items": 20,
+          "cal_groups": 5,
+          "cal_items": 5
+        },
+        "(1, 'Twitter/X', 'Storyline')": {
+          "total_groups": 34,
+          "total_items": 34,
+          "cal_groups": 9,
+          "cal_items": 9
+        },
+        "(1, 'Twitter/X', 'Topic')": {
+          "total_groups": 15,
+          "total_items": 15,
+          "cal_groups": 4,
+          "cal_items": 4
+        }
+      }
+    }
+  }
+}

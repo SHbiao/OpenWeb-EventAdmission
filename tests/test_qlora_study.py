@@ -24,7 +24,7 @@ DATA_DIR = REPO_ROOT / "data"
 def test_real_manifest_and_split_loading_interface():
     """Public train_qlora_strict_cv loads the real shipped subset_manifest.csv and all 6 JSONL splits."""
     idx_map, id_map, group_map = tq.load_subset_manifest(SCALE_DIR / "subset_manifest.csv")
-    splits = tq.load_hydrated_splits(DATA_DIR)
+    splits = tq.load_hydrated_splits(DATA_DIR, verify_texts=False)
     assert len(splits["dev_fit"]) == 513
     assert len(splits["dev_cal"]) == 178
     assert len(splits["eval"]) == 564

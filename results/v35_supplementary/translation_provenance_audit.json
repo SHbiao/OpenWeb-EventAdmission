@@ -1,0 +1,59 @@
+{
+  "translation_model": "Qwen2.5-7B-Instruct (4-bit NF4, greedy decoding, literal Chinese reading aid only)",
+  "all_scripts_specify_Qwen2_5_7B_Instruct": true,
+  "english_original_authoritative": true,
+  "used_for_sampling_or_model_judgment": false,
+  "also_evaluated_backbone": true,
+  "scripts": [
+    {
+      "role": "core_main_translate",
+      "sha256": "0d2d29c1a828cc9b1cca8960efe01a2d0899e9c842d9c1185c96f2404d97e1cb",
+      "specifies_Qwen2_5_7B_Instruct": true,
+      "specifies_4bit_nf4": true
+    },
+    {
+      "role": "core_final_translate",
+      "sha256": "f820261cf4809f32bd2b8b9aa1693ab50eece1d8649dcfe6601aa354a86c3037",
+      "specifies_Qwen2_5_7B_Instruct": true,
+      "specifies_4bit_nf4": true
+    },
+    {
+      "role": "core_routeA_translate",
+      "sha256": "3a2c35135a936f6ccead4aed69bbead2baed074819b9693667071bf01935effc",
+      "specifies_Qwen2_5_7B_Instruct": true,
+      "specifies_4bit_nf4": true
+    },
+    {
+      "role": "external_ui_translate",
+      "sha256": "f2da91dd5500a63579493c067002e4c0340783032fa6d4a7b0c4c43233bd6a0a",
+      "specifies_Qwen2_5_7B_Instruct": true,
+      "specifies_4bit_nf4": true
+    }
+  ],
+  "execution_logs": {
+    "core_final_parts": {
+      "n_chunks": 100,
+      "n_unique_items": 100,
+      "final_split_breakdown": {
+        "temporal": 45,
+        "dev_fit": 33,
+        "eval": 22
+      }
+    },
+    "core_routeA_parts": {
+      "n_chunks": 379,
+      "n_unique_items": 268,
+      "final_split_breakdown": {
+        "eval": 263,
+        "not_in_final_1584": 5
+      }
+    },
+    "external_zh_translations_360": {
+      "n_unique_items": 360,
+      "final_split_breakdown": {
+        "crisislext26": 180,
+        "rumoureval_reddit": 180
+      }
+    }
+  }
+}

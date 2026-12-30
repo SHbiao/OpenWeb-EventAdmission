@@ -247,8 +247,18 @@ def join_rumoureval(rumoureval_root: Path, out_dir: Path, strict: bool = True) -
     print(f"[RumourEval2019_Reddit | {mode_lbl}] stats={dict(stats)} -> {out_path}")
 
 
-def verify_local_dir(local_dir: Path) -> None:
+def verify_local_dir(local_dir: Path, public_data_dir: Path = DATA_DIR) -> bool:
+    """Strictly verify all 6 reconstructed splits against canonical public data/ manifests.
+
+    Checks file presence, exact row count, unique IDs, canonical split ordering,
+    canonical admission_label parity, non-empty text, recomputed canonical
+    text_sha256, and structural metadata.
+    Returns True iff all 1,944/1,944 records pass with zero discrepancies.
+    """
     print(f"=== Verifying Local Reconstructed Data: {local_dir} ===")
+    all_ok = True
+    total_verified = 0
+    total_expected = 0
     for rel in [
         "core/dev_fit.jsonl",
         "core/dev_cal.jsonl",
@@ -257,20 +267,71 @@ def verify_local_dir(local_dir: Path) -> None:
         "external/crisislext26.jsonl",
         "external/rumoureval_reddit.jsonl",
     ]:
+        pub_rows = load_jsonl(public_data_dir / rel)
+        total_expected += len(pub_rows)
         p = local_dir / rel
         if not p.exists():
-            print(f"  {rel:<34s} NOT PRESENT")
+            print(f"  {rel:<34s} NOT PRESENT (expected {len(pub_rows)})")
+            all_ok = False
             continue
         rows = load_jsonl(p)
-        verified = missing = mismatch = 0
-        for r in rows:
-            if r.get("text") is None:
+        if len(rows) != len(pub_rows):
+            print(f"  {rel:<34s} LENGTH MISMATCH (got {len(rows)}, expected {len(pub_rows)})")
+            all_ok = False
+            continue
+
+        verified = missing = hash_mismatch = id_mismatch = label_mismatch = meta_mismatch = 0
+        seen_ids = set()
+        for rec, pub in zip(rows, pub_rows):
+            rid = str(rec.get("id", ""))
+            if rid != str(pub["id"]) or rid in seen_ids:
+                id_mismatch += 1
+                continue
+            seen_ids.add(rid)
+
+            lbl = rec.get("admission_label")
+            if isinstance(lbl, bool) or not isinstance(lbl, int) or lbl != int(pub["admission_label"]):
+                label_mismatch += 1
+                continue
+
+            txt = rec.get("text")
+            if not isinstance(txt, str) or not txt:
                 missing += 1
-            elif canonical_text_sha256(r["text"]) == r.get("text_sha256"):
-                verified += 1
-            else:
-                mismatch += 1
-        print(f"  {rel:<34s} verified={verified:4d}/{len(rows):4d}  missing={missing:4d}  hash_mismatch={mismatch:4d}")
+                continue
+            if canonical_text_sha256(txt) != pub["text_sha256"]:
+                hash_mismatch += 1
+                continue
+
+            m_bad = False
+            if str(rec.get("published_utc", "")) != str(pub["published_utc"]):
+                m_bad = True
+            for flag in ("is_reply", "is_quote", "has_media"):
+                if flag not in rec or not isinstance(rec[flag], bool) or rec[flag] != bool(pub[flag]):
+                    m_bad = True
+            if m_bad:
+                meta_mismatch += 1
+                continue
+            verified += 1
+
+        total_verified += verified
+        split_ok = (
+            (verified == len(pub_rows))
+            and (missing == hash_mismatch == id_mismatch == label_mismatch == meta_mismatch == 0)
+        )
+        if not split_ok:
+            all_ok = False
+        print(
+            f"  {rel:<34s} verified={verified:4d}/{len(pub_rows):4d}  "
+            f"missing={missing:4d}  hash_mismatch={hash_mismatch:4d}  "
+            f"id_order_mismatch={id_mismatch:4d}  label_mismatch={label_mismatch:4d}  "
+            f"meta_mismatch={meta_mismatch:4d}"
+        )
+
+    if all_ok:
+        print(f"[PASS] Verified all {total_verified}/{total_expected} records across 6 splits.")
+    else:
+        print(f"[FAIL] Verification failed ({total_verified}/{total_expected} records verified).")
+    return all_ok
 
 
 def main() -> None:
@@ -304,7 +365,8 @@ def main() -> None:
     if args.join_rumoureval:
         join_rumoureval(args.join_rumoureval, args.out_dir, strict=strict)
     if args.verify_dir:
-        verify_local_dir(args.verify_dir)
+        if not verify_local_dir(args.verify_dir):
+            raise SystemExit(1)
 
 
 if __name__ == "__main__":

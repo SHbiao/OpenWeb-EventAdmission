@@ -40,8 +40,10 @@ from __future__ import annotations
 import argparse
 import csv
 import gc
+import hashlib
 import json
 import random
+import re
 import sys
 import time
 from pathlib import Path
@@ -131,6 +133,11 @@ def truncate_head_tail(
     return ids if len(ids) <= max_len else (ids[:head] + ids[-tail:])
 
 
+def canonical_text_sha256(text: str) -> str:
+    norm = re.sub(r"\s+", " ", (text or "").strip()).lower()
+    return hashlib.sha256(norm.encode("utf-8")).hexdigest()
+
+
 def load_jsonl(path: Path) -> List[dict]:
     with path.open("r", encoding="utf-8") as f:
         return [json.loads(line) for line in f if line.strip()]
@@ -147,11 +154,77 @@ def resolve_split_path(data_dir: Path, rel_path: str) -> Path:
     raise FileNotFoundError(f"Could not locate split {rel_path} under {data_dir}")
 
 
-def load_hydrated_splits(data_dir: Path) -> Dict[str, List[dict]]:
-    return {
-        sp: load_jsonl(resolve_split_path(data_dir, rel))
-        for sp, _, rel in SPLIT_SPECS
-    }
+def load_hydrated_splits(
+    data_dir: Path,
+    *,
+    verify_texts: bool = True,
+    public_data_dir: Path = REPO_ROOT / "data",
+) -> Dict[str, List[dict]]:
+    """Load all 6 splits with strict manifest/text verification enabled by default.
+
+    When verify_texts=True (default for formal QLoRA training and unified GPU
+    benchmarking), verifies every split against public dehydrated data/ manifests
+    for exact length, unique canonical ID ordering, non-empty text, recomputed
+    canonical text_sha256, and structural metadata (published_utc, is_reply,
+    is_quote, has_media), raising ValueError on any discrepancy.
+    """
+    splits: Dict[str, List[dict]] = {}
+    for sp, _, rel in SPLIT_SPECS:
+        local_path = resolve_split_path(data_dir, rel)
+        rows = load_jsonl(local_path)
+        if verify_texts:
+            pub_path = public_data_dir / rel
+            if not pub_path.exists():
+                raise FileNotFoundError(f"Canonical public manifest missing: {pub_path}")
+            pub_rows = load_jsonl(pub_path)
+            if len(rows) != len(pub_rows):
+                raise ValueError(
+                    f"{local_path}: row count mismatch ({len(rows)} vs canonical {len(pub_rows)} for split '{sp}')."
+                )
+            seen_ids: set[str] = set()
+            for idx, (rec, pub) in enumerate(zip(rows, pub_rows)):
+                rid = str(rec.get("id", ""))
+                expected_id = str(pub["id"])
+                if rid != expected_id:
+                    raise ValueError(
+                        f"{local_path}: ID/order mismatch at row {idx} (got {rid!r}, expected {expected_id!r})."
+                    )
+                if rid in seen_ids:
+                    raise ValueError(f"{local_path}: duplicate ID {rid!r} in split '{sp}'.")
+                seen_ids.add(rid)
+
+                lbl = rec.get("admission_label")
+                if isinstance(lbl, bool) or not isinstance(lbl, int) or lbl != int(pub["admission_label"]):
+                    raise ValueError(
+                        f"{local_path}: admission_label mismatch for {rid} in split '{sp}' "
+                        f"(got {lbl!r}, expected {int(pub['admission_label'])})."
+                    )
+
+                raw_text = rec.get("body") if rec.get("body") is not None else rec.get("text")
+                if not isinstance(raw_text, str) or not raw_text:
+                    raise ValueError(
+                        f"{local_path}: missing or empty text for {rid} in split '{sp}'. "
+                        "Reconstruct and verify local texts with scripts/prepare_data.py before formal runs."
+                    )
+                got_sha = canonical_text_sha256(raw_text)
+                if got_sha != pub["text_sha256"]:
+                    raise ValueError(
+                        f"{local_path}: canonical text_sha256 mismatch for {rid} in split '{sp}' "
+                        f"(got {got_sha[:12]}..., expected {pub['text_sha256'][:12]}...)."
+                    )
+                if str(rec.get("published_utc", "")) != str(pub["published_utc"]):
+                    raise ValueError(
+                        f"{local_path}: published_utc mismatch for {rid}: "
+                        f"got {rec.get('published_utc')!r}, expected {pub['published_utc']!r}."
+                    )
+                for flag in ("is_reply", "is_quote", "has_media"):
+                    if flag not in rec or not isinstance(rec[flag], bool) or rec[flag] != bool(pub[flag]):
+                        raise ValueError(
+                            f"{local_path}: structural metadata mismatch on {flag} for {rid}: "
+                            f"got {rec.get(flag)!r}, expected {pub[flag]!r}."
+                        )
+        splits[sp] = rows
+    return splits
 
 
 def load_subset_manifest(
